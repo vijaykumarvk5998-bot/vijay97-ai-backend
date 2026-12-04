@@ -1,120 +1,211 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vijay97 Enhance AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080b16;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px;text-align:center;background:#11182a}
-h1{margin:0;color:#8c9cff}
-main{max-width:700px;margin:25px auto;padding:18px}
-.panel{background:#11182a;padding:20px;border-radius:18px}
-.upload{border:2px dashed #6977bd;border-radius:14px;padding:30px;text-align:center;margin-bottom:20px}
-button,.btn{background:#665cff;color:white;border:0;padding:13px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
-input[type=file]{max-width:100%;margin-top:15px}
-img{max-width:100%;border-radius:12px;margin-top:18px}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
-label{font-size:13px;color:#cbd2ff}
-input[type=range]{width:100%;margin-top:10px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-#preview{display:none;text-align:center}
-footer{text-align:center;color:#9299b5;padding:25px}
+body{margin:0;background:#080b16;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#11182a;text-align:center}
+h1{margin:0;color:#c5a5ff;font-size:25px}
+header p{color:#aaa;font-size:12px}
+nav{display:flex;gap:8px;padding:12px}
+button{background:#222d45;color:white;border:1px solid #394664;padding:12px;border-radius:10px;font-weight:bold}
+button.active{background:#8054dc}
+main{padding:14px}
+.panel{background:#11182a;border:1px solid #293550;border-radius:15px;padding:15px;margin-bottom:15px}
+h3{margin-top:0;color:#c9adff}
+.upload{display:block;width:100%;padding:15px;background:#202c43;border-radius:10px;margin-bottom:12px}
+.preview{width:100%;max-height:400px;object-fit:contain;background:#05070c;border-radius:10px}
+canvas{width:100%;max-height:400px;object-fit:contain;background:#05070c}
+.control{margin:16px 0}
+.control label{display:flex;justify-content:space-between;color:#ddd;font-size:14px}
+input[type=range]{width:100%;accent-color:#a77aff}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions button{flex:1}
+.download{background:#6942c1}
+.hidden{display:none}
+small{color:#999}
 </style>
 </head>
 <body>
+
 <header>
-<h1>Vijay97 Enhance AI</h1>
-<p>AI Photo Editor</p>
+<h1>VIJAY97 ENHANCE AI</h1>
+<p>Professional Photo & Video Studio</p>
 </header>
+
+<nav>
+<button class="active" onclick="showTab('photo',this)">PHOTO EDITOR</button>
+<button onclick="showTab('video',this)">VIDEO ENHANCER</button>
+</nav>
+
 <main>
+<section id="photo">
 <div class="panel">
-<div class="upload">
-<h2>Upload Your Photo</h2>
-<p>Select an image to start editing</p>
-<input type="file" id="file" accept="image/*">
-</div>
-<div id="preview">
-<h3>Photo Preview</h3>
-<img id="photo">
-</div>
-<div class="controls">
-<div>
-<label>Brightness</label>
-<input type="range" id="brightness" min="50" max="150" value="100">
-</div>
-<div>
-<label>Contrast</label>
-<input type="range" id="contrast" min="50" max="150" value="100">
-</div>
-<div>
-<label>Saturation</label>
-<input type="range" id="saturation" min="0" max="200" value="100">
-</div>
-<div>
-<label>Blur</label>
-<input type="range" id="blur" min="0" max="10" value="0">
-</div>
-</div>
+<h3>Photo Enhancer</h3>
+<input class="upload" type="file" id="photoFile" accept="image/*">
+<canvas id="photoCanvas"></canvas>
 <div class="actions">
-<button onclick="resetPhoto()">Reset</button>
-<button onclick="downloadPhoto()">Download HD</button>
+<button onclick="autoEnhance()">AUTO ENHANCE</button>
+<button onclick="resetPhoto()">RESET</button>
+<button onclick="downloadPhoto()" class="download">DOWNLOAD HD</button>
 </div>
 </div>
+
+<div class="panel">
+<h3>Adjustments</h3>
+<div id="controls"></div>
+<div class="actions">
+<button onclick="rotatePhoto()">ROTATE</button>
+<button onclick="mirrorPhoto()">MIRROR</button>
+<button onclick="resetPhoto()">ORIGINAL</button>
+</div>
+</div>
+</section>
+
+<section id="video" class="hidden">
+<div class="panel">
+<h3>AI Video Enhancer</h3>
+<input class="upload" type="file" id="videoFile" accept="video/*">
+<video id="videoPreview" class="preview" controls playsinline></video>
+<div class="control">
+<label>Brightness <span id="vbv">100</span></label>
+<input type="range" id="vb" min="50" max="200" value="100">
+</div>
+<div class="control">
+<label>Contrast <span id="vcv">100</span></label>
+<input type="range" id="vc" min="50" max="200" value="100">
+</div>
+<div class="control">
+<label>Saturation <span id="vsv">100</span></label>
+<input type="range" id="vs" min="0" max="200" value="100">
+</div>
+<div class="control">
+<label>Video Blur <span id="vblv">0</span></label>
+<input type="range" id="vbl" min="0" max="10" value="0">
+</div>
+<p><small>Adjustments apply to video preview. Original video remains unchanged.</small></p>
+<button onclick="resetVideo()">RESET VIDEO</button>
+</div>
+</section>
 </main>
-<footer>© 2026 Vijay97 Enhance AI</footer>
+
 <script>
-const file=document.getElementById("file");
-const photo=document.getElementById("photo");
-const preview=document.getElementById("preview");
-let original=null;
+const canvas=document.getElementById('photoCanvas');
+const ctx=canvas.getContext('2d');
+const photoFile=document.getElementById('photoFile');
+let img=new Image(),loaded=false,angle=0,mirror=false;
+let settings={brightness:100,contrast:100,saturation:100,blur:0};
 
-file.addEventListener("change",function(){
-const f=this.files[0];
-if(!f)return;
-const reader=new FileReader();
-reader.onload=e=>{
-original=e.target.result;
-photo.src=original;
-preview.style.display="block";
-resetPhoto();
-};
-reader.readAsDataURL(f);
+const names=[
+['brightness','Brightness',0,200,1,100],
+['contrast','Contrast',0,200,1,100],
+['saturation','Saturation',0,200,1,100],
+['blur','Background Blur / Blur',0,15,.5,0]
+];
+
+document.getElementById('controls').innerHTML=names.map(n=>`
+<div class="control">
+<label>${n[1]} <span id="${n[0]}Value">${n[5]}</span></label>
+<input type="range" id="${n[0]}" min="${n[2]}" max="${n[3]}" step="${n[4]}" value="${n[5]}">
+</div>`).join('');
+
+names.forEach(n=>{
+document.getElementById(n[0]).addEventListener('input',e=>{
+settings[n[0]]=Number(e.target.value);
+document.getElementById(n[0]+'Value').textContent=e.target.value;
+render();
+});
 });
 
-function update(){
-photo.style.filter=
-`brightness(${brightness.value}%) contrast(${contrast.value}%) saturate(${saturation.value}%) blur(${blur.value}px)`;
-}
-["brightness","contrast","saturation","blur"].forEach(id=>{
-document.getElementById(id).addEventListener("input",update);
-});
-
-function resetPhoto(){
-brightness.value=100;
-contrast.value=100;
-saturation.value=100;
-blur.value=0;
-update();
-}
-
-function downloadPhoto(){
-if(!original){alert("Upload a photo first");return;}
-const canvas=document.createElement("canvas");
-const ctx=canvas.getContext("2d");
-const img=new Image();
+photoFile.onchange=e=>{
+const file=e.target.files[0];
+if(!file)return;
+img=new Image();
 img.onload=()=>{
-canvas.width=img.naturalWidth;
-canvas.height=img.naturalHeight;
-ctx.filter=`brightness(${brightness.value}%) contrast(${contrast.value}%) saturate(${saturation.value}%) blur(${blur.value}px)`;
-ctx.drawImage(img,0,0);
-const a=document.createElement("a");
-a.download="Vijay97-Enhanced.png";
-a.href=canvas.toDataURL("image/png");
-a.click();
+loaded=true;angle=0;mirror=false;
+settings={brightness:100,contrast:100,saturation:100,blur:0};
+names.forEach(n=>{
+document.getElementById(n[0]).value=100;
+if(n[0]==='blur')document.getElementById(n[0]).value=0;
+document.getElementById(n[0]+'Value').textContent=settings[n[0]];
+});
+render();
 };
-img.src=original;
+img.src=URL.createObjectURL(file);
+};
+
+function render(){
+if(!loaded)return;
+let w=img.naturalWidth,h=img.naturalHeight;
+canvas.width=angle%180===0?w:h;
+canvas.height=angle%180===0?h:w;
+ctx.save();
+ctx.translate(canvas.width/2,canvas.height/2);
+ctx.rotate(angle*Math.PI/180);
+ctx.scale(mirror?-1:1,1);
+ctx.filter=`brightness(${settings.brightness}%) contrast(${settings.contrast}%) saturate(${settings.saturation}%) blur(${settings.blur}px)`;
+ctx.drawImage(img,-w/2,-h/2,w,h);
+ctx.restore();
+ctx.filter='none';
+}
+
+function autoEnhance(){
+if(!loaded)return;
+settings={brightness:108,contrast:112,saturation:112,blur:0};
+updateControls();render();
+}
+function updateControls(){
+names.forEach(n=>{
+document.getElementById(n[0]).value=settings[n[0]];
+document.getElementById(n[0]+'Value').textContent=settings[n[0]];
+});
+}
+function resetPhoto(){
+if(!loaded)return;
+angle=0;mirror=false;
+settings={brightness:100,contrast:100,saturation:100,blur:0};
+updateControls();render();
+}
+function rotatePhoto(){angle=(angle+90)%360;render();}
+function mirrorPhoto(){mirror=!mirror;render();}
+function downloadPhoto(){
+if(!loaded)return alert('Upload a photo first');
+let a=document.createElement('a');
+a.download='Vijay97-Enhanced.png';
+a.href=canvas.toDataURL('image/png');
+a.click();
+}
+
+function showTab(id,btn){
+document.getElementById('photo').classList.toggle('hidden',id!=='photo');
+document.getElementById('video').classList.toggle('hidden',id!=='video');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+
+const video=document.getElementById('videoPreview');
+document.getElementById('videoFile').onchange=e=>{
+if(e.target.files[0]){
+video.src=URL.createObjectURL(e.target.files[0]);
+video.load();
+}
+};
+function videoAdjust(){
+let b=vb.value,c=vc.value,s=vs.value,bl=vbl.value;
+video.style.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${bl}px)`;
+vbv.textContent=b;vcv.textContent=c;
+vsv.textContent=s;vblv.textContent=bl;
+}
+['vb','vc','vs','vbl'].forEach(id=>{
+document.getElementById(id).addEventListener('input',videoAdjust);
+});
+function resetVideo(){
+vb.value=100;vc.value=100;vs.value=100;vbl.value=0;
+videoAdjust();
 }
 </script>
 </body>
