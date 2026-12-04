@@ -1,390 +1,548 @@
-<input id="fileInput" type="file" accept="image/*">
-  $("videoPreview").style.display=videoURL?"block":"none";
-  $("emptyPreview").style.display=videoURL?"none":"block";
- }
 
- applyPreview();
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<title>VIJAY97 AI STUDIO</title>
+
+<style>
+:root{
+ --bg:#08090d;
+ --panel:#12151d;
+ --panel2:#191e29;
+ --border:#292f3d;
+ --text:#f5f6fa;
+ --muted:#929bad;
+ --accent:#a855f7;
+ --accent2:#06d6c5;
+ --gold:#f6c453;
 }
 
-$("photoTab").onclick=()=>setMode("photo");
-$("videoTab").onclick=()=>setMode("video");
-
-$("fileInput").onchange=e=>{
- const file=e.target.files[0];
- if(!file)return;
-
- if(imageURL)URL.revokeObjectURL(imageURL);
- if(videoURL)URL.revokeObjectURL(videoURL);
-
- if(mode==="photo"){
-  if(!file.type.startsWith("image/")){
-   alert("Please select an image.");
-   return;
-  }
-  imageURL=URL.createObjectURL(file);
-  $("imagePreview").src=imageURL;
-  originalImage=$("imagePreview");
- }else{
-  if(!file.type.startsWith("video/")){
-   alert("Please select a video.");
-   return;
-  }
-  videoURL=URL.createObjectURL(file);
-  $("videoPreview").src=videoURL;
-  originalVideo=$("videoPreview");
- }
-
- setMode(mode);
- e.target.value="";
-};
-
-function applyRatioFrame(){
- const preview=$("preview");
-
- if(currentRatio==="original"){
-  preview.style.aspectRatio="auto";
-  preview.style.height="";
- }else{
-  preview.style.aspectRatio=currentRatio;
-  preview.style.height="auto";
-  preview.style.maxHeight="560px";
- }
-
- document.querySelectorAll(".ratio").forEach(btn=>{
-  btn.classList.toggle(
-   "active",
-   btn.dataset.ratio===currentRatio
-  );
- });
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
 }
 
-document.querySelectorAll(".ratio").forEach(btn=>{
- btn.onclick=()=>{
-  currentRatio=btn.dataset.ratio;
-  applyRatioFrame();
- };
-});
-
-document.querySelectorAll(".tooltab").forEach(btn=>{
- btn.onclick=()=>{
-  document.querySelectorAll(".tooltab").forEach(b=>
-   b.classList.remove("active")
-  );
-
-  document.querySelectorAll(".toolpanel").forEach(panel=>
-   panel.classList.add("hidden")
-  );
-
-  btn.classList.add("active");
-  $(btn.dataset.panel).classList.remove("hidden");
- };
-});
-
-$("scale").oninput=()=>{
- scale=value("scale");
- applyPreview();
-};
-
-$("posX").oninput=()=>{
- posX=value("posX");
- applyPreview();
-};
-
-$("posY").oninput=()=>{
- posY=value("posY");
- applyPreview();
-};
-
-$("rotation").oninput=()=>{
- rotation=value("rotation");
- applyPreview();
-};
-
-$("zoomIn").onclick=()=>{
- scale=Math.min(300,scale+10);
- $("scale").value=scale;
- applyPreview();
-};
-
-$("zoomOut").onclick=()=>{
- scale=Math.max(50,scale-10);
- $("scale").value=scale;
- applyPreview();
-};
-
-$("transformReset").onclick=resetTransform;
-
-function resetTransform(){
- posX=0;
- posY=0;
- scale=100;
- rotation=0;
-
- $("scale").value=100;
- $("posX").value=0;
- $("posY").value=0;
- $("rotation").value=0;
-
- applyPreview();
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial, sans-serif;
+ min-height:100vh;
 }
 
-function renderLayers(){
- const list=$("layerList");
- list.innerHTML="";
- 
- if(projectLayers.length===0){
-  list.innerHTML='<div class="layer-item">No layers added</div>';
-  return;
+button,input,select,textarea{
+ font:inherit;
+}
+
+button{
+ cursor:pointer;
+ border:0;
+}
+
+.app{
+ display:grid;
+ grid-template-columns: minmax(0,1fr) 340px;
+ gap:14px;
+ padding:14px;
+ max-width:1500px;
+ margin:auto;
+}
+
+.workspace,.sidebar{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:14px;
+ min-width:0;
+}
+
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-bottom:16px;
+}
+
+.brand{
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:1px;
+ background:linear-gradient(90deg,#f6c453,#f472b6,#a855f7,#06d6c5);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.creator{
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:2px;
+ color:var(--gold);
+ margin-top:5px;
+}
+
+.status{
+ color:#06d6c5;
+ font-size:11px;
+}
+
+.tabs{
+ display:flex;
+ gap:8px;
+ margin-bottom:14px;
+}
+
+.tab{
+ flex:1;
+ padding:11px;
+ border-radius:9px;
+ background:var(--panel2);
+ color:var(--muted);
+ font-weight:bold;
+}
+
+.tab.active{
+ background:linear-gradient(120deg,#9333ea,#06b6d4);
+ color:white;
+}
+
+.preview-wrap{
+ width:100%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:10px;
+ background:#090b11;
+ border-radius:12px;
+ overflow:hidden;
+}
+
+.preview{
+ position:relative;
+ width:100%;
+ max-width:560px;
+ aspect-ratio:9/16;
+ max-height:560px;
+ overflow:hidden;
+ background:#111722;
+ border:1px solid #343b4b;
+ border-radius:5px;
+}
+
+#backgroundOverlay{
+ position:absolute;
+ inset:0;
+ background:transparent;
+ z-index:0;
+ pointer-events:none;
+}
+
+#emptyPreview{
+ position:absolute;
+ inset:0;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:20px;
+ color:var(--muted);
+ z-index:1;
+}
+
+.symbol{
+ font-size:48px;
+ color:var(--accent);
+ margin-bottom:12px;
+}
+
+#emptyPreview b{
+ color:white;
+ font-size:17px;
+}
+
+#emptyPreview p{
+ font-size:12px;
+ margin-top:8px;
+}
+
+#imagePreview,#videoPreview{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ display:none;
+ transform-origin:center center;
+ z-index:2;
+}
+
+#layerMediaContainer{
+ position:absolute;
+ inset:0;
+ z-index:3;
+ pointer-events:none;
+}
+
+.layer-media-object{
+ position:absolute;
+ width:100%;
+ height:100%;
+ inset:0;
+ object-fit:contain;
+}
+
+#textOverlay{
+ position:absolute;
+ inset:0;
+ z-index:4;
+ pointer-events:none;
+}
+
+.text-layer{
+ position:absolute;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ color:white;
+ font-size:28px;
+ font-weight:bold;
+ text-align:center;
+ text-shadow:2px 2px 5px black;
+ max-width:90%;
+}
+
+.preview-info{
+ position:absolute;
+ bottom:8px;
+ right:8px;
+ z-index:5;
+ font-size:9px;
+ padding:5px 8px;
+ background:#0009;
+ border-radius:5px;
+ color:white;
+}
+
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:13px;
+}
+
+.action{
+ flex:1;
+ min-width:100px;
+ padding:11px 8px;
+ border-radius:9px;
+ background:var(--panel2);
+ color:white;
+ font-size:12px;
+ font-weight:bold;
+ text-align:center;
+}
+
+.action.primary{
+ background:linear-gradient(120deg,#9333ea,#2563eb);
+}
+
+.action.download{
+ background:linear-gradient(120deg,#059669,#06b6d4);
+}
+
+input[type=file]{
+ display:none;
+}
+
+.section-title{
+ font-size:13px;
+ font-weight:900;
+ letter-spacing:1px;
+ color:var(--gold);
+ margin-bottom:13px;
+}
+
+.sidebar{
+ display:flex;
+ flex-direction:column;
+ gap:14px;
+}
+
+.tooltabs{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:6px;
+}
+
+.tooltab{
+ padding:10px 4px;
+ border-radius:8px;
+ background:var(--panel2);
+ color:var(--muted);
+ font-size:11px;
+ font-weight:bold;
+}
+
+.tooltab.active{
+ background:linear-gradient(120deg,#9333ea,#2563eb);
+ color:white;
+}
+
+.toolpanel{
+ background:#0d1017;
+ border:1px solid var(--border);
+ border-radius:11px;
+ padding:12px;
+}
+
+.hidden{
+ display:none!important;
+}
+
+.control{
+ margin-bottom:15px;
+}
+
+.control:last-child{
+ margin-bottom:0;
+}
+
+.control-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin-bottom:7px;
+}
+
+.control-head label{
+ font-size:12px;
+ color:#d7dce7;
+}
+
+.control-head span{
+ font-size:11px;
+ color:var(--accent2);
+}
+
+input[type=range]{
+ width:100%;
+ accent-color:var(--accent);
+}
+
+.ratio-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:7px;
+}
+
+.ratio{
+ padding:10px 5px;
+ background:var(--panel2);
+ color:#dce1eb;
+ border:1px solid var(--border);
+ border-radius:8px;
+ font-size:11px;
+}
+
+.ratio.active{
+ border-color:var(--accent);
+ background:#6325a0;
+ color:white;
+}
+
+.transform-buttons{
+ display:flex;
+ gap:8px;
+ margin-top:10px;
+}
+
+.small-btn{
+ flex:1;
+ padding:10px;
+ background:var(--panel2);
+ color:white;
+ border-radius:8px;
+ font-size:12px;
+}
+
+.layer-actions{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:8px;
+ margin-bottom:12px;
+}
+
+.layer-btn{
+ padding:11px 6px;
+ background:var(--panel2);
+ color:white;
+ border-radius:8px;
+ font-size:11px;
+ font-weight:bold;
+}
+
+.layer-list{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+}
+
+.layer-item{
+ padding:10px;
+ background:var(--panel2);
+ border:1px solid var(--border);
+ border-radius:8px;
+ font-size:12px;
+}
+
+.layer-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+}
+
+.layer-name{
+ overflow-wrap:anywhere;
+}
+
+.layer-delete{
+ padding:6px 9px;
+ border-radius:6px;
+ background:#7f1d1d;
+ color:white;
+ font-size:10px;
+}
+
+.layer-audio{
+ width:100%;
+ margin-top:8px;
+}
+
+footer{
+ text-align:center;
+ padding:15px;
+ color:var(--muted);
+ font-size:10px;
+}
+
+@media(max-width:760px){
+ .app{
+  display:flex;
+  flex-direction:column;
+  padding:8px;
+  gap:9px;
+  overflow:visible;
+  height:auto;
  }
 
- projectLayers.forEach(layer=>{
-  const item=document.createElement("div");
-  item.className="layer-item";
-
-  const row=document.createElement("div");
-  row.className="layer-row";
-
-  const name=document.createElement("span");
-  name.className="layer-name";
-  name.textContent=layer.icon+" "+layer.name;
-
-  const del=document.createElement("button");
-  del.className="layer-delete";
-  del.textContent="Delete";
-
-  del.onclick=()=>deleteLayer(layer.id);
-
-  row.append(name,del);
-  item.appendChild(row);
-
-  if(layer.type==="audio" && layer.url){
-   const audio=document.createElement("audio");
-   audio.className="layer-audio";
-   audio.controls=true;
-   audio.src=layer.url;
-   item.appendChild(audio);
-  }
-
-  list.appendChild(item);
- });
-}
-
-function deleteLayer(id){
- const index=projectLayers.findIndex(layer=>layer.id===id);
- if(index<0)return;
-
- const layer=projectLayers[index];
-
- if(layer.url)URL.revokeObjectURL(layer.url);
-
- projectLayers.splice(index,1);
- renderLayers();
- renderMediaLayers();
- renderTextLayers();
-}
-
-function addLayer(file,type){
- const url=URL.createObjectURL(file);
- const id=++layerId;
-
- const layer={
-  id,
-  type,
-  name:file.name,
-  file,
-  url,
-  icon:type==="video"?"🎬":
-       type==="photo"?"🖼️":"🎵"
- };
-
- projectLayers.push(layer);
- renderLayers();
- renderMediaLayers();
-}
-
-function renderMediaLayers(){
- const container=$("layerMediaContainer");
- container.innerHTML="";
-
- projectLayers.forEach(layer=>{
-  if(layer.type!=="photo" && layer.type!=="video")return;
-
-  let element;
-
-  if(layer.type==="photo"){
-   element=document.createElement("img");
-   element.src=layer.url;
-  }else{
-   element=document.createElement("video");
-   element.src=layer.url;
-   element.muted=true;
-   element.playsInline=true;
-  }
-
-  element.className="layer-media-object";
-  container.appendChild(element);
- });
-}
-
-function renderTextLayers(){
- const container=$("textOverlay");
- container.innerHTML="";
-
- projectLayers.filter(layer=>layer.type==="text").forEach(layer=>{
-  const text=document.createElement("div");
-  text.className="text-layer";
-  text.textContent=layer.name;
-  container.appendChild(text);
- });
-}
-
-$("addMedia").onclick=()=>$("mediaLayerInput").click();
-$("addAudio").onclick=()=>$("audioLayerInput").click();
-
-$("mediaLayerInput").onchange=e=>{
- [...e.target.files].forEach(file=>{
-  if(file.type.startsWith("image/")){
-   addLayer(file,"photo");
-  }else if(file.type.startsWith("video/")){
-   addLayer(file,"video");
-  }
- });
- e.target.value="";
-};
-
-$("audioLayerInput").onchange=e=>{
- [...e.target.files].forEach(file=>{
-  if(file.type.startsWith("audio/")){
-   addLayer(file,"audio");
-  }
- });
- e.target.value="";
-};
-
-$("addText").onclick=()=>{
- const content=prompt("Enter your text:");
- if(!content)return;
-
- projectLayers.push({
-  id:++layerId,
-  type:"text",
-  name:content,
-  icon:"🔤"
- });
-
- renderLayers();
- renderTextLayers();
-};
-
-$("addBackground").onclick=()=>{
- const color=prompt("Enter background color:","#18243a");
- if(!color)return;
-
- $("backgroundOverlay").style.background=color;
-
- projectLayers.push({
-  id:++layerId,
-  type:"background",
-  name:color,
-  icon:"🌄"
- });
-
- renderLayers();
-};
-
-$("resetBtn").onclick=()=>{
- sliderIds.forEach(id=>{
-  const slider=$(id);
-  slider.value=
-   ["brightness","contrast","saturation","opacity"].includes(id)
-   ?100:0;
- });
-
- $("backgroundOverlay").style.background="transparent";
- $("preview").style.boxShadow="none";
-
- resetTransform();
- applyPreview();
-};
-
-$("downloadBtn").onclick=()=>{
- if(mode!=="photo"){
-  alert("Video export is not connected yet.");
-  return;
+ .workspace,.sidebar{
+  width:100%;
+  padding:10px;
  }
 
- if(!imageURL || !originalImage || !originalImage.complete){
-  alert("Please upload a photo first.");
-  return;
+ .preview-wrap{
+  padding:7px;
  }
 
- const img=originalImage;
- const canvas=document.createElement("canvas");
- const ctx=canvas.getContext("2d");
-
- let ratio=img.naturalWidth/img.naturalHeight;
-
- if(currentRatio!=="original"){
-  const parts=currentRatio.split("/");
-  ratio=Number(parts[0])/Number(parts[1]);
+ .preview{
+  width:100%;
+  height:auto;
+  max-height:none;
+  aspect-ratio:9/16;
+  margin:auto;
  }
 
- const sourceRatio=img.naturalWidth/img.naturalHeight;
- let sx=0,sy=0,sw=img.naturalWidth,sh=img.naturalHeight;
-
- if(sourceRatio>ratio){
-  sw=img.naturalHeight*ratio;
-  sx=(img.naturalWidth-sw)/2;
- }else{
-  sh=img.naturalWidth/ratio;
-  sy=(img.naturalHeight-sh)/2;
+ .topbar{
+  margin-bottom:12px;
  }
 
- canvas.width=Math.round(sw);
- canvas.height=Math.round(sh);
+ .brand{
+  font-size:17px;
+ }
 
- ctx.save();
+ .sidebar{
+  gap:10px;
+ }
 
- ctx.filter=filterString();
- ctx.globalAlpha=value("opacity")/100;
+ .toolpanel{
+  padding:10px;
+ }
+}
+</style>
+</head>
 
- const zoom=scale/100;
- ctx.translate(canvas.width/2+posX,canvas.height/2+posY);
- ctx.rotate(rotation*Math.PI/180);
- ctx.scale(zoom,zoom);
+<body>
 
- ctx.drawImage(
-  img,
-  sx,sy,sw,sh,
-  -canvas.width/2,
-  -canvas.height/2,
-  canvas.width,
-  canvas.height
- );
+<header class="topbar" style="padding:14px">
+ <div>
+  <div class="brand">✦ VIJAY97 AI STUDIO</div>
+  <div class="creator">MANDALA VIJAY KUMAR</div>
+ </div>
+ <div class="status">● READY</div>
+</header>
 
- ctx.restore();
+<main class="app">
 
- canvas.toBlob(blob=>{
-  if(!blob){
-   alert("Download failed.");
-   return;
-  }
+<section class="workspace">
 
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="VIJAY97-EDIT.jpg";
-  a.click();
+ <div class="tabs">
+  <button class="tab active" id="photoTab">PHOTO</button>
+  <button class="tab" id="videoTab">VIDEO</button>
+ </div>
 
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
- },"image/jpeg",0.95);
-};
+ <div class="preview-wrap">
+  <div class="preview" id="preview">
 
-applyPreview();
-applyRatioFrame();
-renderLayers();
-</script>
+   <div id="backgroundOverlay"></div>
 
+   <div id="emptyPreview">
+    <div class="symbol">✧</div>
+    <b>Your creative space</b>
+    <p>Upload a photo or video to start editing</p>
+   </div>
+
+   <img id="imagePreview" alt="Photo preview">
+
+   <video id="videoPreview" playsinline controls></video>
+
+   <div id="layerMediaContainer"></div>
+
+   <div id="textOverlay"></div>
+
+   <div class="preview-info" id="previewInfo">
+    PREVIEW
+   </div>
+
+  </div>
+ </div>
+
+ <div class="actions">
+
+  <label class="action primary" for="fileInput">
+   Upload Photo / Video
+  </label>
+
+  <input id="fileInput" type="file" accept="image/*,video/*">
+
+  <button class="action" id="resetBtn">
+   Reset
+  </button>
+
+  <button class="action download" id="downloadBtn">
+   Download
+  </button>
+
+ </div>
+
+</section>
+</main>
 </body>
- </html>
+  </html>
   
