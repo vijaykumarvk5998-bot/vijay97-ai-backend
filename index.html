@@ -591,6 +591,7 @@ $("resetBtn").onclick=()=>{
  $("videoPreview").style.transform="none";
  applyPreview();
 };
+
 document.querySelectorAll(".ratio").forEach(btn=>{
  btn.addEventListener("click",()=>{
   document.querySelectorAll(".ratio").forEach(b=>{
@@ -601,22 +602,26 @@ document.querySelectorAll(".ratio").forEach(btn=>{
   ratio=btn.dataset.ratio;
 
   const frame=$("preview");
+  const img=$("imagePreview");
 
   if(ratio==="original"){
-   frame.style.aspectRatio="";
+   frame.style.width="";
    frame.style.height="";
-   frame.style.minHeight="";
+   frame.style.aspectRatio="";
+   img.style.objectFit="contain";
   }else{
-   frame.style.aspectRatio=ratio.replace("/", " / ");
-   frame.style.height="auto";
-   frame.style.minHeight="230px";
+   const [w,h]=ratio.split("/").map(Number);
+   const width=frame.parentElement.clientWidth;
+   frame.style.width=width+"px";
+   frame.style.height=(width*h/w)+"px";
+   frame.style.aspectRatio=w+" / "+h;
+   img.style.objectFit="cover";
   }
 
   frame.style.overflow="hidden";
  });
 });
-
-
+ 
 $("downloadBtn").onclick=()=>{
  if(mode!=="photo")return alert("Video export is not connected yet. This version only previews video filters.");
  if(!imageURL||!originalImage)return alert("Please upload a photo first.");
