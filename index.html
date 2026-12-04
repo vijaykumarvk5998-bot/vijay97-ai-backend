@@ -673,12 +673,6 @@ $("resetBtn").onclick=()=>{
  applyPreview();
 };
 
-document.querySelectorAll(".ratio").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  document.querySelectorAll(".ratio").forEach(b=>{
-   b.classList.remove("active");
-  });
-
   btn.classList.add("active");
   ratio=btn.dataset.ratio;
 
