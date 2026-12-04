@@ -144,6 +144,52 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
 const $=id=>document.getElementById(id);
 const stage=$('stage');
 let layers=[],selectedId=null,nextId=1,objectURLs=[],playing=false;
+ // STEP 2: KEYFRAME SYSTEM
+let currentTime = 0;
+let keyframes = {};
+
+function getLayerKeyframes(id){
+  if(!keyframes[id]) keyframes[id] = [];
+  return keyframes[id];
+}
+
+function addKeyframe(){
+  const l = selected();
+  if(!l){
+    alert("Select a layer first");
+    return;
+  }
+
+  const frames = getLayerKeyframes(l.id);
+
+  const frame = {
+    time: currentTime,
+    x: l.x,
+    y: l.y,
+    scale: l.scale,
+    rotation: l.rotation,
+    opacity: l.opacity
+  };
+
+  const existing = frames.findIndex(
+    f => Math.abs(f.time-currentTime)<0.001
+  );
+
+  if(existing >= 0) frames[existing] = frame;
+  else frames.push(frame);
+
+  frames.sort((a,b)=>a.time-b.time);
+
+  $('addKeyframe').textContent = "◆ Keyframe Added";
+  renderList();
+}
+
+$('timelineTime').oninput = e => {
+  currentTime = Number(e.target.value);
+  $('timeLabel').textContent = currentTime.toFixed(1)+"s";
+};
+
+$('addKeyframe').onclick = addKeyframe;
 const selected=()=>layers.find(x=>x.id===selectedId);
 function makeLayer(type,name,url=''){const l={id:nextId++,type,name,url,x:0,y:0,scale:100,rotation:0,opacity:100,brightness:100,contrast:100,saturation:100,text:type==='text'?'Your Text':'' ,fontSize:42,color:'#ffffff',bold:true,visible:true};layers.push(l);selectedId=l.id;render();return l}
 function addFile(file,type){if(!file)return;const url=URL.createObjectURL(file);objectURLs.push(url);makeLayer(type,file.name,url)}
