@@ -1,1 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijay97 Enhance AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b16;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;text-align:center;background:#11182a}
+h1{margin:0;color:#8c9cff}
+main{max-width:700px;margin:25px auto;padding:18px}
+.panel{background:#11182a;padding:20px;border-radius:18px}
+.upload{border:2px dashed #6977bd;border-radius:14px;padding:30px;text-align:center;margin-bottom:20px}
+button,.btn{background:#665cff;color:white;border:0;padding:13px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
+input[type=file]{max-width:100%;margin-top:15px}
+img{max-width:100%;border-radius:12px;margin-top:18px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
+label{font-size:13px;color:#cbd2ff}
+input[type=range]{width:100%;margin-top:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+#preview{display:none;text-align:center}
+footer{text-align:center;color:#9299b5;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>Vijay97 Enhance AI</h1>
+<p>AI Photo Editor</p>
+</header>
+<main>
+<div class="panel">
+<div class="upload">
+<h2>Upload Your Photo</h2>
+<p>Select an image to start editing</p>
+<input type="file" id="file" accept="image/*">
+</div>
+<div id="preview">
+<h3>Photo Preview</h3>
+<img id="photo">
+</div>
+<div class="controls">
+<div>
+<label>Brightness</label>
+<input type="range" id="brightness" min="50" max="150" value="100">
+</div>
+<div>
+<label>Contrast</label>
+<input type="range" id="contrast" min="50" max="150" value="100">
+</div>
+<div>
+<label>Saturation</label>
+<input type="range" id="saturation" min="0" max="200" value="100">
+</div>
+<div>
+<label>Blur</label>
+<input type="range" id="blur" min="0" max="10" value="0">
+</div>
+</div>
+<div class="actions">
+<button onclick="resetPhoto()">Reset</button>
+<button onclick="downloadPhoto()">Download HD</button>
+</div>
+</div>
+</main>
+<footer>© 2026 Vijay97 Enhance AI</footer>
+<script>
+const file=document.getElementById("file");
+const photo=document.getElementById("photo");
+const preview=document.getElementById("preview");
+let original=null;
 
+file.addEventListener("change",function(){
+const f=this.files[0];
+if(!f)return;
+const reader=new FileReader();
+reader.onload=e=>{
+original=e.target.result;
+photo.src=original;
+preview.style.display="block";
+resetPhoto();
+};
+reader.readAsDataURL(f);
+});
+
+function update(){
+photo.style.filter=
+`brightness(${brightness.value}%) contrast(${contrast.value}%) saturate(${saturation.value}%) blur(${blur.value}px)`;
+}
+["brightness","contrast","saturation","blur"].forEach(id=>{
+document.getElementById(id).addEventListener("input",update);
+});
+
+function resetPhoto(){
+brightness.value=100;
+contrast.value=100;
+saturation.value=100;
+blur.value=0;
+update();
+}
+
+function downloadPhoto(){
+if(!original){alert("Upload a photo first");return;}
+const canvas=document.createElement("canvas");
+const ctx=canvas.getContext("2d");
+const img=new Image();
+img.onload=()=>{
+canvas.width=img.naturalWidth;
+canvas.height=img.naturalHeight;
+ctx.filter=`brightness(${brightness.value}%) contrast(${contrast.value}%) saturate(${saturation.value}%) blur(${blur.value}px)`;
+ctx.drawImage(img,0,0);
+const a=document.createElement("a");
+a.download="Vijay97-Enhanced.png";
+a.href=canvas.toDataURL("image/png");
+a.click();
+};
+img.src=original;
+}
+</script>
+</body>
+</html>
