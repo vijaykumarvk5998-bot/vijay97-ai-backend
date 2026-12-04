@@ -673,32 +673,6 @@ $("resetBtn").onclick=()=>{
  applyPreview();
 };
 
-  btn.classList.add("active");
-  ratio=btn.dataset.ratio;
-
-  const frame=$("preview");
-  const img=$("imagePreview");
-
-  if(ratio==="original"){
-   frame.style.width="";
-   frame.style.height="";
-   frame.style.aspectRatio="";
-   img.style.objectFit="contain";
-  }else{
-   const [w,h]=ratio.split("/").map(Number);
-   const width=frame.parentElement.clientWidth;
-   frame.style.width=width+"px";
-   frame.style.height=(width*h/w)+"px";
-   frame.style.aspectRatio=w+" / "+h;
-   img.style.objectFit="cover";
-  }
-
-  frame.style.overflow="hidden";
- });
-});
- 
-
-
 $("downloadBtn").onclick=()=>{
  if(mode!=="photo")return alert("Video export is not connected yet.");
  if(!imageURL||!originalImage)return alert("Please upload a photo first.");
