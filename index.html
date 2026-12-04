@@ -195,16 +195,20 @@ header, .creator, footer {
   min-height: 0;
   overflow: hidden;
 }
-
 .preview {
   width: 100%;
   height: min(55vh, 500px);
+  min-height: 200px;
+  max-height: 500px;
   margin: auto;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
 }
+
 
 #imagePreview, #videoPreview {
   display: none;
