@@ -354,17 +354,31 @@ $("resetBtn").onclick=()=>{
  $("videoPreview").style.transform="none";
  applyPreview();
 };
-
 document.querySelectorAll(".ratio").forEach(btn=>{
- btn.onclick=()=>{
-  document.querySelectorAll(".ratio").forEach(b=>b.classList.remove("active"));
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".ratio").forEach(b=>{
+   b.classList.remove("active");
+  });
+
   btn.classList.add("active");
   ratio=btn.dataset.ratio;
+
   const frame=$("preview");
-  if(ratio==="original")frame.style.aspectRatio="auto";
-  else frame.style.aspectRatio=ratio.replace("/", " / ");
- };
+
+  if(ratio==="original"){
+   frame.style.aspectRatio="";
+   frame.style.height="";
+   frame.style.minHeight="";
+  }else{
+   frame.style.aspectRatio=ratio.replace("/", " / ");
+   frame.style.height="auto";
+   frame.style.minHeight="230px";
+  }
+
+  frame.style.overflow="hidden";
+ });
 });
+
 
 $("downloadBtn").onclick=()=>{
  if(mode!=="photo")return alert("Video export is not connected yet. This version only previews video filters.");
