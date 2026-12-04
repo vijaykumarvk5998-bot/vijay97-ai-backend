@@ -290,13 +290,18 @@ header, .creator, footer {
     padding: 7px 12px;
     font-size: 11px;
   }
-
-  .preview {
-    width: 100%;
-    height: 29dvh;
-    min-height: 160px;
-    max-height: 260px;
-    margin: auto;
+   .preview {
+  width: 100%;
+  height: 260px;
+  min-height: 0;
+  max-height: none;
+  margin: auto;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+  transition: width .2s, height .2s;
+   }
+  
   }
 
   .actions {
