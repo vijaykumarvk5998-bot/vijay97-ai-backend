@@ -422,10 +422,12 @@ header, .creator, footer {
     <p>Upload a photo or video to start editing</p>
    </div>
    <img id="imagePreview" alt="Photo preview">
-   <video id="videoPreview" controls playsinline></video>
-   <div class="preview-info" id="previewInfo">PREVIEW</div>
-  </div>
+   <video id="videoPreview" controls playsinline></video> 
+   <div id="backgroundOverlay"></div>
+<div id="textOverlay"></div>
 
+<div class="preview-info" id="previewInfo">PREVIEW</div>
+  </div>
   <div class="actions">
    <label class="action primary" for="fileInput" id="uploadLabel">＋ Upload Photo</label>
    <input id="fileInput" type="file" accept="image/*">
@@ -791,6 +793,7 @@ $("addMedia").onclick = () => $("mediaLayerInput").click();
 
 $("addAudio").onclick = () => $("audioLayerInput").click();
 
+
 $("addText").onclick = () => {
  const content = prompt("Enter your text:");
  if(!content) return;
@@ -801,46 +804,28 @@ $("addText").onclick = () => {
   icon:"🔤"
  });
 
+ $("textOverlay").textContent = content;
+ $("textOverlay").style.display = "flex";
+
  renderLayers();
 };
 
 $("addBackground").onclick = () => {
+ const color = prompt("Enter background color:", "#18243a");
+ if(!color) return;
+
+ $("backgroundOverlay").style.background = color;
+ $("backgroundOverlay").style.display = "block";
+
  projectLayers.push({
   type:"background",
-  name:"Background",
+  name:color,
   icon:"🌄"
  });
 
  renderLayers();
 };
 
-$("mediaLayerInput").onchange = e => {
- const file = e.target.files[0];
- if(!file) return;
-
- projectLayers.push({
-  type:file.type.startsWith("video/") ? "video" : "photo",
-  name:file.name,
-  icon:file.type.startsWith("video/") ? "🎬" : "🖼️",
-  file:file
- });
-
- renderLayers();
- e.target.value = "";
-};
-
-$("audioLayerInput").onchange = e => {
- const file = e.target.files[0];
- if(!file) return;
-
- projectLayers.push({
-  type:"audio",
-  name:file.name,
-  icon:"🎵",
-  file:file
- });
-
- renderLayers();
  e.target.value = "";
 };
  
