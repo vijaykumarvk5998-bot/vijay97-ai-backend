@@ -373,6 +373,31 @@ header, .creator, footer {
     display: none;
   }
 }
+ .layer-add-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ margin-bottom:20px;
+}
+
+.layer-add-btn{
+ padding:18px 8px;
+ border:1px solid #393e50;
+ border-radius:12px;
+ background:#1a2030;
+ color:white;
+ font-size:13px;
+ line-height:2;
+}
+
+.layer-item{
+ padding:13px;
+ margin-bottom:8px;
+ border:1px solid #34394a;
+ border-radius:9px;
+ background:#171c29;
+ color:white;
+}
 </style>
 </head>
 <body>
@@ -509,13 +534,26 @@ header, .creator, footer {
    </div> 
        
    <!-- Layers Panel -->
-   <div id="layers" class="toolpanel hidden">
-     <div class="section-title">LAYER MANAGER</div>
-     <div class="layer-list" id="layerList">
-       <div class="layer-item">🖼️ Photo / Video</div>
-       <div class="layer-item">🔤 Text Layer</div>
-       <div class="layer-item">🎵 Audio Layer</div>
-       <div class="layer-item">🌄 Background</div>
+   
+<div id="layers" class="toolpanel hidden">
+ <div class="section-title">ADD NEW LAYER</div>
+
+ <div class="layer-add-grid">
+  <button class="layer-add-btn" id="addMedia">🖼️<br>MEDIA</button>
+  <button class="layer-add-btn" id="addText">🔤<br>TEXT</button>
+  <button class="layer-add-btn" id="addAudio">🎵<br>AUDIO</button>
+  <button class="layer-add-btn" id="addBackground">🌄<br>BACKGROUND</button>
+ </div>
+
+ <div class="section-title">PROJECT LAYERS</div>
+ <div class="layer-list" id="layerList">
+  <div class="layer-item">No layers added</div>
+ </div>
+
+ <input type="file" id="mediaLayerInput" accept="image/*,video/*" hidden>
+ <input type="file" id="audioLayerInput" accept="audio/*" hidden>
+</div>
+
      </div>
    </div>
   </div>
@@ -727,6 +765,85 @@ $("downloadBtn").onclick=()=>{
 };
 
 applyPreview();
+ 
+const projectLayers = [];
+
+function renderLayers(){
+ const list = $("layerList");
+ if(!list) return;
+
+ list.innerHTML = "";
+
+ if(projectLayers.length === 0){
+  list.innerHTML = '<div class="layer-item">No layers added</div>';
+  return;
+ }
+
+ projectLayers.forEach((layer,index)=>{
+  const item = document.createElement("div");
+  item.className = "layer-item";
+  item.textContent = layer.icon + " " + layer.name;
+  list.appendChild(item);
+ });
+}
+
+$("addMedia").onclick = () => $("mediaLayerInput").click();
+
+$("addAudio").onclick = () => $("audioLayerInput").click();
+
+$("addText").onclick = () => {
+ const content = prompt("Enter your text:");
+ if(!content) return;
+
+ projectLayers.push({
+  type:"text",
+  name:content,
+  icon:"🔤"
+ });
+
+ renderLayers();
+};
+
+$("addBackground").onclick = () => {
+ projectLayers.push({
+  type:"background",
+  name:"Background",
+  icon:"🌄"
+ });
+
+ renderLayers();
+};
+
+$("mediaLayerInput").onchange = e => {
+ const file = e.target.files[0];
+ if(!file) return;
+
+ projectLayers.push({
+  type:file.type.startsWith("video/") ? "video" : "photo",
+  name:file.name,
+  icon:file.type.startsWith("video/") ? "🎬" : "🖼️",
+  file:file
+ });
+
+ renderLayers();
+ e.target.value = "";
+};
+
+$("audioLayerInput").onchange = e => {
+ const file = e.target.files[0];
+ if(!file) return;
+
+ projectLayers.push({
+  type:"audio",
+  name:file.name,
+  icon:"🎵",
+  file:file
+ });
+
+ renderLayers();
+ e.target.value = "";
+};
+ 
 </script>
 
 </body>
