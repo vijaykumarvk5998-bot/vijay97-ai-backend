@@ -292,7 +292,7 @@ function applyPreview(){
  updateLabels();
  const target=mode==="photo"?$("imagePreview"):$("videoPreview");
  target.style.filter=filterString();
- target.style.transform=`scale(${1+value("sharpness")/1200})`;
+ target.style.transform="none";
  target.style.opacity="1";
  target.style.boxShadow=value("vignette")?`inset 0 0 50px rgba(0,0,0,${value("vignette")/150})`:"none";
 }
