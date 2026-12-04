@@ -813,4 +813,503 @@ footer{
 </footer>
 
 <!-- PART 2 END -->
+ 
+<!-- PART 3 START -->
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+let mode = "photo";
+let imageURL = "";
+let videoURL = "";
+let originalImage = null;
+let originalVideo = null;
+
+let currentRatio = "9/16";
+let scale = 100;
+let posX = 0;
+let posY = 0;
+let rotation = 0;
+
+let projectLayers = [];
+let layerId = 0;
+
+const sliderIds = [
+ "brightness","contrast","saturation","opacity",
+ "blur","grayscale","sepia","hue",
+ "temperature","fade","vignette"
+];
+
+function value(id){
+ return Number($(id).value);
+}
+
+function filterString(){
+ return [
+  `brightness(${value("brightness")}%)`,
+  `contrast(${value("contrast")}%)`,
+  `saturate(${value("saturation")}%)`,
+  `blur(${value("blur")}px)`,
+  `grayscale(${value("grayscale")}%)`,
+  `sepia(${value("sepia")}%)`,
+  `hue-rotate(${value("hue")}deg)`
+ ].join(" ");
+}
+
+function applyPreview(){
+ const image = $("imagePreview");
+ const video = $("videoPreview");
+
+ const transform =
+  `translate(${posX}px,${posY}px) rotate(${rotation}deg) scale(${scale/100})`;
+
+ [image,video].forEach(element=>{
+  element.style.transform = transform;
+  element.style.filter = filterString();
+  element.style.opacity = value("opacity")/100;
+ });
+
+ sliderIds.forEach(id=>{
+  const output = $(id+"Value");
+  if(output) output.textContent = value(id);
+ });
+
+ $("scaleValue").textContent = scale+"%";
+ $("posXValue").textContent = posX;
+ $("posYValue").textContent = posY;
+ $("rotationValue").textContent = rotation+"°";
+
+ $("preview").style.boxShadow =
+  value("vignette") ?
+  `inset 0 0 ${value("vignette")*1.5}px rgba(0,0,0,${value("vignette")/100})` :
+  "none";
+}
+
+function setMode(newMode){
+ mode = newMode;
+
+ $("photoTab").classList.toggle("active",mode==="photo");
+ $("videoTab").classList.toggle("active",mode==="video");
+
+ $("imagePreview").style.display =
+  mode==="photo" && imageURL ? "block":"none";
+
+ $("videoPreview").style.display =
+  mode==="video" && videoURL ? "block":"none";
+
+ const hasMedia = mode==="photo" ? !!imageURL : !!videoURL;
+ $("emptyPreview").style.display = hasMedia ? "none":"flex";
+
+ applyPreview();
+}
+
+$("photoTab").onclick=()=>setMode("photo");
+$("videoTab").onclick=()=>setMode("video");
+
+$("fileInput").onchange=e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+
+ if(mode==="photo"){
+  if(!file.type.startsWith("image/")){
+   alert("Please select an image.");
+   e.target.value="";
+   return;
+  }
+
+  if(imageURL)URL.revokeObjectURL(imageURL);
+
+  imageURL=URL.createObjectURL(file);
+  $("imagePreview").src=imageURL;
+  originalImage=$("imagePreview");
+
+  originalImage.onload=()=>{
+   applyRatioFrame();
+   applyPreview();
+  };
+
+ }else{
+  if(!file.type.startsWith("video/")){
+   alert("Please select a video.");
+   e.target.value="";
+   return;
+  }
+
+  if(videoURL)URL.revokeObjectURL(videoURL);
+
+  videoURL=URL.createObjectURL(file);
+  $("videoPreview").src=videoURL;
+  originalVideo=$("videoPreview");
+ }
+
+ setMode(mode);
+ e.target.value="";
+};
+
+function applyRatioFrame(){
+ const preview=$("preview");
+
+ if(currentRatio==="original"){
+  if(mode==="photo" && originalImage && originalImage.naturalWidth){
+   preview.style.aspectRatio =
+    originalImage.naturalWidth+"/"+originalImage.naturalHeight;
+  }else if(mode==="video" && originalVideo && originalVideo.videoWidth){
+   preview.style.aspectRatio =
+    originalVideo.videoWidth+"/"+originalVideo.videoHeight;
+  }else{
+   preview.style.aspectRatio="9/16";
+  }
+ }else{
+  preview.style.aspectRatio=currentRatio;
+ }
+
+ preview.style.height="auto";
+ preview.style.maxHeight="560px";
+
+ document.querySelectorAll(".ratio").forEach(btn=>{
+  btn.classList.toggle(
+   "active",
+   btn.dataset.ratio===currentRatio
+  );
+ });
+}
+
+document.querySelectorAll(".ratio").forEach(btn=>{
+ btn.onclick=()=>{
+  currentRatio=btn.dataset.ratio;
+  applyRatioFrame();
+ };
+});
+
+document.querySelectorAll(".tooltab").forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll(".tooltab").forEach(b=>
+   b.classList.remove("active")
+  );
+
+  document.querySelectorAll(".toolpanel").forEach(panel=>
+   panel.classList.add("hidden")
+  );
+
+  btn.classList.add("active");
+  $(btn.dataset.panel).classList.remove("hidden");
+ };
+});
+
+sliderIds.forEach(id=>{
+ $(id).oninput=applyPreview;
+});
+
+$("scale").oninput=()=>{
+ scale=value("scale");
+ applyPreview();
+};
+
+$("posX").oninput=()=>{
+ posX=value("posX");
+ applyPreview();
+};
+
+$("posY").oninput=()=>{
+ posY=value("posY");
+ applyPreview();
+};
+
+$("rotation").oninput=()=>{
+ rotation=value("rotation");
+ applyPreview();
+};
+
+$("zoomIn").onclick=()=>{
+ scale=Math.min(300,scale+10);
+ $("scale").value=scale;
+ applyPreview();
+};
+
+$("zoomOut").onclick=()=>{
+ scale=Math.max(50,scale-10);
+ $("scale").value=scale;
+ applyPreview();
+};
+
+$("transformReset").onclick=resetTransform;
+
+function resetTransform(){
+ posX=0;
+ posY=0;
+ scale=100;
+ rotation=0;
+
+ $("scale").value=100;
+ $("posX").value=0;
+ $("posY").value=0;
+ $("rotation").value=0;
+
+ applyPreview();
+}
+
+function renderLayers(){
+ const list=$("layerList");
+ list.innerHTML="";
+
+ if(projectLayers.length===0){
+  list.innerHTML='<div class="layer-item">No layers added</div>';
+  return;
+ }
+
+ projectLayers.forEach(layer=>{
+  const item=document.createElement("div");
+  item.className="layer-item";
+
+  const row=document.createElement("div");
+  row.className="layer-row";
+
+  const name=document.createElement("span");
+  name.className="layer-name";
+  name.textContent=layer.icon+" "+layer.name;
+
+  const del=document.createElement("button");
+  del.className="layer-delete";
+  del.textContent="Delete";
+  del.onclick=()=>deleteLayer(layer.id);
+
+  row.append(name,del);
+  item.appendChild(row);
+
+  if(layer.type==="audio" && layer.url){
+   const audio=document.createElement("audio");
+   audio.className="layer-audio";
+   audio.controls=true;
+   audio.src=layer.url;
+   item.appendChild(audio);
+  }
+
+  list.appendChild(item);
+ });
+}
+
+function deleteLayer(id){
+ const index=projectLayers.findIndex(layer=>layer.id===id);
+ if(index<0)return;
+
+ const layer=projectLayers[index];
+
+ if(layer.url)URL.revokeObjectURL(layer.url);
+
+ projectLayers.splice(index,1);
+ renderLayers();
+ renderMediaLayers();
+ renderTextLayers();
+}
+
+function addLayer(file,type){
+ const url=URL.createObjectURL(file);
+ const id=++layerId;
+
+ projectLayers.push({
+  id,
+  type,
+  name:file.name,
+  file,
+  url,
+  icon:type==="video"?"🎬":
+       type==="photo"?"🖼️":"🎵"
+ });
+
+ renderLayers();
+ renderMediaLayers();
+}
+
+function renderMediaLayers(){
+ const container=$("layerMediaContainer");
+ container.innerHTML="";
+
+ projectLayers.forEach(layer=>{
+  if(layer.type!=="photo" && layer.type!=="video")return;
+
+  let element;
+
+  if(layer.type==="photo"){
+   element=document.createElement("img");
+   element.src=layer.url;
+  }else{
+   element=document.createElement("video");
+   element.src=layer.url;
+   element.muted=true;
+   element.playsInline=true;
+  }
+
+  element.className="layer-media-object";
+  container.appendChild(element);
+ });
+}
+
+function renderTextLayers(){
+ const container=$("textOverlay");
+ container.innerHTML="";
+
+ projectLayers.filter(layer=>layer.type==="text").forEach(layer=>{
+  const text=document.createElement("div");
+  text.className="text-layer";
+  text.textContent=layer.name;
+  container.appendChild(text);
+ });
+}
+
+$("addMedia").onclick=()=>$("mediaLayerInput").click();
+$("addAudio").onclick=()=>$("audioLayerInput").click();
+
+$("mediaLayerInput").onchange=e=>{
+ [...e.target.files].forEach(file=>{
+  if(file.type.startsWith("image/")){
+   addLayer(file,"photo");
+  }else if(file.type.startsWith("video/")){
+   addLayer(file,"video");
+  }
+ });
+ e.target.value="";
+};
+
+$("audioLayerInput").onchange=e=>{
+ [...e.target.files].forEach(file=>{
+  if(file.type.startsWith("audio/")){
+   addLayer(file,"audio");
+  }
+ });
+ e.target.value="";
+};
+
+$("addText").onclick=()=>{
+ const content=prompt("Enter your text:");
+ if(!content)return;
+
+ projectLayers.push({
+  id:++layerId,
+  type:"text",
+  name:content,
+  icon:"🔤"
+ });
+
+ renderLayers();
+ renderTextLayers();
+};
+
+$("addBackground").onclick=()=>{
+ const color=prompt("Enter background color:","#18243a");
+ if(!color)return;
+
+ $("backgroundOverlay").style.background=color;
+
+ projectLayers.push({
+  id:++layerId,
+  type:"background",
+  name:color,
+  icon:"🌄"
+ });
+
+ renderLayers();
+};
+
+$("resetBtn").onclick=()=>{
+ sliderIds.forEach(id=>{
+  $(id).value =
+   ["brightness","contrast","saturation","opacity"].includes(id)
+   ?100:0;
+ });
+
+ $("backgroundOverlay").style.background="transparent";
+ resetTransform();
+ applyPreview();
+};
+
+$("downloadBtn").onclick=()=>{
+ if(mode!=="photo"){
+  alert("Video export is not connected yet.");
+  return;
+ }
+
+ if(!imageURL || !originalImage || !originalImage.complete){
+  alert("Please upload a photo first.");
+  return;
+ }
+
+ const img=originalImage;
+ const canvas=document.createElement("canvas");
+ const ctx=canvas.getContext("2d");
+
+ let ratio=img.naturalWidth/img.naturalHeight;
+
+ if(currentRatio!=="original"){
+  const parts=currentRatio.split("/");
+  ratio=Number(parts[0])/Number(parts[1]);
+ }
+
+ const sourceRatio=img.naturalWidth/img.naturalHeight;
+ let sx=0,sy=0,sw=img.naturalWidth,sh=img.naturalHeight;
+
+ if(sourceRatio>ratio){
+  sw=img.naturalHeight*ratio;
+  sx=(img.naturalWidth-sw)/2;
+ }else{
+  sh=img.naturalWidth/ratio;
+  sy=(img.naturalHeight-sh)/2;
+ }
+
+ canvas.width=Math.max(1,Math.round(sw));
+ canvas.height=Math.max(1,Math.round(sh));
+
+ ctx.save();
+
+ ctx.filter=filterString();
+ ctx.globalAlpha=value("opacity")/100;
+
+ const zoom=scale/100;
+
+ ctx.translate(canvas.width/2+posX,canvas.height/2+posY);
+ ctx.rotate(rotation*Math.PI/180);
+ ctx.scale(zoom,zoom);
+
+ ctx.drawImage(
+  img,
+  sx,sy,sw,sh,
+  -canvas.width/2,
+  -canvas.height/2,
+  canvas.width,
+  canvas.height
+ );
+
+ ctx.restore();
+
+ canvas.toBlob(blob=>{
+  if(!blob){
+   alert("Download failed.");
+   return;
+  }
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="VIJAY97-EDIT.jpg";
+  a.click();
+
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+ },"image/jpeg",0.95);
+};
+
+$("videoPreview").addEventListener("loadedmetadata",()=>{
+ if(currentRatio==="original")applyRatioFrame();
+});
+
+applyPreview();
+applyRatioFrame();
+renderLayers();
+
+</script>
+
+</body>
+</html>
+<!-- PART 3 END -->
+
 
