@@ -451,6 +451,95 @@ footer {
 </main>
 
 <footer>VIJAY97 AI STUDIO • CREATE WITH QUALITY</footer>
+
+function addVignette(ctx, canvas) {
+  const amount = val("vignette");
+  if (!amount) return;
+
+  const w = canvas.width;
+  const h = canvas.height;
+
+  const gradient = ctx.createRadialGradient(
+    w/2, h/2, Math.min(w,h)*0.2,
+    w/2, h/2, Math.max(w,h)*0.75
+  );
+
+  gradient.addColorStop(0, "rgba(0,0,0,0)");
+  gradient.addColorStop(1, `rgba(0,0,0,${amount/120})`);
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, w, h);
+}
+
+// DOWNLOAD PHOTO
+
+$("downloadBtn").addEventListener("click", () => {
+  if (mode !== "photo") {
+    alert("Video export is not available yet.");
+    return;
+  }
+
+  if (!originalImage) {
+    alert("Upload a photo first.");
+    return;
+  }
+
+  try {
+    const img = originalImage;
+    const crop = getCrop(img);
+
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(crop.sw);
+    canvas.height = Math.round(crop.sh);
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.filter = `
+      brightness(${Math.max(0,val("brightness")+val("exposure")*0.35)}%)
+      contrast(${Math.max(0,val("contrast")+val("highlights")*0.1)}%)
+      saturate(${Math.max(0,val("saturation")+val("vibrance")*0.35)}%)
+      blur(${val("blur")}px)
+      grayscale(${val("grayscale")}%)
+      sepia(${val("sepia")}%)
+    `;
+
+    ctx.drawImage(
+      img,
+      crop.sx, crop.sy, crop.sw, crop.sh,
+      0, 0, canvas.width, canvas.height
+    );
+
+    ctx.filter = "none";
+
+    processPixels(ctx, canvas);
+    addVignette(ctx, canvas);
+
+    canvas.toBlob(blob => {
+      if (!blob) {
+        alert("Unable to create image.");
+        return;
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "VIJAY97-Enhanced-Photo.png";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }, "image/png");
+
+  } catch (error) {
+    console.error(error);
+    alert("Download failed. Please try again.");
+  }
+});
+
+applyPreview();
+</script>
+
 </body>
-</html>
-                  
+</html>        
