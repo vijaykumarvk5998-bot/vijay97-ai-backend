@@ -133,23 +133,19 @@ footer{text-align:center;color:#777;font-size:10px;padding:15px}
   min-height:200px;
   max-height:320px;
  }
-.side {
-  display: flex;
-  position: relative;
-  top: auto;
-  width: 100%;
-  height: 32vh;
-  min-height: 0;
-  max-height: 32vh;
-  overflow-y: auto;
-  flex-shrink: 1;
-}
+ .side {
+  display:flex;
+  position:relative;
+  top:auto;
+  width:100%;
+  height:auto;
+  min-height:0;
+  overflow:visible;
  }
  .controls {
-  height: auto;
-  min-height: 0;
-  overflow: visible;
- }
+  height:auto;
+  min-height:0;
+  overflow:visible;
  }
  .toolpanel {
   overflow:visible;
@@ -310,16 +306,13 @@ header, .creator, footer {
   }
    .preview {
   width: 100%;
-  height: 280px !important;
-  min-height: 280px !important;
-  max-height: 280px !important;
+  height: 180px !important;
+  min-height: 180px !important;
+  max-height: 180px !important;
   margin: auto;
   flex-shrink: 0;
   overflow: hidden;
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
    }
   
   }
@@ -729,4 +722,11 @@ $("downloadBtn").onclick=()=>{
  }
 
  const canvas=document.createElement("canvas");
- const ctx=canvas
+ const ctx=canvas.getContext("2d");
+
+ canvas.width=Math.round(width);
+ canvas.height=Math.round(height);
+
+ ctx.filter=filterString();
+
+                      
