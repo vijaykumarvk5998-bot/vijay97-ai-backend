@@ -543,6 +543,274 @@ footer{
 
 </section>
 </main>
-</body>
-  </html>
-  
+<!-- PART 2 START -->
+
+<aside class="sidebar">
+
+ <div class="section-title">EDITING TOOLS</div>
+
+ <div class="tooltabs">
+
+  <button class="tooltab active" data-panel="adjustPanel">
+   ADJUST
+  </button>
+
+  <button class="tooltab" data-panel="ratioPanel">
+   RATIO
+  </button>
+
+  <button class="tooltab" data-panel="transformPanel">
+   TRANSFORM
+  </button>
+
+  <button class="tooltab" data-panel="layers">
+   LAYERS
+  </button>
+
+ </div>
+
+ <!-- ADJUST PANEL -->
+
+ <div class="toolpanel" id="adjustPanel">
+
+  <div class="section-title">IMAGE ADJUSTMENTS</div>
+
+  <div class="control">
+   <div class="control-head">
+    <label>Brightness</label>
+    <span id="brightnessValue">100</span>
+   </div>
+   <input type="range" id="brightness" min="0" max="200" value="100">
+  </div>
+
+  <div class="control">
+   <div class="control-head">
+    <label>Contrast</label>
+    <span id="contrastValue">100</span>
+   </div>
+   <input type="range" id="contrast" min="0" max="200" value="100">
+  </div>
+
+  <div class="control">
+   <div class="control-head">
+    <label>Saturation</label>
+    <span id="saturationValue">100</span>
+   </div>
+   <input type="range" id="saturation" min="0" max="200" value="100">
+  </div>
+
+  <div class="control">
+   <div class="control-head">
+    <label>Opacity</label>
+    <span id="opacityValue">100</span>
+   </div>
+   <input type="range" id="opacity" min="0" max="100" value="100">
+  </div>
+
+  <div class="control">
+   <div class="control-head">
+    <label>Blur</label>
+    <span id="blurValue">0</span>
+   </div>
+   <input type="range" id="blur" min="0" max="20" value="0">
+  </div>
+
+  <div class="control">
+   <div class="control-head">
+    <label>Grayscale</label>
+    <span id="grayscaleValue">0</span>
+   </div>
+   <input type="range" id="grayscale" min="0" max="100" value="0">
+  </div>
+
+  <div class="control">
+   <div class="control-head">
+    <label>Sepia</label>
+    <span id="sepiaValue">0</span>
+   </div>
+   <input type="range" id="sepia" min="0" max="100" value="0">
+  </div>
+
+  <div class="control">
+   <div class="control-head">
+    <label>Hue</label>
+    <span id="hueValue">0</span>
+   </div>
+   <input type="range" id="hue" min="0" max="360" value="0">
+  </div>
+
+  <div class="control">
+   <div class="control-head">
+    <label>Temperature</label>
+    <span id="temperatureValue">0</span>
+   </div>
+   <input type="range" id="temperature" min="-100" max="100" value="0">
+  </div>
+
+  <div class="control">
+   <div class="control-head">
+    <label>Fade</label>
+    <span id="fadeValue">0</span>
+   </div>
+   <input type="range" id="fade" min="0" max="100" value="0">
+  </div>
+
+  <div class="control">
+   <div class="control-head">
+    <label>Vignette</label>
+    <span id="vignetteValue">0</span>
+   </div>
+   <input type="range" id="vignette" min="0" max="100" value="0">
+  </div>
+
+ </div>
+
+ <!-- RATIO PANEL -->
+
+ <div class="toolpanel hidden" id="ratioPanel">
+
+  <div class="section-title">ASPECT RATIO</div>
+
+  <div class="ratio-grid">
+
+   <button class="ratio active" data-ratio="original">
+    Original
+   </button>
+
+   <button class="ratio" data-ratio="1/1">
+    1:1
+   </button>
+
+   <button class="ratio" data-ratio="4/5">
+    4:5
+   </button>
+
+   <button class="ratio" data-ratio="9/16">
+    9:16
+   </button>
+
+   <button class="ratio" data-ratio="16/9">
+    16:9
+   </button>
+
+   <button class="ratio" data-ratio="3/2">
+    3:2
+   </button>
+
+  </div>
+
+ </div>
+
+ <!-- TRANSFORM PANEL -->
+
+ <div class="toolpanel hidden" id="transformPanel">
+
+  <div class="section-title">TRANSFORM & POSITION</div>
+
+  <div class="control">
+   <div class="control-head">
+    <label>Zoom / Scale</label>
+    <span id="scaleValue">100%</span>
+   </div>
+   <input type="range" id="scale" min="50" max="300" value="100">
+  </div>
+
+  <div class="control">
+   <div class="control-head">
+    <label>Horizontal Position</label>
+    <span id="posXValue">0</span>
+   </div>
+   <input type="range" id="posX" min="-300" max="300" value="0">
+  </div>
+
+  <div class="control">
+   <div class="control-head">
+    <label>Vertical Position</label>
+    <span id="posYValue">0</span>
+   </div>
+   <input type="range" id="posY" min="-300" max="300" value="0">
+  </div>
+
+  <div class="control">
+   <div class="control-head">
+    <label>Rotation</label>
+    <span id="rotationValue">0°</span>
+   </div>
+   <input type="range" id="rotation" min="-180" max="180" value="0">
+  </div>
+
+  <div class="transform-buttons">
+
+   <button class="small-btn" id="zoomOut">
+    − Zoom
+   </button>
+
+   <button class="small-btn" id="zoomIn">
+    + Zoom
+   </button>
+
+  </div>
+
+  <button class="small-btn" id="transformReset"
+   style="width:100%;margin-top:9px">
+   RESET TRANSFORM
+  </button>
+
+ </div>
+
+ <!-- LAYERS PANEL -->
+
+ <div class="toolpanel hidden" id="layers">
+
+  <div class="section-title">LAYER MANAGER</div>
+
+  <div class="layer-actions">
+
+   <button class="layer-btn" id="addMedia">
+    + MEDIA
+   </button>
+
+   <button class="layer-btn" id="addText">
+    + TEXT
+   </button>
+
+   <button class="layer-btn" id="addAudio">
+    + AUDIO
+   </button>
+
+   <button class="layer-btn" id="addBackground">
+    + BACKGROUND
+   </button>
+
+  </div>
+
+  <input
+   type="file"
+   id="mediaLayerInput"
+   accept="image/*,video/*"
+   multiple
+  >
+
+  <input
+   type="file"
+   id="audioLayerInput"
+   accept="audio/*"
+   multiple
+  >
+
+  <div class="section-title">PROJECT LAYERS</div>
+
+  <div class="layer-list" id="layerList">
+   <div class="layer-item">No layers added</div>
+  </div>
+
+ </div>
+
+</aside>
+
+<footer>
+ VIJAY97 AI STUDIO · CREATIVE EDITING WORKSPACE
+</footer>
+
+<!-- PART 2 END -->
+
