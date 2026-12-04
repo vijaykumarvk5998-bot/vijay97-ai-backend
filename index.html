@@ -641,37 +641,6 @@ $("downloadBtn").onclick=()=>{
 
 applyPreview();
 </script>
- 
-<script>
-document.querySelectorAll(".ratio").forEach(button => {
-  button.addEventListener("click", () => {
-    const ratio = button.dataset.ratio;
-
-    document.querySelectorAll(".ratio").forEach(btn => {
-      btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    const preview = document.querySelector(
-      "#preview, .preview, #previewArea, .preview-area"
-    );
-
-    if (!preview) {
-      alert("Preview element not found. Need to connect the correct preview frame.");
-      return;
-    }
-
-    if (ratio === "original") {
-      preview.style.aspectRatio = "auto";
-    } else {
-      preview.style.aspectRatio = ratio.replace("/", " / ");
-    }
-
-    preview.style.overflow = "hidden";
-  });
-});
-</script>
 
 </body>
      </html>
