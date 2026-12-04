@@ -558,7 +558,52 @@ document.querySelectorAll(".tooltab").forEach(btn=>{
   btn.classList.add("active");
 
   ratio = btn.dataset.ratio;
+  
+function applyRatioFrame(){
+ const frame = $("preview");
+ const img = $("imagePreview");
+ const video = $("videoPreview");
 
+ // Keep preview container fixed
+ frame.style.width = "100%";
+ frame.style.height = "min(55vh, 500px)";
+ frame.style.overflow = "hidden";
+ frame.style.display = "flex";
+ frame.style.alignItems = "center";
+ frame.style.justifyContent = "center";
+
+ if(ratio === "original"){
+   img.style.width = "100%";
+   img.style.height = "100%";
+   img.style.objectFit = "contain";
+   video.style.width = "100%";
+   video.style.height = "100%";
+   video.style.objectFit = "contain";
+   return;
+ }
+
+ const [w,h] = ratio.split("/").map(Number);
+ if(!w || !h) return;
+
+ const maxW = frame.clientWidth;
+ const maxH = frame.clientHeight;
+
+ let fw = maxW;
+ let fh = fw * h / w;
+
+ if(fh > maxH){
+   fh = maxH;
+   fw = fh * w / h;
+ }
+
+ [img,video].forEach(el=>{
+   el.style.width = fw + "px";
+   el.style.height = fh + "px";
+   el.style.objectFit = "cover";
+   el.style.flexShrink = "0";
+ });
+}
+  
   applyRatioFrame();
  });
 });
