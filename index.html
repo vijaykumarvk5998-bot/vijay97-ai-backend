@@ -159,122 +159,195 @@ footer{text-align:center;color:#777;font-size:10px;padding:15px}
  
     
 /* WEBSITE SCROLL + FIXED EDITING PANEL */
+/* VIJAY97 RESPONSIVE EDITOR */
 
 html, body {
   width: 100%;
-  min-height: 100%;
-  height: auto;
+  height: 100%;
   margin: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
 body {
-  display: block;
+  display: flex;
+  flex-direction: column;
+}
+
+header, .creator, footer {
+  flex-shrink: 0;
 }
 
 .app {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  height: auto;
-  min-height: 100vh;
-  overflow: visible;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 12px;
+  width: 100%;
+  max-width: 1400px;
+  height: calc(100dvh - 125px);
+  min-height: 0;
+  margin: auto;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.workspace {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.preview {
+  width: 100%;
+  height: min(55vh, 500px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#imagePreview, #videoPreview {
+  display: none;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 .side {
-  position: sticky;
-  top: 10px;
-  align-self: start;
-  height: calc(100vh - 90px);
+  position: static;
+  height: 100%;
+  min-height: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
-.controls {
-  flex: 1;
-  min-height: 0;
-  height: auto;
-  overflow: hidden;
-}
-
-.toolpanel {
-  overflow: visible;
-}
-
-.workspace {
-  min-height: 0;
-}
 .toolrail {
   display: flex;
-  width: fit-content;
-  max-width: 100%;
-  gap: 4px;
-  padding: 5px;
-  border-radius: 9px;
-  background: rgba(8,11,22,.82);
+  flex-shrink: 0;
+  gap: 5px;
+  padding: 7px;
+  overflow-x: auto;
 }
 
 .tooltab {
-  font-size: 10px;
-  padding: 6px 9px;
+  font-size: 11px;
+  padding: 7px 9px;
   white-space: nowrap;
   opacity: .5;
 }
 
 .tooltab.active {
   opacity: 1;
-  border-color: var(--gold);
-  color: var(--gold2);
 }
- @media (max-width: 760px) {
-  html, body {
-    width: 100%;
-    overflow-x: hidden;
-    overflow-y: auto;
+
+.controls {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media(max-width:760px) {
+  header {
+    height: 52px;
+    padding: 8px 10px;
+  }
+
+  .logo {
+    font-size: 15px;
+  }
+
+  .header-right {
+    font-size: 9px;
+  }
+
+  .creator {
+    padding: 7px 3px;
+    font-size: 11px;
   }
 
   .app {
-    display: flex !important;
-    flex-direction: column !important;
+    display: flex;
+    flex-direction: column;
     width: 100%;
-    height: auto;
+    height: calc(100dvh - 91px);
     min-height: 0;
-    padding: 8px;
-    gap: 8px;
-    box-sizing: border-box;
+    padding: 7px;
+    gap: 7px;
+    overflow: hidden;
   }
 
   .workspace {
+    flex: 0 0 auto;
     width: 100%;
-    min-width: 0;
-    min-height: 0;
-    padding: 9px;
-    box-sizing: border-box;
+    padding: 8px;
+    gap: 7px;
+  }
+
+  .tabs .tab {
+    padding: 7px 12px;
+    font-size: 11px;
   }
 
   .preview {
     width: 100%;
-    height: 39vh !important;
-    min-height: 230px;
-    max-height: 420px;
-    box-sizing: border-box;
+    height: 29dvh;
+    min-height: 160px;
+    max-height: 260px;
+    margin: auto;
+  }
+
+  .actions {
+    gap: 5px;
+  }
+
+  .action {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .workspace .note {
+    display: none;
   }
 
   .side {
-    position: static !important;
+    flex: 1;
     width: 100%;
-    height: auto !important;
     min-height: 0;
-    overflow: visible;
+    height: auto;
+  }
+
+  .side-head {
+    padding: 8px 10px;
+  }
+
+  .side-head h3 {
+    font-size: 13px;
+  }
+
+  .toolrail {
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .tooltab {
+    font-size: 10px;
+    padding: 6px 9px;
   }
 
   .controls {
-    height: auto;
+    flex: 1;
     min-height: 0;
-    overflow: visible;
+    overflow-y: auto;
+    padding: 10px;
   }
- }
+
+  footer {
+    display: none;
+  }
+}
 </style>
 </head>
 <body>
