@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b16">
+<title>Vijay97 Enhance AI</title>
+<style>
+:root{--bg:#080b16;--panel:#11182a;--panel2:#151f35;--line:#26344e;--text:#f4f7ff;--muted:#9aa8c2;--blue:#65a7ff;--cyan:#55e0e2;--purple:#9d7cff;--green:#69e3b1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#25336a 0,transparent 35%),radial-gradient(ellipse at 0 40%,#18244b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.wrap{max-width:1120px;margin:auto;padding:22px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.4px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;box-shadow:0 8px 28px #5c8cff55}.logo svg{width:23px}.pill{border:1px solid #395079;background:#172440;color:#c7d8ff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700}
+.hero{text-align:center;margin:34px auto 28px;max-width:720px}.eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.06;letter-spacing:-2px;margin:12px 0}.grad{background:linear-gradient(90deg,#fff,#82baff 45%,#b89cff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0 auto;max-width:590px}
+.tabs{display:flex;gap:8px;justify-content:center;margin:24px 0}.tab{border:1px solid var(--line);background:#10182a;color:#bdc9df;padding:11px 18px;border-radius:12px;font-weight:700;cursor:pointer}.tab.active{background:linear-gradient(120deg,#275b9b,#5d4eae);border-color:#7399ed;color:white}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:18px;align-items:start}.card{background:linear-gradient(160deg,#141d31f2,#0f1627f2);border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 18px 60px #0003}.card h2{font-size:16px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted);margin:0 0 16px}
+.drop{border:1.5px dashed #526b99;border-radius:16px;min-height:210px;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(135deg,#17274688,#201d4088);cursor:pointer;transition:.2s}.drop:hover{border-color:var(--cyan);background:#1b2c4b}.drop strong{display:block;font-size:15px;margin:8px 0 3px}.drop small{color:var(--muted)}.upicon{width:48px;height:48px;border-radius:15px;background:#263d66;display:grid;place-items:center;color:#9bc4ff;font-size:23px;margin:auto}
+.preview{display:none;margin-top:15px}.preview.show{display:block}.mediaFrame{background:#080c16;border-radius:14px;overflow:hidden;min-height:180px;display:grid;place-items:center;position:relative}.mediaFrame img,.mediaFrame video{max-width:100%;max-height:430px;display:block}.empty{color:#7888a5;padding:30px;text-align:center}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button,.btn{font:inherit}.primary{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,#438ff0,#8669e8);color:#fff;font-weight:800;cursor:pointer}.secondary{border:1px solid #344767;border-radius:12px;padding:10px 14px;background:#17223a;color:#d8e4fb;font-weight:700;cursor:pointer}.primary:disabled,.secondary:disabled{opacity:.4;cursor:not-allowed}
+.control{margin:17px 0}.control label{display:flex;justify-content:space-between;color:#dce6f8;font-size:13px;margin-bottom:7px}.control output{color:var(--cyan);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#7caeff}
+.quality{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.quality button{padding:10px 5px;border-radius:10px;border:1px solid #344767;background:#121d31;color:#c6d3e8;font-weight:700;cursor:pointer}.quality button.sel{border-color:#8c9dff;background:#25284c;color:#fff}
+.status{display:none;margin-top:12px;padding:10px 12px;background:#142d2a;border:1px solid #286b59;color:#9ef0cc;border-radius:11px;font-size:12px}.status.show{display:block}
+.side .card+ .card{margin-top:14px}.feature{display:flex;gap:11px;margin:14px 0}.ico{flex:0 0 34px;height:34px;border-radius:11px;background:#24365b;display:grid;place-items:center;color:#a9caff}.feature b{display:block;font-size:13px}.feature span{font-size:12px;color:var(--muted)}
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:10px}.price{border:1px solid #314361;background:#121d31;border-radius:14px;padding:13px}.price.pro{border-color:#7b6bd1;background:linear-gradient(145deg,#27234d,#17213a)}.price h3{margin:0;font-size:14px}.price strong{font-size:23px;display:block;margin:6px 0}.price small{font-size:11px;color:var(--muted)}
+.note{font-size:11px;color:#8190aa;margin-top:14px;line-height:1.5}.foot{text-align:center;color:#7786a1;font-size:11px;margin-top:26px}
+.hidden{display:none!important}
+
+.toolgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.toolbtn{border:1px solid #344767;background:#121d31;color:#dce6f8;border-radius:10px;padding:10px 5px;font-size:12px;font-weight:700;cursor:pointer}
+.toolbtn:active,.toolbtn.active{border-color:#8c9dff;background:#25284c;color:#fff}
+.toolpanel{margin-top:12px;border:1px solid #344767;background:#0d1526;border-radius:12px;padding:12px;font-size:13px}
+.toolpanel p{color:var(--muted);font-size:12px;margin:5px 0 0}
+.toolpanel input,.toolpanel select{max-width:100%;margin-top:8px;background:#17223a;color:#fff;border:1px solid #425779;border-radius:8px;padding:8px}
+.toolpanel .toolrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.toolpanel button{border:1px solid #526b99;background:#203252;color:#fff;border-radius:8px;padding:8px 10px;cursor:pointer}
+@media(max-width:430px){.toolgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.wrap{padding:15px 12px 40px}.top{margin-bottom:22px}.hero{margin:22px auto}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side .card+.card{margin:0}.card{padding:15px}.drop{min-height:175px}}
+@media(max-width:430px){.side{grid-template-columns:1fr}.brand{font-size:16px}.pill{font-size:10px}.tabs .tab{flex:1;padding:10px 8px}.pricing{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/></svg></div>Vijay97 <span class="grad">Enhance AI</span></div><div class="pill">✦ AI STUDIO · BETA</div></header>
+<section class="hero"><div class="eyebrow">Make every frame shine</div><h1>Upgrade your visuals<br><span class="grad">with one click.</span></h1><p>Enhance photos and videos with a clean, simple studio. Upload a file, tune the look, preview your result and export.</p></section>
+<div class="tabs"><button class="tab active" id="photoTab">▧ Photo enhancer</button><button class="tab" id="videoTab">▷ Video enhancer</button></div>
+<div class="layout">
+<main class="card">
+<h2 id="workTitle">Photo enhancement</h2><p class="sub" id="workSub">Upload a photo to improve its look.</p>
+<label class="drop" for="fileInput" id="drop"><div><div class="upicon">↑</div><strong>Choose a photo or drop it here</strong><small>JPG, PNG or WebP · processed in this browser</small></div></label>
+<input id="fileInput" type="file" accept="image/*" hidden>
+<div class="preview" id="preview"><div class="mediaFrame" id="mediaFrame"><div class="empty">Your preview will appear here</div></div>
+<div class="actions"><button class="primary" id="enhanceBtn">✦ Enhance photo</button><button class="secondary" id="resetBtn">Reset</button><button class="secondary" id="downloadBtn" disabled title="Available after automatic enhancement">↓ Download (after enhance)</button></div></div>
+<div id="videoHint" class="note hidden">Video mode: upload an MP4/WebM clip. The prototype applies a live visual enhancement preview and can export a processed silent video where your browser supports recording. Full AI video restoration needs a server-side AI model.</div>
+<div class="status" id="status"></div>
+</main>
+<aside class="side">
+<section class="card"><h2>Enhancement controls</h2><p class="sub">Fine-tune your result</p>
+<div class="actions" style="margin:0 0 14px"><button class="primary" id="autoColorBtn" type="button">✦ Auto colour</button><button class="secondary" id="resetAllBtn" type="button">Reset all</button></div>
+<div class="control"><label>Brightness <output id="brightVal">108%</output></label><input id="bright" type="range" min="70" max="150" value="108"></div>
+<div class="control"><label>Contrast <output id="contrastVal">118%</output></label><input id="contrast" type="range" min="70" max="160" value="118"></div>
+<div class="control"><label>Saturation <output id="satVal">112%</output></label><input id="sat" type="range" min="0" max="180" value="112"></div>
+<div class="control"><label>Sharpness <output id="sharpVal">35%</output></label><input id="sharp" type="range" min="0" max="100" value="35"></div>
+<div class="control"><label>Tint <output id="tintVal">0</output></label><input id="tint" type="range" min="-50" max="50" value="0"></div>
+<div class="control"><label>Warmth <output id="warmVal">0</output></label><input id="warm" type="range" min="-50" max="50" value="0"></div>
+<div class="control"><label>Export quality</label><div class="quality"><button class="sel" data-q="1">HD</button><button data-q="2">2K*</button><button data-q="4">4K*</button></div></div>
+<p class="note">*Higher export sizes are canvas-resized in this demo; this is not true AI super-resolution.</p>
+</section>
+<section class="card" id="editTools"><h2>Photo editing studio</h2><p class="sub">More creative tools for your photo</p>
+<div class="toolgrid">
+<button class="toolbtn" data-tool="crop">▣ Crop</button>
+<button class="toolbtn" data-tool="rotate">↻ Rotate</button>
+<button class="toolbtn" data-tool="hue">◉ Hue shift</button>
+<button class="toolbtn" data-tool="replace">◌ Replace colour</button>
+<button class="toolbtn" data-tool="portrait">♙ Portrait</button>
+<button class="toolbtn" data-tool="blur">◍ Background blur</button>
+<button class="toolbtn" data-tool="vignette">◉ Vignette</button>
+<button class="toolbtn" data-tool="objects">✧ Remove objects</button>
+<button class="toolbtn" data-tool="expand">⤢ Auto expand</button>
+<button class="toolbtn" data-tool="ratio">▤ Aspect ratio</button>
+<button class="toolbtn" data-tool="mirror">⇋ Mirror</button>
+<button class="toolbtn" data-tool="clone">▧ Clone</button>
+<button class="toolbtn" data-tool="removebg">✂ Remove background</button>
+<button class="toolbtn" data-tool="addbg">▧ Add background</button>
+<button class="toolbtn" data-tool="text">T Add text</button>
+<button class="toolbtn" data-tool="fonts">Aa Fonts</button>
+<button class="toolbtn" data-tool="hair">✦ Hairstyle</button>
+<button class="toolbtn" data-tool="clothes">◈ Clothes colour</button>
+</div>
+<div class="toolpanel" id="toolPanel"><b>Choose a tool</b><p>Upload a photo, then select an editing tool.</p></div>
+<p class="note">Basic editing tools can run in this browser. AI tools such as object removal, background replacement, hairstyle and clothing edits need a connected AI processing service before they can produce real results.</p>
+</section>
+<section class="card"><h2>Free + Premium</h2><p class="sub">A simple plan structure for launch</p><div class="pricing"><div class="price"><h3>Free</h3><strong>₹0</strong><small>Basic enhancement<br>Standard exports</small></div><div class="price pro"><h3>Premium ✦</h3><strong>₹199<small>/mo</small></strong><small>Planned AI tools<br>Batch + 4K exports</small></div></div><p class="note">Premium checkout is a visual placeholder. No payment is collected in this prototype.</p></section>
+</aside>
+</div>
+<div class="foot">Vijay97 Enhance AI · Prototype v1 · Your selected files stay on your device in this demo.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let mode='photo',file=null,img=null,video=null,quality=1,enhancedBlob=null;
+const controls=['bright','contrast','sat','sharp','tint','warm'];
+function vals(){return {bright:+$('bright').value,contrast:+$('contrast').value,sat:+$('sat').value,sharp:+$('sharp').value}}
+function filter(){let v=vals();let tint=+$('tint').value,warm=+$('warm').value;return `brightness(${v.bright}%) contrast(${v.contrast}%) saturate(${v.sat}%) sepia(${Math.max(0,warm)/250}%) hue-rotate(${tint*.7}deg)`;}
+function setMode(m){mode=m;$('photoTab').classList.toggle('active',m==='photo');$('videoTab').classList.toggle('active',m==='video');$('workTitle').textContent=m==='photo'?'Photo enhancement':'Video enhancement';$('workSub').textContent=m==='photo'?'Upload a photo to improve its look.':'Upload a clip to preview visual enhancement.';$('fileInput').accept=m==='photo'?'image/*':'video/mp4,video/webm,video/*';$('drop').querySelector('strong').textContent=m==='photo'?'Choose a photo or drop it here':'Choose a video or drop it here';$('drop').querySelector('small').textContent=m==='photo'?'JPG, PNG or WebP · processed in this browser':'MP4 or WebM · browser support varies';$('videoHint').classList.toggle('hidden',m!=='video');$('preview').classList.remove('show');file=null;img=null;video=null;$('fileInput').value='';$('downloadBtn').disabled=true;$('status').classList.remove('show');}
+$('photoTab').onclick=()=>setMode('photo');$('videoTab').onclick=()=>setMode('video');
+$('fileInput').addEventListener('change',e=>loadFile(e.target.files[0]));
+$('drop').addEventListener('dragover',e=>{e.preventDefault();$('drop').style.borderColor='#55e0e2'});
+$('drop').addEventListener('dragleave',()=> $('drop').style.borderColor='');
+$('drop').addEventListener('drop',e=>{e.preventDefault();$('drop').style.borderColor='';let f=e.dataTransfer.files[0];if(f)loadFile(f)});
+function loadFile(f){if(!f)return;file=f;$('preview').classList.add('show');$('downloadBtn').disabled=true;$('status').classList.remove('show');if(mode==='photo'){if(!f.type.startsWith('image/'))return alert('Please choose an image file.');let url=URL.createObjectURL(f);img=new Image();img.onload=()=>{$('mediaFrame').innerHTML='';img.style.maxHeight='430px';img.style.filter=filter();$('mediaFrame').appendChild(img);$('enhanceBtn').textContent='✦ Enhancing automatically…';$('enhanceBtn').disabled=true;setTimeout(()=>{$('enhanceBtn').click();$('enhanceBtn').textContent='✦ Enhance photo again';$('enhanceBtn').disabled=false;},150);};img.src=url;}else{if(!f.type.startsWith('video/'))return alert('Please choose a video file.');let url=URL.createObjectURL(f);$('mediaFrame').innerHTML='';video=document.createElement('video');video.src=url;video.controls=true;video.playsInline=true;video.style.maxHeight='430px';video.style.filter=filter();$('mediaFrame').appendChild(video);}}
+controls.forEach(id=>$(id).addEventListener('input',()=>{let v=vals();$('brightVal').textContent=v.bright+'%';$('contrastVal').textContent=v.contrast+'%';$('satVal').textContent=v.sat+'%';$('sharpVal').textContent=v.sharp+'%';$('tintVal').textContent=$('tint').value;$('warmVal').textContent=$('warm').value;if(img)img.style.filter=filter();if(video)video.style.filter=filter();}));
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{quality=+b.dataset.q;document.querySelectorAll('[data-q]').forEach(x=>x.classList.toggle('sel',x===b));});
+function showStatus(s){$('status').textContent=s;$('status').classList.add('show')}
+
+function autoColour(){
+  if(!img){showStatus('Auto colour కోసం ముందుగా photo upload చేయి.');return;}
+  const c=document.createElement('canvas'),max=180;
+  const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+  c.width=Math.max(1,Math.round(img.naturalWidth*s));c.height=Math.max(1,Math.round(img.naturalHeight*s));
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,c.width,c.height);
+  const d=x.getImageData(0,0,c.width,c.height).data;let r=0,g=0,b=0,n=0,lum=0;
+  for(let i=0;i<d.length;i+=16){r+=d[i];g+=d[i+1];b+=d[i+2];lum+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];n++;}
+  r/=n;g/=n;b/=n;lum/=n;
+  $('bright').value=Math.max(90,Math.min(125,Math.round(108+(128-lum)*.22)));
+  $('contrast').value=Math.max(100,Math.min(135,Math.round(112+(128-lum)*.12)));
+  $('sat').value=Math.max(100,Math.min(135,Math.round(112+(110-(r+g+b)/3)*.12)));
+  $('tint').value=Math.max(-18,Math.min(18,Math.round((g-(r+b)/2)*.18)));
+  $('warm').value=Math.max(-18,Math.min(18,Math.round((b-r)*.16)));
+  controls.forEach(id=>$(id).dispatchEvent(new Event('input')));
+  showStatus('Auto colour applied: brightness, contrast, saturation, tint and warmth adjusted from the photo. Fine-tune any slider if needed.');
+}
+$('autoColorBtn').onclick=autoColour;
+$('resetAllBtn').onclick=()=>{['bright','contrast','sat','sharp','tint','warm'].forEach((id,i)=>$(id).value=[108,118,112,35,0,0][i]);controls.forEach(id=>$(id).dispatchEvent(new Event('input')));if(img)img.style.filter=filter();if(video)video.style.filter=filter();enhancedBlob=null;$('downloadBtn').disabled=true;showStatus('All adjustments reset.');};
+
+$('enhanceBtn').onclick=async()=>{if(!file)return showStatus('Choose a file first.');if(mode==='photo'){if(!img)return;let scale=quality===1?1:quality===2?Math.min(2,4096/Math.max(img.naturalWidth,img.naturalHeight)):Math.min(4,4096/Math.max(img.naturalWidth,img.naturalHeight));let c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);let ctx=c.getContext('2d');ctx.filter=filter();ctx.drawImage(img,0,0,c.width,c.height);if(vals().sharp>0){let im=ctx.getImageData(0,0,c.width,c.height),src=new Uint8ClampedArray(im.data),w=c.width,h=c.height,k=vals().sharp/100*.45;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++)for(let ch=0;ch<3;ch++){let i=(y*w+x)*4;let n=src[i+ch]* (1+4*k)-k*(src[i-4+ch]+src[i+4+ch]+src[i-w*4+ch]+src[i+w*4+ch]);im.data[i+ch]=Math.max(0,Math.min(255,n));}ctx.putImageData(im,0,0);}c.toBlob(b=>{enhancedBlob=b;$('downloadBtn').disabled=false;$('downloadBtn').textContent='↓ Download enhanced photo';showStatus('Photo enhanced in your browser. This demo uses image filters, not a trained AI restoration model.');},'image/jpeg',.94);}else{if(!video)return;try{const canvas=document.createElement('canvas'),w=video.videoWidth,h=video.videoHeight;if(!w||!h)return showStatus('Play the video once so the browser can load its dimensions, then try again.');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');let stream=canvas.captureStream(25),rec=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm'}),chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{enhancedBlob=new Blob(chunks,{type:'video/webm'});$('downloadBtn').disabled=false;showStatus('Processed preview exported as WebM. Audio is not included in this browser demo.');};video.currentTime=0;rec.start();let draw=()=>{ctx.filter=filter();ctx.drawImage(video,0,0,w,h);if(!video.paused&&!video.ended)requestAnimationFrame(draw);else if(rec.state==='recording')rec.stop();};video.onended=()=>{if(rec.state==='recording')rec.stop()};video.play();draw();showStatus('Recording the enhanced video preview… keep this tab open until export completes.');}catch(e){showStatus('Video recording is not supported by this browser. Try a recent Chrome version.');}}};
+
+// Editing toolbox: browser-side transforms plus clearly marked AI-service placeholders.
+let rotation=0,mirrored=false,addedText='';
+function updateImageTransform(){
+  if(!img)return;
+  img.style.transform=`rotate(${rotation}deg) scaleX(${mirrored?-1:1})`;
+  img.style.filter=filter()+` hue-rotate(${+$('hueExtra')?.value||0}deg)`;
+}
+function toolMessage(title,body,extra=''){
+  $('toolPanel').innerHTML=`<b>${title}</b><p>${body}</p>${extra}`;
+}
+document.querySelectorAll('[data-tool]').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b===btn));
+  const t=btn.dataset.tool;
+  if(t==='rotate'){
+    rotation=(rotation+90)%360;updateImageTransform();
+    toolMessage('Rotate','Photo rotated 90° clockwise. Repeat to rotate further.');
+  }else if(t==='mirror'){
+    mirrored=!mirrored;updateImageTransform();
+    toolMessage('Mirror','Photo mirrored horizontally. Tap again to flip back.');
+  }else if(t==='hue'){
+    toolMessage('Hue shift','Adjust the colour tone of the preview.','<div class="toolrow"><input id="hueExtra" type="range" min="-180" max="180" value="0"><span id="hueRead">0°</span></div>');
+    $('hueExtra').oninput=()=>{ $('hueRead').textContent=$('hueExtra').value+'°';updateImageTransform(); };
+  }else if(t==='vignette'){
+    if(img){img.style.boxShadow='inset 0 0 70px 25px #000b';img.style.borderRadius='3px';}
+    toolMessage('Vignette','A dark edge effect has been added to the preview. Export support will be added with the full editor renderer.');
+  }else if(t==='ratio'){
+    toolMessage('Aspect ratio','Choose a preview frame ratio.','<div class="toolrow"><select id="ratioPick"><option value="original">Original</option><option value="1 / 1">1:1 Square</option><option value="4 / 5">4:5 Portrait</option><option value="9 / 16">9:16 Reel / Story</option><option value="16 / 9">16:9 Landscape</option></select><button id="ratioApply">Apply</button></div>');
+    $('ratioApply').onclick=()=>{ $('mediaFrame').style.aspectRatio=$('ratioPick').value==='original'?'auto':$('ratioPick').value;showStatus('Preview ratio updated.'); };
+  }else if(t==='text'){
+    toolMessage('Add text','Add a simple text overlay to the preview.','<div class="toolrow"><input id="overlayText" placeholder="Type your text"><select id="overlayFont"><option>Arial</option><option>Georgia</option><option>Impact</option><option>Courier New</option></select><button id="textApply">Add text</button></div>');
+    $('textApply').onclick=()=>{let s=$('overlayText').value;if(!s)return;let old=$('textOverlay');if(old)old.remove();let el=document.createElement('div');el.id='textOverlay';el.textContent=s;el.style.cssText=`position:absolute;bottom:18px;left:0;right:0;text-align:center;color:white;font:bold 24px ${$('overlayFont').value};text-shadow:0 2px 8px #000;pointer-events:none;padding:8px`; $('mediaFrame').appendChild(el);addedText=s;showStatus('Text added to preview.');};
+  }else if(t==='crop'){
+    toolMessage('Crop','Select a crop ratio, then use the ratio control to frame your image. Precision drag-to-crop is planned for the next editor version.');
+    $('toolPanel').insertAdjacentHTML('beforeend','<div class="toolrow"><button id="cropSquare">Square crop frame</button><button id="cropPortrait">Portrait crop frame</button></div>');
+    $('cropSquare').onclick=()=>{$('mediaFrame').style.aspectRatio='1 / 1';$('mediaFrame').style.overflow='hidden';if(img){img.style.width='100%';img.style.height='100%';img.style.objectFit='cover';}};
+    $('cropPortrait').onclick=()=>{$('mediaFrame').style.aspectRatio='4 / 5';$('mediaFrame').style.overflow='hidden';if(img){img.style.width='100%';img.style.height='100%';img.style.objectFit='cover';}};
+  }else{
+    const labels={replace:'Replace colour',portrait:'Portrait enhancement',blur:'Background blur',objects:'Remove objects',expand:'AI auto expand',clone:'Clone / healing brush',removebg:'Remove background',addbg:'Add background',fonts:'Font styles',hair:'Hairstyle try-on',clothes:'Clothes colour change'};
+    toolMessage(labels[t]||'AI editing tool','This tool is included in the editor interface, but it needs a connected AI image-processing model and server to make a real edited image. It is not active in this offline prototype.');
+  }
+}));
+
+$('downloadBtn').onclick=()=>{if(!enhancedBlob)return;let a=document.createElement('a');a.href=URL.createObjectURL(enhancedBlob);a.download=mode==='photo'?'vijay97-enhanced.jpg':'vijay97-enhanced.webm';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('resetBtn').onclick=()=>{['bright','contrast','sat','sharp'].forEach((id,i)=>$(id).value=[108,118,112,35][i]);controls.forEach(id=>$(id).dispatchEvent(new Event('input')));if(img)img.style.filter=filter();if(video)video.style.filter=filter();enhancedBlob=null;$('downloadBtn').disabled=true;showStatus('Adjustments reset.');};
+</script>
+</body></html>
