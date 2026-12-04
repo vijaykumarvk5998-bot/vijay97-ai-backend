@@ -637,22 +637,58 @@ document.querySelectorAll(".ratio").forEach(btn=>{
  });
 });
  
+
+
 $("downloadBtn").onclick=()=>{
- if(mode!=="photo")return alert("Video export is not connected yet. This version only previews video filters.");
+ if(mode!=="photo")return alert("Video export is not connected yet.");
  if(!imageURL||!originalImage)return alert("Please upload a photo first.");
+
+ const img=originalImage;
+ const selectedRatio=ratio;
+
+ let width=img.naturalWidth;
+ let height=img.naturalHeight;
+
+ if(selectedRatio!=="original"){
+   const [rw,rh]=selectedRatio.split("/").map(Number);
+   const originalRatio=img.naturalWidth/img.naturalHeight;
+
+   if(originalRatio>rw/rh){
+     width=img.naturalHeight*(rw/rh);
+     height=img.naturalHeight;
+   }else{
+     width=img.naturalWidth;
+     height=img.naturalWidth/(rw/rh);
+   }
+ }
+
  const canvas=document.createElement("canvas");
  const ctx=canvas.getContext("2d");
- const img=originalImage;
- canvas.width=img.naturalWidth;
- canvas.height=img.naturalHeight;
+
+ canvas.width=Math.round(width);
+ canvas.height=Math.round(height);
+
  ctx.filter=filterString();
- ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+ const sx=(img.naturalWidth-width)/2;
+ const sy=(img.naturalHeight-height)/2;
+
+ ctx.drawImage(
+   img,
+   sx,sy,width,height,
+   0,0,canvas.width,canvas.height
+ );
+
  canvas.toBlob(blob=>{
-  if(!blob)return alert("Could not export this image.");
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download="vijay97-edited-photo.png";a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
+   if(!blob)return alert("Export failed.");
+
+   const url=URL.createObjectURL(blob);
+   const a=document.createElement("a");
+   a.href=url;
+   a.download="vijay97-edited-photo.png";
+   a.click();
+
+   setTimeout(()=>URL.revokeObjectURL(url),1500);
  },"image/png");
 };
 
