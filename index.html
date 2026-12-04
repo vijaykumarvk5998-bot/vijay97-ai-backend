@@ -6,766 +6,727 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08090d">
 <title>VIJAY97 AI STUDIO</title>
-
 <style>
 :root{
- --bg:#08090d;
- --panel:#12151d;
- --panel2:#191e29;
- --border:#292f3d;
- --text:#f5f5f5;
- --muted:#9ba3b2;
- --gold:#e8bd63;
- --gold2:#fff0b0;
+ --bg:#08090d;--panel:#12151d;--panel2:#191e29;
+ --gold:#e8bd63;--gold2:#fff0b0;--text:#f5f3ed;
+ --muted:#9ba2af;--border:#292d38;
 }
 *{box-sizing:border-box}
-html,body{
- margin:0;width:100%;height:100%;
- overflow:hidden;
- background:var(--bg);color:var(--text);
+body{
+ margin:0;background:var(--bg);color:var(--text);
  font-family:Arial,Helvetica,sans-serif;
 }
-body{display:flex;flex-direction:column}
 header{
- height:52px;flex-shrink:0;
- display:flex;align-items:center;justify-content:space-between;
- padding:0 13px;background:#090a0f;
- border-bottom:1px solid var(--border);
+ height:68px;padding:10px 17px;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid var(--border);
+ background:#090a0f;position:relative;z-index:5;
 }
-.logo{font-size:17px;font-weight:900;letter-spacing:1px}
+.logo{font-size:19px;font-weight:900;letter-spacing:1px}
 .logo span{color:var(--gold)}
-.header-label{font-size:10px;color:var(--muted)}
+.header-right{font-size:11px;color:var(--muted)}
 .creator{
- flex-shrink:0;text-align:center;padding:8px 4px;
- color:var(--gold2);font-size:12px;font-weight:900;
- letter-spacing:2px;text-shadow:0 0 12px #bd8734;
+ text-align:center;padding:12px 5px 10px;
+ color:var(--gold2);font-weight:900;letter-spacing:2px;
+ font-size:14px;text-shadow:0 0 12px #b98937;
 }
 .app{
- width:100%;max-width:1450px;margin:auto;
- height:calc(100dvh - 94px);min-height:0;
- padding:8px;display:grid;
- grid-template-columns:minmax(0,1fr) 330px;
- gap:10px;overflow:hidden;
+ display:grid;grid-template-columns:minmax(0,1fr) 330px;
+ gap:13px;padding:12px;max-width:1400px;margin:auto;
 }
 .workspace{
- min-width:0;min-height:0;overflow:hidden;
- display:flex;flex-direction:column;gap:9px;
- padding:10px;border:1px solid #3a352b;border-radius:14px;
- background:
- radial-gradient(ellipse at 15% 15%,#214632 0%,transparent 38%),
- radial-gradient(ellipse at 85% 85%,#51331e 0%,transparent 40%),
+ min-width:0;background:
+ radial-gradient(ellipse at 20% 20%,#244a36 0%,transparent 35%),
+ radial-gradient(ellipse at 80% 80%,#4c3420 0%,transparent 40%),
  linear-gradient(135deg,#101b19,#17131a 55%,#101b20);
+ border:1px solid #34352f;border-radius:16px;padding:12px;
+ display:flex;flex-direction:column;gap:10px;
 }
-.tabs,.actions{display:flex;gap:7px;flex-shrink:0;flex-wrap:wrap}
-button{
- cursor:pointer;font-weight:bold;
-}
+.tabs{display:flex;gap:8px}
 .tab,.tooltab{
- background:#191e28;color:#ddd;
- border:1px solid var(--border);border-radius:8px;
- padding:9px 13px;font-size:12px;
+ border:1px solid var(--border);background:#171a22;color:#ddd;
+ padding:10px 16px;border-radius:9px;font-weight:bold;cursor:pointer;
 }
 .tab.active,.tooltab.active{
- color:#17120a;background:linear-gradient(135deg,#f6df9e,#bd8734);
- border-color:var(--gold);
+ background:linear-gradient(135deg,#f2d58e,#bd8734);
+ color:#17120a;border-color:#f2d58e;
 }
 .preview{
- position:relative;width:100%;height:210px;
- min-height:150px;max-height:210px;flex-shrink:0;
+ height:min(58vh,560px);min-height:260px;
  display:flex;align-items:center;justify-content:center;
- overflow:hidden;background:#050609;
- border:1px solid #343946;border-radius:12px;
+ background:#050609;border:1px solid #303440;border-radius:12px;
+ overflow:hidden;position:relative;
 }
 #imagePreview,#videoPreview{
- display:none;max-width:100%;max-height:100%;
- object-fit:contain;
+ max-width:100%;max-height:100%;object-fit:contain;display:none;
 }
-#emptyPreview{text-align:center;color:#aab0bb;font-size:12px}
-#emptyPreview .symbol{font-size:40px;color:var(--gold)}
+#emptyPreview{text-align:center;color:#aab0bb;padding:20px}
+#emptyPreview .symbol{font-size:45px;color:var(--gold)}
 .preview-info{
- position:absolute;left:8px;bottom:8px;
+ position:absolute;bottom:9px;left:10px;
+ font-size:11px;color:#ddd;background:#0009;
  padding:5px 8px;border-radius:6px;
- color:#eee;background:#0009;font-size:10px;
 }
+.actions{display:flex;gap:8px;flex-wrap:wrap}
 .action{
- padding:9px 11px;border-radius:8px;
- border:1px solid #59492d;background:#211b11;
- color:var(--gold2);font-size:11px;
+ border:1px solid #55472d;background:#211b11;color:var(--gold2);
+ border-radius:8px;padding:10px 13px;font-weight:bold;cursor:pointer;
 }
-.action.primary{
- background:linear-gradient(135deg,#f6df9e,#bd8734);
- color:#17120a;border:0;
-}
-.action:disabled{opacity:.45}
+.action.primary{background:linear-gradient(135deg,#f2d58e,#bd8734);color:#17120a}
 input[type=file]{display:none}
 .side{
- min-width:0;min-height:0;overflow:hidden;
- display:flex;flex-direction:column;
  background:var(--panel);border:1px solid var(--border);
- border-radius:14px;
+ border-radius:16px;min-width:0;overflow:hidden;
 }
-.side-head{padding:12px;border-bottom:1px solid var(--border);flex-shrink:0}
-.side-head h3{font-size:15px;margin:0 0 5px}
-.side-head p{font-size:11px;color:var(--muted);margin:0}
+.side-head{padding:15px;border-bottom:1px solid var(--border)}
+.side-head h3{margin:0 0 5px;font-size:16px}
+.side-head p{margin:0;color:var(--muted);font-size:11px}
 .toolrail{
- display:flex;gap:5px;padding:8px;
- overflow-x:auto;flex-shrink:0;
+ display:flex;gap:7px;padding:11px;overflow-x:auto;
  border-bottom:1px solid var(--border);
+ scrollbar-width:thin;
 }
-.tooltab{white-space:nowrap;padding:8px 11px}
+.tooltab{white-space:nowrap;padding:9px 12px;font-size:12px}
 .controls{
- flex:1;min-height:0;overflow-y:auto;
- overscroll-behavior:contain;padding:12px;
+ padding:14px;height:calc(100vh - 240px);
+ min-height:300px;overflow-y:auto;overscroll-behavior:contain;
 }
-.section-title{
- color:var(--gold);font-size:13px;
- font-weight:bold;margin:4px 0 16px;
-}
-.control{margin-bottom:17px}
-.control-top{
- display:flex;justify-content:space-between;
- gap:8px;margin-bottom:8px;font-size:12px;
-}
+.section-title{font-size:13px;color:var(--gold);font-weight:bold;margin:4px 0 15px}
+.control{margin-bottom:19px}
+.control-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:12px}
 .control-top span:last-child{color:var(--gold2)}
 input[type=range]{width:100%;accent-color:var(--gold)}
-.ratios{
- display:grid;grid-template-columns:repeat(3,1fr);gap:7px;
+select,input[type=text]{
+ width:100%;background:#202530;color:white;border:1px solid #343b49;
+ padding:11px;border-radius:8px;
 }
+.ratios{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .ratio{
- background:#202530;color:#ddd;
- border:1px solid #343b49;border-radius:8px;
- padding:10px 4px;font-size:11px;
+ padding:10px 4px;background:#202530;color:#ddd;
+ border:1px solid #343b49;border-radius:7px;cursor:pointer;
 }
 .ratio.active{border-color:var(--gold);color:var(--gold2)}
-.note{
- color:var(--muted);font-size:11px;line-height:1.5;
- margin-top:12px;
-}
-.layer-item{
- background:#202530;padding:10px;border-radius:8px;
- margin-bottom:8px;font-size:12px;
- display:flex;justify-content:space-between;align-items:center;
-}
-.layer-item button{
- background:#462222;color:#fff;border:0;
- border-radius:6px;padding:5px 8px;
-}
+.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
 .hidden{display:none!important}
-@media(max-width:760px){
- .app{
-  display:flex;flex-direction:column;
-  height:calc(100dvh - 94px);
-  gap:8px;padding:6px;
+footer{text-align:center;color:#777;font-size:10px;padding:15px}
+
+ 
+@media(max-width:760px) {
+ .app {
+  display:flex;
+  flex-direction:column;
+  padding:8px;
+  gap:9px;
+  overflow:visible;
+  height:auto;
  }
- .workspace{
-  flex:0 0 auto;height:285px;min-height:285px;
-  padding:8px;gap:7px;
+ .workspace {
+  display:block;
+  width:100%;
+  padding:9px;
+  flex-shrink:0;
  }
- .preview{height:165px;min-height:165px;max-height:165px}
- .side{flex:1;min-height:0}
- .side-head{padding:8px 10px}
- .side-head h3{font-size:13px}
- .side-head p{font-size:10px}
- .toolrail{padding:6px}
- .tooltab{padding:7px 10px;font-size:10px}
- .controls{padding:10px}
- .action{padding:8px 9px;font-size:10px}
- .creator{padding:7px;font-size:11px}
+ .preview {
+  display:block;
+  width:100%;
+  height:32vh;
+  min-height:200px;
+  max-height:320px;
+ }
+.side {
+  display: flex;
+  position: relative;
+  top: auto;
+  width: 100%;
+  height: 32vh;
+  min-height: 0;
+  max-height: 32vh;
+  overflow-y: auto;
+  flex-shrink: 1;
+}
+ }
+ .controls {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+ }
+ }
+ .toolpanel {
+  overflow:visible;
+ }
+ .creator {font-size:12px}
+ header {height:58px}
+ footer {display:block}
+}
+
+/* FIXED APP LAYOUT */
+ 
+    
+/* WEBSITE SCROLL + FIXED EDITING PANEL */
+/* VIJAY97 RESPONSIVE EDITOR */
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+header, .creator, footer {
+  flex-shrink: 0;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 12px;
+  width: 100%;
+  max-width: 1400px;
+  height: calc(100dvh - 125px);
+  min-height: 0;
+  margin: auto;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.workspace {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.preview {
+  width: 100% !important;
+  height: 180px !important;
+  min-height: 180px !important;
+  max-height: 180px !important;
+  overflow: hidden !important;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ }
+ .preview {
+  width: 100% !important;
+  height: 180px !important;
+  min-height: 180px !important;
+  max-height: 180px !important;
+  overflow: hidden !important;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+}
+
+
+#imagePreview, #videoPreview {
+  display: none;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.side {
+  position: static;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolrail {
+  display: flex;
+  flex-shrink: 0;
+  gap: 5px;
+  padding: 7px;
+  overflow-x: auto;
+}
+
+.tooltab {
+  font-size: 11px;
+  padding: 7px 9px;
+  white-space: nowrap;
+  opacity: .5;
+}
+
+.tooltab.active {
+  opacity: 1;
+}
+
+.controls {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media(max-width:760px) {
+  header {
+    height: 52px;
+    padding: 8px 10px;
+  }
+
+  .logo {
+    font-size: 15px;
+  }
+
+  .header-right {
+    font-size: 9px;
+  }
+
+  .creator {
+    padding: 7px 3px;
+    font-size: 11px;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: calc(100dvh - 91px);
+    min-height: 0;
+    padding: 7px;
+    gap: 7px;
+    overflow: hidden;
+  }
+
+  .workspace {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 8px;
+    gap: 7px;
+  }
+
+  .tabs .tab {
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+   .preview {
+  width: 100%;
+  height: 280px !important;
+  min-height: 280px !important;
+  max-height: 280px !important;
+  margin: auto;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+   }
+  
+  }
+
+  .actions {
+    gap: 5px;
+  }
+
+  .action {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .workspace .note {
+    display: none;
+  }
+
+  .side {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+  }
+
+  .side-head {
+    padding: 8px 10px;
+  }
+
+  .side-head h3 {
+    font-size: 13px;
+  }
+
+  .toolrail {
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .tooltab {
+    font-size: 10px;
+    padding: 6px 9px;
+  }
+
+  .controls {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 10px;
+  }
+
+  footer {
+    display: none;
+  }
 }
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="logo">VIJAY97 <span>AI STUDIO</span></div>
- <div class="header-label">PHOTO & VIDEO EDITOR</div>
+ <div class="header-right">PHOTO • VIDEO • CREATIVE</div>
 </header>
 
-<div class="creator">MANDALA VIJAY KUMAR</div>
+<div class="creator">✦ MANDALA VIJAY KUMAR ✦</div>
 
 <main class="app">
-
-<section class="workspace">
-
- <div class="tabs">
-  <button class="tab active" id="photoTab">PHOTO</button>
-  <button class="tab" id="videoTab">VIDEO</button>
- </div>
-
- <div class="preview" id="previewFrame">
-  <div id="emptyPreview">
-   <div class="symbol">✦</div>
-   <strong>VIJAY97 AI STUDIO</strong>
-   <p>Upload your photo or video</p>
+ <section class="workspace">
+  <div class="tabs">
+   <button class="tab active" id="photoTab">PHOTO</button>
+   <button class="tab" id="videoTab">VIDEO</button>
   </div>
 
-  <img id="imagePreview" alt="Photo preview">
-  <video id="videoPreview" controls playsinline></video>
-  <div class="preview-info" id="previewInfo">READY TO EDIT</div>
- </div>
+  <div class="preview" id="preview">
+   <div id="emptyPreview">
+    <div class="symbol">✧</div>
+    <b>Your creative space</b>
+    <p>Upload a photo or video to start editing</p>
+   </div>
+   <img id="imagePreview" alt="Photo preview">
+   <video id="videoPreview" controls playsinline></video>
+   <div class="preview-info" id="previewInfo">PREVIEW</div>
+  </div>
 
- <div class="actions">
-  <button class="action primary" id="uploadBtn">＋ Upload</button>
-  <button class="action" id="autoBtn">✦ Auto Enhance</button>
-  <button class="action" id="resetBtn">↺ Reset</button>
-  <button class="action primary" id="downloadBtn">↓ Download Photo</button>
- </div>
+  <div class="actions">
+   <label class="action primary" for="fileInput" id="uploadLabel">＋ Upload Photo</label>
+   <input id="fileInput" type="file" accept="image/*">
+   <button class="action" id="resetBtn">Reset</button>
+   <button class="action" id="downloadBtn">Download Photo</button>
+  </div>
+  <div class="note">Your preview stays in place while you scroll through the editing controls.</div>
+ </section>
 
- <input id="fileInput" type="file" accept="image/*">
- <input id="textInput" type="text" placeholder="Enter text for layer" class="hidden">
+ <section class="side">
+  <div class="side-head">
+   <h3>Editing Studio</h3>
+   <p>Adjust your image with simple controls</p>
+  </div>
 
-</section>
-
-<aside class="side">
-
- <div class="side-head">
-  <h3>Editing Tools</h3>
-  <p>Adjust your photo with simple controls</p>
- </div>
-
- <div class="toolrail">
-  <button class="tooltab active" data-panel="adjust">Adjust</button>
-  <button class="tooltab" data-panel="colour">Colour</button>
-  <button class="tooltab" data-panel="effects">Effects</button>
-  <button class="tooltab" data-panel="ratio">Ratio</button>
+  <div class="toolrail">
+   <button class="tooltab active" data-panel="basic">Adjust</button>
+   <button class="tooltab" data-panel="colour">Colour</button>
+   <button class="tooltab" data-panel="effects">Effects</button>
+   <button class="tooltab" data-panel="crop">Ratio</button>
   <button class="tooltab" data-panel="layers">Layers</button>
- </div>
+  </div>
 
- <div class="controls">
-
-  <section class="panel" id="panel-adjust">
-   <div class="section-title">BASIC ADJUSTMENTS</div>
-
-   <div class="control">
-    <div class="control-top"><span>Brightness</span><span id="brightnessVal">100</span></div>
-    <input type="range" id="brightness" min="0" max="200" value="100">
+  <div class="controls">
+   <div id="basic" class="toolpanel">
+    <div class="section-title">BASIC ADJUSTMENTS</div>
+    <div class="control">
+     <div class="control-top"><span>Brightness</span><span id="brightnessVal">100</span></div>
+     <input type="range" min="0" max="200" value="100" id="brightness">
+    </div>
+    <div class="control">
+     <div class="control-top"><span>Contrast</span><span id="contrastVal">100</span></div>
+     <input type="range" min="0" max="200" value="100" id="contrast">
+    </div>
+    <div class="control">
+     <div class="control-top"><span>Saturation</span><span id="saturationVal">100</span></div>
+     <input type="range" min="0" max="200" value="100" id="saturation">
+    </div>
+    <div class="control">
+     <div class="control-top"><span>Sharpness</span><span id="sharpnessVal">0</span></div>
+     <input type="range" min="0" max="100" value="0" id="sharpness">
+    </div>
+    <div class="control">
+     <div class="control-top"><span>Warmth</span><span id="warmthVal">0</span></div>
+     <input type="range" min="-100" max="100" value="0" id="warmth">
+    </div>
+    <div class="control">
+     <div class="control-top"><span>Tint</span><span id="tintVal">0</span></div>
+     <input type="range" min="-100" max="100" value="0" id="tint">
+    </div>
    </div>
 
-   <div class="control">
-    <div class="control-top"><span>Contrast</span><span id="contrastVal">100</span></div>
-    <input type="range" id="contrast" min="0" max="200" value="100">
+   <div id="colour" class="toolpanel hidden">
+    <div class="section-title">COLOUR STUDIO</div>
+    <div class="control">
+     <div class="control-top"><span>Exposure</span><span id="exposureVal">0</span></div>
+     <input type="range" min="-100" max="100" value="0" id="exposure">
+    </div>
+    <div class="control">
+     <div class="control-top"><span>Highlights</span><span id="highlightsVal">0</span></div>
+     <input type="range" min="-100" max="100" value="0" id="highlights">
+    </div>
+    <div class="control">
+     <div class="control-top"><span>Shadows</span><span id="shadowsVal">0</span></div>
+     <input type="range" min="-100" max="100" value="0" id="shadows">
+    </div>
+    <div class="control">
+     <div class="control-top"><span>Vibrance</span><span id="vibranceVal">0</span></div>
+     <input type="range" min="-100" max="100" value="0" id="vibrance">
+    </div>
+    <p class="note">Basic colour controls are available in this starter version. Advanced RGB curves and professional colour wheels can be added in the next stage.</p>
    </div>
 
-   <div class="control">
-    <div class="control-top"><span>Saturation</span><span id="saturationVal">100</span></div>
-    <input type="range" id="saturation" min="0" max="200" value="100">
+   <div id="effects" class="toolpanel hidden">
+    <div class="section-title">CREATIVE EFFECTS</div>
+    <div class="control">
+     <div class="control-top"><span>Blur</span><span id="blurVal">0</span></div>
+     <input type="range" min="0" max="20" value="0" id="blur">
+    </div>
+    <div class="control">
+     <div class="control-top"><span>Vignette</span><span id="vignetteVal">0</span></div>
+     <input type="range" min="0" max="100" value="0" id="vignette">
+    </div>
+    <div class="control">
+     <div class="control-top"><span>Grayscale</span><span id="grayscaleVal">0</span></div>
+     <input type="range" min="0" max="100" value="0" id="grayscale">
+    </div>
+    <div class="control">
+     <div class="control-top"><span>Sepia</span><span id="sepiaVal">0</span></div>
+     <input type="range" min="0" max="100" value="0" id="sepia">
+    </div>
+    <p class="note">Effects shown here are preview adjustments, not AI restoration.</p>
    </div>
 
-   <div class="control">
-    <div class="control-top"><span>Warmth</span><span id="warmthVal">0</span></div>
-    <input type="range" id="warmth" min="-100" max="100" value="0">
+   <div id="crop" class="toolpanel hidden">
+    <div class="section-title">ASPECT RATIO</div>
+    <div class="ratios">
+     <button class="ratio active" data-ratio="original">Original</button>
+     <button class="ratio" data-ratio="9/16">9:16</button>
+     <button class="ratio" data-ratio="16/9">16:9</button>
+     <button class="ratio" data-ratio="1/1">1:1</button>
+     <button class="ratio" data-ratio="4/3">4:3</button>
+     <button class="ratio" data-ratio="3/4">3:4</button>
+    </div>
+    <p class="note">Ratio selection changes the preview frame. A full crop tool will be added separately.</p>
+   </div> 
+       
+   <!-- Layers Panel -->
+   <div id="layers" class="toolpanel hidden">
+     <div class="section-title">LAYER MANAGER</div>
+     <div class="layer-list" id="layerList">
+       <div class="layer-item">🖼️ Photo / Video</div>
+       <div class="layer-item">🔤 Text Layer</div>
+       <div class="layer-item">🎵 Audio Layer</div>
+       <div class="layer-item">🌄 Background</div>
+     </div>
    </div>
-
-   <div class="control">
-    <div class="control-top"><span>Tint</span><span id="tintVal">0</span></div>
-    <input type="range" id="tint" min="-100" max="100" value="0">
-   </div>
-
-   <div class="control">
-    <div class="control-top"><span>Sharpness</span><span id="sharpnessVal">0</span></div>
-    <input type="range" id="sharpness" min="0" max="100" value="0">
-   </div>
-  </section>
-
-  <section class="panel hidden" id="panel-colour">
-   <div class="section-title">COLOUR GRADING</div>
-
-   <div class="control">
-    <div class="control-top"><span>Exposure</span><span id="exposureVal">0</span></div>
-    <input type="range" id="exposure" min="-100" max="100" value="0">
-   </div>
-
-   <div class="control">
-    <div class="control-top"><span>Highlights</span><span id="highlightsVal">0</span></div>
-    <input type="range" id="highlights" min="-100" max="100" value="0">
-   </div>
-
-   <div class="control">
-    <div class="control-top"><span>Shadows</span><span id="shadowsVal">0</span></div>
-    <input type="range" id="shadows" min="-100" max="100" value="0">
-   </div>
-
-   <div class="control">
-    <div class="control-top"><span>Vibrance</span><span id="vibranceVal">0</span></div>
-    <input type="range" id="vibrance" min="-100" max="100" value="0">
-   </div>
-  </section>
-
-  <section class="panel hidden" id="panel-effects">
-   <div class="section-title">PHOTO EFFECTS</div>
-
-   <div class="control">
-    <div class="control-top"><span>Blur</span><span id="blurVal">0</span></div>
-    <input type="range" id="blur" min="0" max="10" value="0">
-   </div>
-
-   <div class="control">
-    <div class="control-top"><span>Vignette</span><span id="vignetteVal">0</span></div>
-    <input type="range" id="vignette" min="0" max="100" value="0">
-   </div>
-
-   <div class="control">
-    <div class="control-top"><span>Grayscale</span><span id="grayscaleVal">0</span></div>
-    <input type="range" id="grayscale" min="0" max="100" value="0">
-   </div>
-
-   <div class="control">
-    <div class="control-top"><span>Sepia</span><span id="sepiaVal">0</span></div>
-    <input type="range" id="sepia" min="0" max="100" value="0">
-   </div>
-  </section>
-
-  <section class="panel hidden" id="panel-ratio">
-   <div class="section-title">ASPECT RATIO</div>
-   <div class="ratios">
-    <button class="ratio active" data-ratio="original">Original</button>
-    <button class="ratio" data-ratio="9/16">9:16</button>
-    <button class="ratio" data-ratio="16/9">16:9</button>
-    <button class="ratio" data-ratio="1/1">1:1</button>
-    <button class="ratio" data-ratio="4/3">4:3</button>
-    <button class="ratio" data-ratio="3/4">3:4</button>
-   </div>
-   <p class="note">Selected ratio is applied to the downloaded photo using a centered crop.</p>
-  </section>
-
-  <section class="panel hidden" id="panel-layers">
-   <div class="section-title">PROJECT LAYERS</div>
-   <button class="action primary" id="addTextBtn">＋ Add Text Layer</button>
-   <button class="action" id="addAudioBtn">＋ Add Audio</button>
-   <input type="file" id="audioInput" accept="audio/*">
-   <div id="layerList" style="margin-top:14px"></div>
-   <p class="note">Text layers are included in photo export. Audio is listed as a project layer.</p>
-  </section>
-
- </div>
-</aside>
+  </div>
+ </section>
 </main>
 
+<footer>VIJAY97 AI STUDIO • CREATE WITH QUALITY</footer>
+
 <script>
-"use strict";
+const $=id=>document.getElementById(id);
+let mode="photo",imageURL=null,videoURL=null;
+let originalImage=null,ratio="original";
 
-const $ = id => document.getElementById(id);
-
-let mode = "photo";
-let imageURL = "";
-let videoURL = "";
-let originalImage = null;
-let ratio = "original";
-let layers = [];
-let nextLayerId = 1;
-
-const defaults = {
- brightness:100,
- contrast:100,
- saturation:100,
- warmth:0,
- tint:0,
- sharpness:0,
- exposure:0,
- highlights:0,
- shadows:0,
- vibrance:0,
- blur:0,
- vignette:0,
- grayscale:0,
- sepia:0
+const ids=[
+ "brightness","contrast","saturation","sharpness","warmth","tint",
+ "exposure","highlights","shadows","vibrance","blur","vignette",
+ "grayscale","sepia"
+];
+const defaults={
+ brightness:100,contrast:100,saturation:100,sharpness:0,
+ warmth:0,tint:0,exposure:0,highlights:0,shadows:0,
+ vibrance:0,blur:0,vignette:0,grayscale:0,sepia:0
 };
 
-function getSettings(){
- const settings = {};
- Object.keys(defaults).forEach(key=>{
-  settings[key] = Number($(key).value);
+function value(id){return Number($(id).value)}
+function updateLabels(){
+ ids.forEach(id=>$(id+"Val").textContent=value(id));
+}
+function filterString(){
+ const brightness=value("brightness")+value("exposure")*.35;
+ const contrast=value("contrast")+value("highlights")*.12;
+ const saturation=value("saturation")+value("vibrance")*.35;
+ return `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%) blur(${value("blur")}px) grayscale(${value("grayscale")}%) sepia(${value("sepia")}%)`;
+}
+function applyPreview(){
+ updateLabels();
+ const target=mode==="photo"?$("imagePreview"):$("videoPreview");
+ target.style.filter=filterString();
+ target.style.transform="none";
+ target.style.opacity="1";
+ target.style.boxShadow=value("vignette")?`inset 0 0 50px rgba(0,0,0,${value("vignette")/150})`:"none";
+}
+ids.forEach(id=>$(id).addEventListener("input",applyPreview));
+
+document.querySelectorAll(".tooltab").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".tooltab").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".toolpanel").forEach(p=>p.classList.add("hidden"));
+  $(btn.dataset.panel).classList.remove("hidden");
  });
- return settings;
-}
+});
+ function applyRatioFrame(){
+ const frame = $("preview");
+ const img = $("imagePreview");
+ const video = $("videoPreview");
 
-function setSettings(values){
- Object.keys(defaults).forEach(key=>{
-  if(values[key] !== undefined){
-   $(key).value = values[key];
-   updateValueLabel(key);
-  }
+ const maxW = frame.clientWidth;
+ const maxH = frame.clientHeight;
+
+ frame.style.width = "100%";
+ frame.style.overflow = "hidden";
+ frame.style.display = "flex";
+ frame.style.alignItems = "center";
+ frame.style.justifyContent = "center";
+
+ if(ratio === "original"){
+   [img, video].forEach(el=>{
+     el.style.width = "100%";
+     el.style.height = "100%";
+     el.style.objectFit = "contain";
+   });
+   return;
+ }
+
+ const [w,h] = ratio.split("/").map(Number);
+ if(!w || !h) return;
+
+ let fw = maxW;
+ let fh = fw * h / w;
+
+ if(fh > maxH){
+   fh = maxH;
+   fw = fh * w / h;
+ }
+
+ [img, video].forEach(el=>{
+   el.style.width = fw + "px";
+   el.style.height = fh + "px";
+   el.style.maxWidth = "100%";
+   el.style.maxHeight = "100%";
+   el.style.objectFit = "cover";
+   el.style.flexShrink = "0";
  });
- applyPreview();
 }
 
-function updateValueLabel(id){
- $(id+"Val").textContent = $(id).value;
-}
+document.querySelectorAll(".ratio").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+   document.querySelectorAll(".ratio").forEach(b=>{
+     b.classList.remove("active");
+   });
 
-function setMode(newMode){
- mode = newMode;
+   btn.classList.add("active");
+   ratio = btn.dataset.ratio;
 
+   applyRatioFrame();
+ });
+});
+
+function setMode(next){
+ mode=next;
  $("photoTab").classList.toggle("active",mode==="photo");
  $("videoTab").classList.toggle("active",mode==="video");
-
- $("fileInput").accept = mode==="photo" ? "image/*" : "video/*";
-
- $("imagePreview").style.display =
-  mode==="photo" && imageURL ? "block" : "none";
-
- $("videoPreview").style.display =
-  mode==="video" && videoURL ? "block" : "none";
-
- $("emptyPreview").style.display =
-  (mode==="photo" && !imageURL) || (mode==="video" && !videoURL)
-  ? "block" : "none";
-
- $("downloadBtn").textContent =
-  mode==="photo" ? "↓ Download Photo" : "Video Export unavailable";
-
- $("autoBtn").disabled = mode!=="photo";
- $("previewInfo").textContent =
-  mode==="photo" ? "PHOTO EDITING" : "VIDEO PREVIEW";
+ $("imagePreview").style.display=mode==="photo"&&imageURL?"block":"none";
+ $("videoPreview").style.display=mode==="video"&&videoURL?"block":"none";
+ $("emptyPreview").style.display=(mode==="photo"?!imageURL:!videoURL)?"block":"none";
+ $("uploadLabel").textContent=mode==="photo"?"＋ Upload Photo":"＋ Upload Video";
+ $("fileInput").accept=mode==="photo"?"image/*":"video/*";
+ $("downloadBtn").textContent=mode==="photo"?"Download Photo":"Video export not available";
+ $("previewInfo").textContent=mode.toUpperCase()+" PREVIEW";
 }
+$("photoTab").onclick=()=>setMode("photo");
+$("videoTab").onclick=()=>setMode("video");
 
-$("photoTab").onclick = ()=>setMode("photo");
-$("videoTab").onclick = ()=>setMode("video");
-
-$("uploadBtn").onclick = ()=> $("fileInput").click();
-
-$("fileInput").addEventListener("change",event=>{
- const file = event.target.files[0];
- if(!file) return;
-
+$("fileInput").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
  if(mode==="photo"){
-  if(!file.type.startsWith("image/")){
-   alert("Please select an image file.");
-   return;
-  }
-
-  if(imageURL) URL.revokeObjectURL(imageURL);
-  imageURL = URL.createObjectURL(file);
-
-  const img = new Image();
-  img.onload = ()=>{
-   originalImage = img;
-   $("imagePreview").src = imageURL;
-   setMode("photo");
+  if(!file.type.startsWith("image/"))return alert("Please choose an image file.");
+  if(imageURL)URL.revokeObjectURL(imageURL);
+  imageURL=URL.createObjectURL(file);
+  $("imagePreview").src=imageURL;
+  $("imagePreview").onload=()=>{
+   originalImage=$("imagePreview");
+   $("emptyPreview").style.display="none";
+   $("imagePreview").style.display="block";
    applyPreview();
   };
-  img.onerror = ()=>alert("Unable to load this image.");
-  img.src = imageURL;
  }else{
-  if(!file.type.startsWith("video/")){
-   alert("Please select a video file.");
-   return;
+  if(!file.type.startsWith("video/"))return alert("Please choose a video file.");
+  if(videoURL)URL.revokeObjectURL(videoURL);
+  videoURL=URL.createObjectURL(file);
+  $("videoPreview").src=videoURL;
+  $("videoPreview").style.display="block";
+  $("emptyPreview").style.display="none";
+  $("videoPreview").style.filter=filterString();
+ }
+ e.target.value="";
+});
+
+$("resetBtn").onclick=()=>{
+ ids.forEach(id=>$(id).value=defaults[id]);
+ $("imagePreview").style.transform="none";
+ $("videoPreview").style.transform="none";
+ applyPreview();
+};
+
+document.querySelectorAll(".ratio").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".ratio").forEach(b=>{
+   b.classList.remove("active");
+  });
+
+  btn.classList.add("active");
+  ratio=btn.dataset.ratio;
+
+  const frame=$("preview");
+  const img=$("imagePreview");
+
+  if(ratio==="original"){
+   frame.style.width="";
+   frame.style.height="";
+   frame.style.aspectRatio="";
+   img.style.objectFit="contain";
+  }else{
+   const [w,h]=ratio.split("/").map(Number);
+   const width=frame.parentElement.clientWidth;
+   frame.style.width=width+"px";
+   frame.style.height=(width*h/w)+"px";
+   frame.style.aspectRatio=w+" / "+h;
+   img.style.objectFit="cover";
   }
 
-  if(videoURL) URL.revokeObjectURL(videoURL);
-  videoURL = URL.createObjectURL(file);
-  $("videoPreview").src = videoURL;
-  setMode("video");
- }
- event.target.value = "";
-});
-
-function makeFilter(s){
- return [
-  `brightness(${Math.max(0,s.brightness+s.exposure)}%)`,
-  `contrast(${s.contrast}%)`,
-  `saturate(${Math.max(0,s.saturation+s.vibrance)}%)`,
-  `blur(${s.blur}px)`,
-  `grayscale(${s.grayscale}%)`,
-  `sepia(${s.sepia}%)`
- ].join(" ");
-}
-
-function applyPreview(){
- const s = getSettings();
- const filter = makeFilter(s);
-
- if(mode==="photo"){
-  $("imagePreview").style.filter = filter;
- }
- if(mode==="video"){
-  $("videoPreview").style.filter = filter;
- }
-
- const v = s.vignette;
- $("imagePreview").style.boxShadow =
-  v ? `inset 0 0 ${v}px #000` : "none";
-}
-
-Object.keys(defaults).forEach(id=>{
- $(id).addEventListener("input",()=>{
-  updateValueLabel(id);
-  applyPreview();
+  frame.style.overflow="hidden";
  });
 });
+ 
 
-document.querySelectorAll(".tooltab").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll(".tooltab").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
 
-  document.querySelectorAll(".panel").forEach(p=>p.classList.add("hidden"));
-  $("panel-"+button.dataset.panel).classList.remove("hidden");
- });
-});
+$("downloadBtn").onclick=()=>{
+ if(mode!=="photo")return alert("Video export is not connected yet.");
+ if(!imageURL||!originalImage)return alert("Please upload a photo first.");
 
-document.querySelectorAll(".ratio").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll(".ratio").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  ratio = button.dataset.ratio;
- });
-});
+ const img=originalImage;
+ const selectedRatio=ratio;
 
-$("autoBtn").onclick = ()=>{
- if(!originalImage){
-  alert("Please upload a photo first.");
-  return;
+ let width=img.naturalWidth;
+ let height=img.naturalHeight;
+
+ if(selectedRatio!=="original"){
+   const [rw,rh]=selectedRatio.split("/").map(Number);
+   const originalRatio=img.naturalWidth/img.naturalHeight;
+
+   if(originalRatio>rw/rh){
+     width=img.naturalHeight*(rw/rh);
+     height=img.naturalHeight;
+   }else{
+     width=img.naturalWidth;
+     height=img.naturalWidth/(rw/rh);
+   }
  }
 
- // Basic automatic correction, not AI face restoration.
- setSettings({
-  brightness:108,
-  contrast:112,
-  saturation:112,
-  warmth:3,
-  tint:0,
-  sharpness:15,
-  exposure:5,
-  highlights:-8,
-  shadows:12,
-  vibrance:12,
-  blur:0,
-  vignette:8,
-  grayscale:0,
-  sepia:0
- });
-};
-
-$("resetBtn").onclick = ()=>{
- setSettings(defaults);
- ratio = "original";
- document.querySelectorAll(".ratio").forEach(b=>{
-  b.classList.toggle("active",b.dataset.ratio==="original");
- });
- layers = [];
- renderLayers();
-};
-
-function clamp(value,min,max){
- return Math.max(min,Math.min(max,value));
-}
-
-function cropDimensions(img,selectedRatio){
- let width = img.naturalWidth;
- let height = img.naturalHeight;
-
- if(selectedRatio==="original") return {width,height};
-
- const parts = selectedRatio.split("/").map(Number);
- const target = parts[0]/parts[1];
- const current = width/height;
-
- if(current>target){
-  width = height*target;
- }else{
-  height = width/target;
- }
- return {width,height};
-}
-
-function applyPixelAdjustments(ctx,canvas,s){
- const imageData = ctx.getImageData(0,0,canvas.width,canvas.height);
- const data = imageData.data;
-
- const warmth = s.warmth * 0.45;
- const tint = s.tint * 0.35;
- const exposure = s.exposure * 0.45;
- const highlights = s.highlights / 100;
- const shadows = s.shadows / 100;
- const vibrance = s.vibrance / 100;
-
- for(let i=0;i<data.length;i+=4){
-  let r=data[i],g=data[i+1],b=data[i+2];
-
-  r += warmth + tint*0.2 + exposure;
-  b -= warmth - tint*0.2 - exposure;
-  g += tint*0.5;
-
-  const luminance = (r+g+b)/3;
-  const shadowFactor = (1-luminance/255);
-  const highlightFactor = luminance/255;
-
-  r += shadows*shadowFactor*35 - highlights*highlightFactor*30;
-  g += shadows*shadowFactor*35 - highlights*highlightFactor*30;
-  b += shadows*shadowFactor*35 - highlights*highlightFactor*30;
-
-  const average = (r+g+b)/3;
-  const saturationBoost = 1 + vibrance*(1-Math.abs(average-128)/128);
-
-  r = average+(r-average)*saturationBoost;
-  g = average+(g-average)*saturationBoost;
-  b = average+(b-average)*saturationBoost;
-
-  data[i] = clamp(r,0,255);
-  data[i+1] = clamp(g,0,255);
-  data[i+2] = clamp(b,0,255);
- }
- ctx.putImageData(imageData,0,0);
-}
-
-function addVignette(ctx,canvas,amount){
- if(amount<=0) return;
-
- const gradient = ctx.createRadialGradient(
-  canvas.width/2,canvas.height/2,
-  Math.min(canvas.width,canvas.height)*0.2,
-  canvas.width/2,canvas.height/2,
-  Math.max(canvas.width,canvas.height)*0.7
- );
-
- gradient.addColorStop(0,"rgba(0,0,0,0)");
- gradient.addColorStop(1,`rgba(0,0,0,${amount/120})`);
-
- ctx.fillStyle = gradient;
- ctx.fillRect(0,0,canvas.width,canvas.height);
-}
-
-function drawTextLayers(ctx,canvas){
- layers.filter(layer=>layer.type==="text").forEach(layer=>{
-  ctx.save();
-  ctx.fillStyle = "#ffffff";
-  ctx.strokeStyle = "#000000";
-  ctx.lineWidth = Math.max(2,canvas.width/400);
-  ctx.textAlign = "center";
-  ctx.font = `bold ${Math.max(24,canvas.width/18)}px Arial`;
-  ctx.strokeText(layer.text,canvas.width/2,canvas.height/2);
-  ctx.fillText(layer.text,canvas.width/2,canvas.height/2);
-  ctx.restore();
- });
-}
-
-function exportPhoto(){
- if(!originalImage){
-  alert("Please upload a photo first.");
-  return;
- }
-
- const img = originalImage;
- const dimensions = cropDimensions(img,ratio);
- const width = Math.max(1,Math.round(dimensions.width));
- const height = Math.max(1,Math.round(dimensions.height));
-
- const canvas = document.createElement("canvas");
- canvas.width = width;
- canvas.height = height;
-
- const ctx = canvas.getContext("2d",{willReadFrequently:true});
- if(!ctx){
-  alert("Canvas is not supported in this browser.");
-  return;
- }
-
- const sx = (img.naturalWidth-width)/2;
- const sy = (img.naturalHeight-height)/2;
- const s = getSettings();
-
- ctx.save();
- ctx.filter = makeFilter(s);
- ctx.drawImage(img,sx,sy,width,height,0,0,width,height);
- ctx.restore();
-
- try{
-  applyPixelAdjustments(ctx,canvas,s);
-  addVignette(ctx,canvas,s.vignette);
-  drawTextLayers(ctx,canvas);
- }catch(error){
-  console.error(error);
-  alert("Photo is too large to process on this device. Try a smaller image.");
-  return;
- }
-
- canvas.toBlob(blob=>{
-  if(!blob){
-   alert("Could not create the photo. Please try again.");
-   return;
-  }
-
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "VIJAY97-Enhanced-Photo.jpg";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
- },"image/jpeg",0.95);
-}
-
-$("downloadBtn").onclick = ()=>{
- if(mode==="photo"){
-  exportPhoto();
- }else{
-  alert("Video preview is available. Video rendering/export is not connected yet.");
- }
-};
-
-$("addTextBtn").onclick = ()=>{
- const text = prompt("Enter your text:");
- if(!text || !text.trim()) return;
-
- layers.push({
-  id:nextLayerId++,
-  type:"text",
-  text:text.trim()
- });
- renderLayers();
-};
-
-$("addAudioBtn").onclick = ()=> $("audioInput").click();
-
-$("audioInput").addEventListener("change",event=>{
- const file = event.target.files[0];
- if(!file) return;
-
- layers.push({
-  id:nextLayerId++,
-  type:"audio",
-  text:file.name
- });
- renderLayers();
- event.target.value="";
-});
-
-function renderLayers(){
- const list = $("layerList");
- list.innerHTML = "";
-
- if(layers.length===0){
-  list.innerHTML = '<p class="note">No layers added yet.</p>';
-  return;
- }
-
- layers.forEach(layer=>{
-  const item = document.createElement("div");
-  item.className = "layer-item";
-
-  const name = document.createElement("span");
-  name.textContent =
-   (layer.type==="text" ? "Text: " : "Audio: ") + layer.text;
-
-  const remove = document.createElement("button");
-  remove.textContent = "Delete";
-  remove.onclick = ()=>{
-   layers = layers.filter(l=>l.id!==layer.id);
-   renderLayers();
-  };
-
-  item.appendChild(name);
-  item.appendChild(remove);
-  list.appendChild(item);
- });
-}
-
-renderLayers();
-setMode("photo");
-</script>
-
-</body>
-</html>
+ const canvas=document.createElement("canvas");
+ const ctx=canvas
