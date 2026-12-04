@@ -205,7 +205,28 @@ body {
 .workspace {
   min-height: 0;
 }
+.toolrail {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 9px;
+  background: rgba(8,11,22,.82);
+}
 
+.tooltab {
+  font-size: 10px;
+  padding: 6px 9px;
+  white-space: nowrap;
+  opacity: .5;
+}
+
+.tooltab.active {
+  opacity: 1;
+  border-color: var(--gold);
+  color: var(--gold2);
+}
  
 </style>
 </head>
