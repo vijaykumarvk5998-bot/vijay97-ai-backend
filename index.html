@@ -543,6 +543,16 @@ document.querySelectorAll(".tooltab").forEach(btn=>{
   $(btn.dataset.panel).classList.remove("hidden");
  });
 });
+ document.querySelectorAll(".ratio").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".ratio").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+
+  ratio = btn.dataset.ratio;
+
+  applyRatioFrame();
+ });
+});
 
 function setMode(next){
  mode=next;
