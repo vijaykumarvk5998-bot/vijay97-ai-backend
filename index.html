@@ -133,58 +133,116 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
    <button id="playBtn">▶ Preview</button><button id="stopBtn">■ Stop</button>
    <button id="undoBtn">↶ Reset selected</button>
   </div>
-  <div class="panel timeline">
-   <div class="timeline-head"> 
-    <div class="panel timeline">
-   <div class="timeline-head">
-      <h3>Layers & Timeline</h3>
-      <span class="small" id="layerCount">0 layers</span>
-   </div>
+<div class="panel timeline" id="mainTimeline">
 
-   <!-- STEP 1: KEYFRAME CONTROLS -->
-   <div class="field">
-      <label>Timeline Time <span id="timeLabel">0.0s</span></label>
-      <input type="range" id="timelineTime"
-             min="0" max="10" step="0.1" value="0">
-   </div>
-
-   <div class="two">
-      <button id="addKeyframe" class="primary">◆ Add Keyframe</button>
-      <button id="prevKeyframe">◀ Previous</button>
-   </div>
-
-   <button id="nextKeyframe" style="width:100%;margin-top:7px">
-      Next Keyframe ▶
-   </button> 
-     <div class="panel" style="margin-top:10px">
-  <h3>Animation Curve</h3>
-
-  <select id="curveType">
-    <option value="linear">Linear</option>
-    <option value="easeIn">Ease In</option>
-    <option value="easeOut">Ease Out</option>
-    <option value="easeInOut">Ease In Out</option>
-    <option value="custom">Custom Bezier</option>
-  </select>
-
-  <canvas id="curveCanvas"
-    width="300" height="150"
-    style="width:100%;background:#090c13;border:1px solid #292f3d;border-radius:8px;margin-top:10px;touch-action:none">
-  </canvas>
-
-  <div class="small">Curve controls how animation moves between keyframes.</div>
-     </div>
-
-   <div id="layerList" class="layer-list">
-      <div class="small">No layers added yet.</div>
-   </div>
-   <div id="tracks"></div>
-    </div>
-    <h3>Layers & Timeline</h3><span class="small" id="layerCount">0 layers</span></div>
-   <div id="layerList" class="layer-list"><div class="small">No layers added yet.</div></div>
-   <div id="tracks"></div>
+  <div class="timeline-head">
+    <h3>Layers & Timeline</h3>
+    <span class="small" id="layerCount">0 layers</span>
   </div>
- </section>
+
+  <!-- Timeline Toolbar -->
+  <div class="two" style="margin-bottom:12px">
+    <button id="timelineZoomOut">－ Zoom</button>
+    <button id="timelineZoomIn">＋ Zoom</button>
+  </div>
+
+  <!-- Timeline Time -->
+  <div class="field">
+    <label>
+      Timeline Time
+      <span id="timeLabel">0.0s</span>
+    </label>
+    <input type="range" id="timelineTime"
+           min="0" max="10" step="0.1" value="0">
+  </div>
+
+  <!-- Playback Controls -->
+  <div class="two">
+    <button id="addKeyframe" class="primary">◆ Add Keyframe</button>
+    <button id="prevKeyframe">◀ Previous</button>
+  </div>
+
+  <button id="nextKeyframe"
+          style="width:100%;margin-top:7px">
+    Next Keyframe ▶
+  </button>
+
+  <!-- Animation Curve -->
+  <div class="panel" style="margin-top:12px">
+    <h3>Animation Curve</h3>
+
+    <select id="curveType">
+      <option value="linear">Linear</option>
+      <option value="easeIn">Ease In</option>
+      <option value="easeOut">Ease Out</option>
+      <option value="easeInOut">Ease In Out</option>
+      <option value="custom">Custom Bezier</option>
+    </select>
+
+    <canvas id="curveCanvas"
+      width="300" height="150"
+      style="width:100%;background:#090c13;
+      border:1px solid #292f3d;border-radius:8px;
+      margin-top:10px;touch-action:none">
+    </canvas>
+
+    <div class="small">
+      Animation movement between keyframes
+    </div>
+  </div>
+
+  <!-- Layer List -->
+  <h3 style="margin-top:15px">Layer Manager</h3>
+
+  <div id="layerList" class="layer-list">
+    <div class="small">No layers added yet.</div>
+  </div>
+
+  <!-- Professional Timeline -->
+  <div class="timeline-editor"
+       style="margin-top:15px;background:#090c13;
+       border:1px solid #292f3d;border-radius:10px;
+       padding:10px;overflow:hidden">
+
+    <h3>Multi-track Editor</h3>
+
+    <div class="small" style="margin-bottom:10px">
+      Video · Audio · Text · Images
+    </div>
+
+    <div style="overflow-x:auto;overscroll-behavior-x:contain">
+
+      <!-- Timeline Ruler -->
+      <div id="timelineRuler"
+           style="min-width:600px;height:28px;
+           display:flex;justify-content:space-between;
+           border-bottom:1px solid #292f3d;
+           color:#9aa4b5;font-size:10px">
+        <span>00:00</span>
+        <span>00:05</span>
+        <span>00:10</span>
+        <span>00:15</span>
+        <span>00:20</span>
+        <span>00:25</span>
+      </div>
+
+      <!-- Generated Tracks -->
+      <div id="tracks"
+           style="min-width:600px;position:relative;
+           padding-top:8px;min-height:70px">
+      </div>
+
+    </div>
+
+    <div class="small" style="margin-top:10px">
+      Select a layer to edit its timeline properties.
+    </div>
+
+  </div>
+
+</div>
+</section>
+
  <aside class="sidebar">
   <div class="panel">
    <h3>Add media / layers</h3>
@@ -291,6 +349,7 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
 const $=id=>document.getElementById(id);
 const stage=$('stage');
 let layers=[],selectedId=null,nextId=1,objectURLs=[],playing=false;
+  const mediaElements = new Map();
  // STEP 2: KEYFRAME SYSTEM
 let currentTime = 0;
 let keyframes = {};
@@ -477,9 +536,19 @@ function makeLayer(type,name,url=''){
 
 function addFile(file,type){
   if(!file)return;
+
   const url=URL.createObjectURL(file);
   objectURLs.push(url);
-  makeLayer(type,file.name,url);
+
+  const l = makeLayer(type,file.name,url);
+
+  if(type === 'audio'){
+    const audio = new Audio(url);
+    audio.preload = 'auto';
+    audio.loop = false;
+
+    mediaElements.set(l.id,audio);
+  }
 }
 
 $('addImage').onclick=()=>$('imageInput').click();
@@ -515,18 +584,32 @@ $('addText').onclick=()=>{
   el.style.transform=`translate(-50%,-50%) rotate(${l.rotation}deg) scale(${l.scale/100})`;el.style.opacity=l.opacity/100;
   el.style.filter=`brightness(${l.brightness}%) contrast(${l.contrast}%) saturate(${l.saturation}%)`;
   if(l.type==='image'||l.type==='video'){
-  const media=document.createElement(l.type==='image'?'img':'video');
-  media.src=l.url;
+
+  let media;
+
+  if(l.type==='video'){
+    media = mediaElements.get(l.id);
+
+    if(!media){
+      media = document.createElement('video');
+      media.src = l.url;
+      media.preload = 'auto';
+      media.playsInline = true;
+      media.loop = false;
+      media.muted = false;
+      media.controls = false;
+
+      mediaElements.set(l.id, media);
+    }
+
+  }else{
+    media = document.createElement('img');
+    media.src = l.url;
+  }
+
   media.style.width='100%';
   media.style.height='100%';
   media.style.objectFit='contain';
-
-  if(l.type==='video'){
-    media.muted=true;
-    media.loop=true;
-    media.playsInline=true;
-    media.controls=false;
-  }
 
   el.appendChild(media);
 
@@ -782,6 +865,26 @@ function animateProject(timestamp){
 
   currentTime = playbackStart +
     (timestamp - animationStart) / 1000;
+  // SYNC VIDEO AND AUDIO WITH PROJECT TIME
+mediaElements.forEach(media => {
+
+  if (!media.duration || !isFinite(media.duration)) return;
+
+  const targetTime = Math.min(currentTime, media.duration);
+
+  if (Math.abs(media.currentTime - targetTime) > 0.35) {
+    media.currentTime = targetTime;
+  }
+
+  if (playing && currentTime < media.duration) {
+    if (media.paused) {
+      media.play().catch(() => {});
+    }
+  } else {
+    media.pause();
+  }
+
+});
 
   if(currentTime > 10) currentTime = 0;
 
@@ -826,15 +929,49 @@ function animateProject(timestamp){
 
   animationFrame=requestAnimationFrame(animateProject);
 }
+// VIDEO + AUDIO PLAYBACK
+function playAllMedia(){
+  mediaElements.forEach(media => {
+    if(media.readyState >= 1){
+      try {
+        media.currentTime = currentTime;
+      } catch(e){}
+    }
 
+    media.play().catch(err => {
+      console.log('Media playback:', err);
+    });
+  });
+}
+
+function pauseAllMedia(reset = false){
+  mediaElements.forEach(media => {
+    media.pause();
+
+    if(reset){
+      try {
+        media.currentTime = 0;
+      } catch(e){}
+    }
+  });
+}
+
+// PLAY
 $('playBtn').onclick=()=>{
   if(playing) return;
+
   playing=true;
   animationStart=0;
   playbackStart=currentTime;
+
+  playAllMedia();
+
   animationFrame=requestAnimationFrame(animateProject);
+
   $('playBtn').textContent='Ⅱ Playing';
 };
+
+// STOP
 $('stopBtn').onclick=()=>{
   playing=false;
 
@@ -843,6 +980,8 @@ $('stopBtn').onclick=()=>{
     animationFrame=null;
   }
 
+  pauseAllMedia(true);
+
   animationStart=0;
   playbackStart=0;
   currentTime=0;
@@ -850,21 +989,19 @@ $('stopBtn').onclick=()=>{
   $('timelineTime').value=0;
   $('timeLabel').textContent='0.0s';
 
-  stage.querySelectorAll('video').forEach(v=>{
-    v.pause();
-    v.currentTime=0;
-  });
-
   $('playBtn').textContent='▶ Preview';
 
   const l=selected();
+
   if(l){
     const frames=getLayerKeyframes(l.id);
+
     if(frames.length){
       Object.assign(l,frames[0]);
-      render();
     }
   }
+
+  render();
 };
 $('exportBtn').onclick=async()=>{
  const lyrs=layers.filter(l=>l.visible&&l.type!=='audio');if(!lyrs.length){alert('Add a visible photo or text layer first.');return}
