@@ -535,6 +535,7 @@ $('addText').onclick=()=>{
   el.textContent=l.text;
   el.style.fontSize=l.fontSize+'px';
   el.style.color=l.color;
+    el.style.textShadow = '3px 3px 8px rgba(0,0,0,0.85)';
   el.style.fontWeight=l.bold?'900':'400';
   el.style.fontFamily=l.fontFamily||'Arial';
 
@@ -566,6 +567,7 @@ let startDistance = 0;
 let startScale = 100;
 
 el.style.touchAction = 'none';
+   let lastTapTime = 0;
 
 function pointerDistance() {
   const p = [...activePointers.values()];
@@ -576,6 +578,19 @@ el.onpointerdown = e => {
   e.preventDefault();
 
   selectedId = l.id;
+  // DOUBLE TAP TEXT EDIT
+const now = Date.now();
+
+if (l.type === 'text' && now - lastTapTime < 350) {
+  $('textContent').value = l.text;
+  $('fontSize').value = l.fontSize;
+  $('fontColor').value = l.color;
+
+  $('textContent').focus();
+  syncControls();
+}
+
+lastTapTime = now;
   el.setPointerCapture(e.pointerId);
 
   activePointers.set(e.pointerId, {
