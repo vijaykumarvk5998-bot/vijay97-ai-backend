@@ -557,6 +557,105 @@ $('curveType').onchange=drawCurve;
 drawCurve();
 
 const selected=()=>layers.find(x=>x.id===selectedId);
+  // VIJAY97 PROFESSIONAL CC CONTROLS
+
+function applyCCPreset(preset) {
+  const l = selected();
+
+  if (!l) {
+    alert("Select a photo or video layer first");
+    return;
+  }
+
+  const presets = {
+    none:      [100,100,100,0],
+    teal:      [108,125,118,185],
+    blue:      [105,120,110,205],
+    gold:      [108,118,125,0],
+    cinematic: [105,135,115,195],
+    dark:      [88,145,105,210],
+    vibrant:   [105,118,145,0],
+    sharp:     [100,125,115,0]
+  };
+
+  const p = presets[preset] || presets.none;
+
+  l.ccPreset = preset;
+  l.ccBrightness = p[0];
+  l.ccContrast = p[1];
+  l.ccSaturation = p[2];
+  l.ccHue = p[3];
+
+  render();
+
+  document.querySelectorAll('.cc-preset').forEach(b => {
+    b.classList.toggle('active', b.dataset.cc === preset);
+  });
+}
+
+document.querySelectorAll('.cc-preset').forEach(button => {
+  button.addEventListener('click', () => {
+    applyCCPreset(button.dataset.cc);
+  });
+});
+
+function updateCC(key, value, label) {
+  const l = selected();
+
+  $(label).textContent = value;
+
+  if (!l) return;
+
+  l[key] = Number(value);
+  render();
+}
+
+$('ccClarity').oninput = e =>
+  updateCC('ccClarity', e.target.value, 'clarityVal');
+
+$('ccSharpness').oninput = e =>
+  updateCC('ccSharpness', e.target.value, 'sharpnessVal');
+
+$('ccTemperature').oninput = e =>
+  updateCC('ccTemperature', e.target.value, 'tempVal');
+
+$('ccHighlights').oninput = e =>
+  updateCC('ccHighlights', e.target.value, 'highVal');
+
+$('ccShadows').oninput = e =>
+  updateCC('ccShadows', e.target.value, 'shadowVal');
+
+$('resetCC').onclick = () => {
+  const l = selected();
+  if (!l) return;
+
+  delete l.ccPreset;
+  delete l.ccBrightness;
+  delete l.ccContrast;
+  delete l.ccSaturation;
+  delete l.ccHue;
+  delete l.ccClarity;
+  delete l.ccSharpness;
+  delete l.ccTemperature;
+  delete l.ccHighlights;
+  delete l.ccShadows;
+
+  ['ccClarity','ccSharpness','ccTemperature',
+   'ccHighlights','ccShadows'].forEach(id => {
+    $(id).value = 0;
+  });
+
+  ['clarityVal','sharpnessVal','tempVal',
+   'highVal','shadowVal'].forEach(id => {
+    $(id).textContent = '0';
+  });
+
+  document.querySelectorAll('.cc-preset').forEach(b => {
+    b.classList.toggle('active', b.dataset.cc === 'none');
+  });
+
+  render();
+};
 
 function makeLayer(type,name,url=''){
   const l={
