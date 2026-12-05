@@ -283,29 +283,64 @@ const curveCanvas = $('curveCanvas');
 const curveCtx = curveCanvas.getContext('2d');
 
 function drawCurve(){
- const selected=()=>layers.find(x=>x.id===selectedId);
+ function drawCurve(){
+  const w=curveCanvas.width;
+  const h=curveCanvas.height;
+
+  curveCtx.clearRect(0,0,w,h);
+  curveCtx.strokeStyle='#343b4b';
+  curveCtx.lineWidth=1;
+
+  for(let i=1;i<4;i++){
+    curveCtx.beginPath();
+    curveCtx.moveTo(i*w/4,0);
+    curveCtx.lineTo(i*w/4,h);
+    curveCtx.stroke();
+
+    curveCtx.beginPath();
+    curveCtx.moveTo(0,i*h/4);
+    curveCtx.lineTo(w,i*h/4);
+    curveCtx.stroke();
+  }
+
+  const type=$('curveType').value;
+  curveCtx.beginPath();
+  curveCtx.strokeStyle='#a78bfa';
+  curveCtx.lineWidth=4;
+
+  for(let i=0;i<=100;i++){
+    const t=i/100;
+    let y=t;
+
+    if(type==='easeIn') y=t*t;
+    if(type==='easeOut') y=1-Math.pow(1-t,2);
+    if(type==='easeInOut')
+      y=t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+    const x=t*w;
+    const py=h-y*h;
+
+    if(i===0) curveCtx.moveTo(x,py);
+    else curveCtx.lineTo(x,py);
+  }
+  curveCtx.stroke();
+}
+
+$('curveType').onchange=drawCurve;
+drawCurve();
+
+const selected=()=>layers.find(x=>x.id===selectedId);
 
 function makeLayer(type,name,url=''){
   const l={
-    id:nextId++,
-    type,
-    name,
-    url,
-    x:0,
-    y:0,
-    scale:100,
-    rotation:0,
-    opacity:100,
-    brightness:100,
-    contrast:100,
-    saturation:100,
+    id:nextId++,type,name,url,
+    x:0,y:0,scale:100,rotation:0,
+    opacity:100,brightness:100,
+    contrast:100,saturation:100,
     text:type==='text'?'Your Text':'',
-    fontSize:42,
-    color:'#ffffff',
-    bold:true,
-    visible:true
+    fontSize:42,color:'#ffffff',
+    bold:true,visible:true
   };
-
   layers.push(l);
   selectedId=l.id;
   render();
@@ -314,10 +349,8 @@ function makeLayer(type,name,url=''){
 
 function addFile(file,type){
   if(!file)return;
-
   const url=URL.createObjectURL(file);
   objectURLs.push(url);
-
   makeLayer(type,file.name,url);
 }
 
@@ -329,12 +362,10 @@ $('imageInput').onchange=e=>{
   addFile(e.target.files[0],'image');
   e.target.value='';
 };
-
 $('videoInput').onchange=e=>{
   addFile(e.target.files[0],'video');
   e.target.value='';
 };
-
 $('audioInput').onchange=e=>{
   addFile(e.target.files[0],'audio');
   e.target.value='';
@@ -344,7 +375,7 @@ $('addText').onclick=()=>{
   const l=makeLayer('text','Text layer');
   $('textContent').value=l.text;
   syncControls();
-}; 
+};
  function render(){
  stage.querySelectorAll('.layer-visual').forEach(n=>n.remove());
  $('emptyState').style.display=layers.some(l=>l.type!=='audio'&&l.visible)?'none':'grid';
