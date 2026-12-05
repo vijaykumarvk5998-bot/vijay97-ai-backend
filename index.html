@@ -79,7 +79,25 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
 
    <button id="nextKeyframe" style="width:100%;margin-top:7px">
       Next Keyframe ▶
-   </button>
+   </button> 
+     <div class="panel" style="margin-top:10px">
+  <h3>Animation Curve</h3>
+
+  <select id="curveType">
+    <option value="linear">Linear</option>
+    <option value="easeIn">Ease In</option>
+    <option value="easeOut">Ease Out</option>
+    <option value="easeInOut">Ease In Out</option>
+    <option value="custom">Custom Bezier</option>
+  </select>
+
+  <canvas id="curveCanvas"
+    width="300" height="150"
+    style="width:100%;background:#090c13;border:1px solid #292f3d;border-radius:8px;margin-top:10px;touch-action:none">
+  </canvas>
+
+  <div class="small">Curve controls how animation moves between keyframes.</div>
+     </div>
 
    <div id="layerList" class="layer-list">
       <div class="small">No layers added yet.</div>
@@ -184,12 +202,138 @@ function addKeyframe(){
   renderList();
 }
 
-$('timelineTime').oninput = e => {
+ $('timelineTime').oninput = e => {
+  currentTime = Number(e.target.value);
+  $('timeLabel').textContent = currentTime.toFixed(1)+"s";
+
+  const l = selected();
+  if(!l) return;
+
+  const frames = getLayerKeyframes(l.id);
+  if(frames.length < 2) return;
+
+  let before = null;
+  let after = null;
+
+  for(let i=0;i<frames.length;i++){
+    if(frames[i].time <= currentTime) before=frames[i];
+    if(frames[i].time >= currentTime){
+      after=frames[i];
+      break;
+    }
+  }
+
+  if(!before || !after || before===after) return;
+
+  let t=(currentTime-before.time)/(after.time-before.time);
+
+  const curve=$('curveType').value;
+
+  if(curve==='easeIn') t=t*t;
+  if(curve==='easeOut') t=1-Math.pow(1-t,2);
+  if(curve==='easeInOut')
+    t=t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+  ['x','y','scale','rotation','opacity'].forEach(key=>{
+    l[key]=before[key]+(after[key]-before[key])*t;
+  });
+
+  render();
+};
   currentTime = Number(e.target.value);
   $('timeLabel').textContent = currentTime.toFixed(1)+"s";
 };
 
 $('addKeyframe').onclick = addKeyframe;
+ $('addKeyframe').onclick = addKeyframe;
+
+// STEP 3: KEYFRAME NAVIGATION
+function goToKeyframe(direction){
+  const l = selected();
+  if(!l) return;
+
+  const frames = getLayerKeyframes(l.id);
+
+  if(!frames.length){
+    alert("No keyframes added yet");
+    return;
+  }
+
+  let index;
+
+  if(direction === "next"){
+    index = frames.findIndex(f => f.time > currentTime);
+    if(index === -1) index = frames.length - 1;
+  } else {
+    const previous = frames.filter(f => f.time < currentTime);
+    index = previous.length
+      ? frames.indexOf(previous[previous.length - 1])
+      : 0;
+  }
+
+  currentTime = frames[index].time;
+  $('timelineTime').value = currentTime;
+  $('timeLabel').textContent = currentTime.toFixed(1) + "s";
+
+  Object.assign(l, frames[index]);
+  render();
+}
+
+$('prevKeyframe').onclick = () => goToKeyframe("prev");
+$('nextKeyframe').onclick = () => goToKeyframe("next");
+ // STEP 4B: CURVE GRAPH
+const curveCanvas = $('curveCanvas');
+const curveCtx = curveCanvas.getContext('2d');
+
+function drawCurve(){
+  const ctx = curveCtx;
+  const w = curveCanvas.width;
+  const h = curveCanvas.height;
+
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle = '#343b4b';
+  ctx.lineWidth = 1;
+
+  for(let i=1;i<4;i++){
+    ctx.beginPath();
+    ctx.moveTo(i*w/4,0);
+    ctx.lineTo(i*w/4,h);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0,i*h/4);
+    ctx.lineTo(w,i*h/4);
+    ctx.stroke();
+  }
+
+  const type = $('curveType').value;
+  ctx.beginPath();
+  ctx.strokeStyle = '#a78bfa';
+  ctx.lineWidth = 4;
+
+  for(let i=0;i<=100;i++){
+    const t=i/100;
+    let y=t;
+
+    if(type==='easeIn') y=t*t;
+    if(type==='easeOut') y=1-Math.pow(1-t,2);
+    if(type==='easeInOut') y=t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+    const x=t*w;
+    const py=h-y*h;
+
+    if(i===0) ctx.moveTo(x,py);
+    else ctx.lineTo(x,py);
+  }
+
+  ctx.stroke();
+}
+
+$('curveType').onchange=drawCurve;
+drawCurve();
+
+const selected=()=>layers.find(x=>x.id===selectedId);
+
+function makeLayer(type,name,url=''){
 const selected=()=>layers.find(x=>x.id===selectedId);
 function makeLayer(type,name,url=''){const l={id:nextId++,type,name,url,x:0,y:0,scale:100,rotation:0,opacity:100,brightness:100,contrast:100,saturation:100,text:type==='text'?'Your Text':'' ,fontSize:42,color:'#ffffff',bold:true,visible:true};layers.push(l);selectedId=l.id;render();return l}
 function addFile(file,type){if(!file)return;const url=URL.createObjectURL(file);objectURLs.push(url);makeLayer(type,file.name,url)}
@@ -242,8 +386,102 @@ $('boldText').onclick=()=>{const l=selected();if(l&&l.type==='text'){l.bold=!l.b
 [['brightness','brightness','brightVal'],['contrast','contrast','contrastVal'],['saturation','saturation','satVal']].forEach(([id,key,val])=>$(id).oninput=e=>{const l=selected();$(val).textContent=e.target.value+'%';if(l){l[key]=+e.target.value;render()}});
 $('resetFilters').onclick=()=>{const l=selected();if(l){l.brightness=l.contrast=l.saturation=100;$('brightness').value=$('contrast').value=$('saturation').value=100;render()}};
 document.querySelectorAll('.ratio').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ratio').forEach(x=>x.classList.remove('active'));b.classList.add('active');stage.style.aspectRatio=b.dataset.ratio;stage.style.height='100%';stage.style.width='auto';const wrap=document.querySelector('.stage-wrap');const [w,h]=b.dataset.ratio.split('/').map(Number);if(w>h){stage.style.width='100%';stage.style.height='auto';if(stage.offsetHeight>wrap.clientHeight){stage.style.height='100%';stage.style.width='auto'}}});
-$('playBtn').onclick=()=>{playing=true;stage.querySelectorAll('video').forEach(v=>v.play().catch(()=>{}));$('playBtn').textContent='Ⅱ Playing'};
-$('stopBtn').onclick=()=>{playing=false;stage.querySelectorAll('video').forEach(v=>{v.pause();v.currentTime=0});$('playBtn').textContent='▶ Preview'};
+// STEP 5: KEYFRAME PLAYBACK
+let animationFrame = null;
+let animationStart = 0;
+let playbackStart = 0;
+
+function animateProject(timestamp){
+  if(!playing) return;
+
+  if(!animationStart) animationStart = timestamp;
+
+  currentTime = playbackStart +
+    (timestamp - animationStart) / 1000;
+
+  if(currentTime > 10) currentTime = 0;
+
+  $('timelineTime').value = currentTime;
+  $('timeLabel').textContent = currentTime.toFixed(1)+"s";
+
+  const l = selected();
+
+  if(l){
+    const frames = getLayerKeyframes(l.id);
+
+    if(frames.length >= 2){
+      let before = frames[0];
+      let after = frames[frames.length-1];
+
+      for(let i=0;i<frames.length-1;i++){
+        if(currentTime >= frames[i].time &&
+           currentTime <= frames[i+1].time){
+          before=frames[i];
+          after=frames[i+1];
+          break;
+        }
+      }
+
+      let t=(currentTime-before.time)/
+        Math.max(0.001,after.time-before.time);
+
+      const curve=$('curveType').value;
+
+      if(curve==='easeIn') t=t*t;
+      if(curve==='easeOut') t=1-Math.pow(1-t,2);
+      if(curve==='easeInOut')
+        t=t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+      ['x','y','scale','rotation','opacity'].forEach(key=>{
+        l[key]=before[key]+(after[key]-before[key])*t;
+      });
+
+      render();
+    }
+  }
+
+  animationFrame=requestAnimationFrame(animateProject);
+}
+
+$('playBtn').onclick=()=>{
+  if(playing) return;
+  playing=true;
+  animationStart=0;
+  playbackStart=currentTime;
+  animationFrame=requestAnimationFrame(animateProject);
+  $('playBtn').textContent='Ⅱ Playing';
+};
+$('stopBtn').onclick=()=>{
+  playing=false;
+
+  if(animationFrame){
+    cancelAnimationFrame(animationFrame);
+    animationFrame=null;
+  }
+
+  animationStart=0;
+  playbackStart=0;
+  currentTime=0;
+
+  $('timelineTime').value=0;
+  $('timeLabel').textContent='0.0s';
+
+  stage.querySelectorAll('video').forEach(v=>{
+    v.pause();
+    v.currentTime=0;
+  });
+
+  $('playBtn').textContent='▶ Preview';
+
+  const l=selected();
+  if(l){
+    const frames=getLayerKeyframes(l.id);
+    if(frames.length){
+      Object.assign(l,frames[0]);
+      render();
+    }
+  }
+};
 $('exportBtn').onclick=async()=>{
  const lyrs=layers.filter(l=>l.visible&&l.type!=='audio');if(!lyrs.length){alert('Add a visible photo or text layer first.');return}
  const ratio=stage.style.aspectRatio||'9/16',parts=ratio.split('/').map(Number),W=1080,H=Math.round(1080*parts[1]/parts[0]);
