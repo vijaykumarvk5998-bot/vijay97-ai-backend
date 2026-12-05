@@ -828,7 +828,29 @@ $('saveProject').onclick = () => {
     alert('Project save failed: ' + error.message);
   }
 };
+// LOAD PREVIOUS PROJECTS
+function loadSavedProjects(){
+  const saved = JSON.parse(
+    localStorage.getItem('vijay97Projects') || '[]'
+  );
 
+  $('projectList').innerHTML = '';
+
+  if(saved.length === 0){
+    $('projectList').innerHTML =
+      '<div class="small">No saved projects yet.</div>';
+    return;
+  }
+
+  saved.forEach(project => {
+    const item = document.createElement('div');
+    item.className = 'small';
+    item.textContent = project.name;
+    $('projectList').appendChild(item);
+  });
+}
+
+loadSavedProjects();
 $('imageInput').onchange=e=>{
   addFile(e.target.files[0],'image');
   e.target.value='';
