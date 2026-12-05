@@ -794,6 +794,40 @@ function addFile(file,type){
 $('addImage').onclick=()=>$('imageInput').click();
 $('addVideo').onclick=()=>$('videoInput').click();
 $('addAudio').onclick=()=>$('audioInput').click();
+  $('addImage').onclick=()=>$('imageInput').click();
+$('addVideo').onclick=()=>$('videoInput').click();
+$('addAudio').onclick=()=>$('audioInput').click();
+
+// SAVE PROJECT
+$('saveProject').onclick = () => {
+  const project = {
+    name: prompt('Enter project name:') || 'My Project',
+    layers: layers,
+    currentTime: currentTime,
+    savedAt: new Date().toISOString()
+  };
+
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem('vijay97Projects') || '[]'
+    );
+
+    saved.push(project);
+
+    localStorage.setItem(
+      'vijay97Projects',
+      JSON.stringify(saved)
+    );
+
+    alert('Project saved successfully!');
+    const item = document.createElement('div');
+    item.className = 'small';
+    item.textContent = project.name;
+    $('projectList').prepend(item);
+  } catch(error) {
+    alert('Project save failed: ' + error.message);
+  }
+};
 
 $('imageInput').onchange=e=>{
   addFile(e.target.files[0],'image');
