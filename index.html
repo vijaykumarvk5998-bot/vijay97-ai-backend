@@ -1190,21 +1190,22 @@ $('playBtn').onclick = () => {
   }
 };
 
+  
 // VIDEO SEEK BAR
 const videoSeekBar = $('videoSeekBar');
 
 function updateVideoSeekBar() {
   const videos = [...mediaElements.values()]
-  .filter(m => m.tagName === 'VIDEO');
+    .filter(m => m.tagName === 'VIDEO');
 
-const duration = videos.reduce((max, video) => {
-  return Number.isFinite(video.duration)
-    ? Math.max(max, video.duration)
-    : max;
-}, 0);
+  const duration = videos.reduce((max, video) => {
+    return Number.isFinite(video.duration)
+      ? Math.max(max, video.duration)
+      : max;
+  }, 0);
 
-  videoSeekBar.max = duration;
-  videoSeekBar.value = currentTime;
+  videoSeekBar.max = duration || 0;
+  videoSeekBar.value = Math.min(currentTime, duration || 0);
 
   $('videoCurrentTime').textContent =
     currentTime.toFixed(1) + 's';
@@ -1218,6 +1219,17 @@ videoSeekBar.addEventListener('input', () => {
 
   playbackStart = currentTime;
   animationStart = 0;
+
+  const videos = [...mediaElements.values()]
+    .filter(m => m.tagName === 'VIDEO');
+
+  videos.forEach(video => {
+    if (Number.isFinite(video.duration) && video.duration > 0) {
+      try {
+        video.currentTime = Math.min(currentTime, video.duration);
+      } catch (e) {}
+    }
+  });
 
   const l = selected();
 
@@ -1253,7 +1265,7 @@ videoSeekBar.addEventListener('input', () => {
   render();
   updateVideoSeekBar();
 });
-  
+
 $('exportBtn').onclick=async()=>{
  const lyrs=layers.filter(l=>l.visible&&l.type!=='audio');if(!lyrs.length){alert('Add a visible photo or text layer first.');return}
 const ratio=stage.style.aspectRatio||'9/16',parts=ratio.split('/').map(Number),W=3840,H=Math.round(3840*parts[1]/parts[0]);
