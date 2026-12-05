@@ -1133,7 +1133,12 @@ mediaElements.forEach(media => {
       render();
     }
   }
+  }
 
+  if(playing){
+    animationFrame = requestAnimationFrame(animateProject);
+  }
+           }
   animationFrame=requestAnimationFrame(animateProject);
 }
 // VIDEO + AUDIO PLAYBACK
@@ -1199,7 +1204,14 @@ $('playBtn').onclick = () => {
 const videoSeekBar = $('videoSeekBar');
 
 function updateVideoSeekBar() {
-  const duration = 10;
+  const videos = [...mediaElements.values()]
+  .filter(m => m.tagName === 'VIDEO');
+
+const duration = videos.reduce((max, video) => {
+  return Number.isFinite(video.duration)
+    ? Math.max(max, video.duration)
+    : max;
+}, 0);
 
   videoSeekBar.max = duration;
   videoSeekBar.value = currentTime;
