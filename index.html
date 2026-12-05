@@ -728,11 +728,10 @@ function makeLayer(type,name,url=''){
   render();
   return l;
 }
-
 function addFile(file,type){
-  if(!file)return;
+  if(!file) return;
 
-  const url=URL.createObjectURL(file);
+  const url = URL.createObjectURL(file);
   objectURLs.push(url);
 
   const l = makeLayer(type,file.name,url);
@@ -740,11 +739,19 @@ function addFile(file,type){
   if(type === 'audio'){
     const audio = new Audio(url);
     audio.preload = 'auto';
-    audio.loop = false;
-
     mediaElements.set(l.id,audio);
   }
-}
+
+  if(type === 'video'){
+    const video = document.createElement('video');
+    video.src = url;
+    video.preload = 'auto';
+    video.playsInline = true;
+    mediaElements.set(l.id,video);
+  }
+
+  render();
+  }
 
 $('addImage').onclick=()=>$('imageInput').click();
 $('addVideo').onclick=()=>$('videoInput').click();
@@ -1009,25 +1016,6 @@ $('deleteLayer').onclick = () => {
 $('undoBtn').onclick=()=>{const l=selected();if(!l)return;Object.assign(l,{x:0,y:0,scale:100,rotation:0,opacity:100});render()};
 $('applyText').onclick=()=>{
   // LIVE TEXT UPDATE
-  // LIVE TEXT UPDATE
-$('textContent').addEventListener('input', () => {
-  let l = selected();
-
-  if (!l || l.type !== 'text') {
-    l = makeLayer('text', 'Text layer');
-  }
-
-  l.text = $('textContent').value;
-  l.fontSize = Math.max(8, Math.min(180, +$('fontSize').value || 42));
-  l.color = $('fontColor').value;
-  l.fontFamily = $('fontFamily').value;
-  l.glowType = $('glowType').value;
-  l.glowColor = $('glowColor').value;
-  l.glowIntensity = +$('glowIntensity').value;
-
-  render();
-});
-
   
   let l=selected();
   if(!l||l.type!=='text')l=makeLayer('text','Text layer');
@@ -1138,9 +1126,7 @@ mediaElements.forEach(media => {
   if(playing){
     animationFrame = requestAnimationFrame(animateProject);
   }
-           }
-  animationFrame=requestAnimationFrame(animateProject);
-}
+          }
 // VIDEO + AUDIO PLAYBACK
 function playAllMedia(){
   mediaElements.forEach(media => {
