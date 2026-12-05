@@ -113,6 +113,9 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
 #stage video:active {
   cursor: grabbing;
 }
+  .layer-visual {
+  touch-action: none;
+  }
 </style>
 
 </head>
@@ -551,6 +554,100 @@ $('addText').onclick=()=>{
 
 el.style.cursor='pointer';
 el.onclick=()=>{selectedId=l.id;syncControls();renderList()};
+   // PINCH ZOOM + DRAG
+const activePointers = new Map();
+
+let startX = 0;
+let startY = 0;
+let startLayerX = 0;
+let startLayerY = 0;
+
+let startDistance = 0;
+let startScale = 100;
+
+el.style.touchAction = 'none';
+
+function pointerDistance() {
+  const p = [...activePointers.values()];
+  return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+}
+
+el.onpointerdown = e => {
+  e.preventDefault();
+
+  selectedId = l.id;
+  el.setPointerCapture(e.pointerId);
+
+  activePointers.set(e.pointerId, {
+    x: e.clientX,
+    y: e.clientY
+  });
+
+  if (activePointers.size === 1) {
+    startX = e.clientX;
+    startY = e.clientY;
+    startLayerX = l.x;
+    startLayerY = l.y;
+  }
+
+  if (activePointers.size === 2) {
+    startDistance = pointerDistance();
+    startScale = l.scale;
+  }
+
+  syncControls();
+  renderList();
+};
+
+el.onpointermove = e => {
+  if (!activePointers.has(e.pointerId)) return;
+
+  activePointers.set(e.pointerId, {
+    x: e.clientX,
+    y: e.clientY
+  });
+
+  if (activePointers.size === 2) {
+    const distance = pointerDistance();
+
+    if (startDistance > 0) {
+      l.scale = Math.max(
+        10,
+        Math.min(500, startScale * distance / startDistance)
+      );
+
+      el.style.transform =
+        `translate(-50%,-50%) rotate(${l.rotation}deg) scale(${l.scale / 100})`;
+    }
+  } else if (activePointers.size === 1) {
+    const rect = stage.getBoundingClientRect();
+
+    l.x = startLayerX +
+      (e.clientX - startX) * stage.clientWidth / rect.width;
+
+    l.y = startLayerY +
+      (e.clientY - startY) * stage.clientHeight / rect.height;
+
+    el.style.left = `calc(50% + ${l.x}px)`;
+    el.style.top = `calc(50% + ${l.y}px)`;
+  }
+};
+
+function endPointer(e) {
+  activePointers.delete(e.pointerId);
+
+  if (activePointers.size === 1) {
+    const p = [...activePointers.values()][0];
+
+    startX = p.x;
+    startY = p.y;
+    startLayerX = l.x;
+    startLayerY = l.y;
+  }
+}
+
+el.onpointerup = endPointer;
+el.onpointercancel = endPointer;
 stage.appendChild(el);
 });
 renderList();
