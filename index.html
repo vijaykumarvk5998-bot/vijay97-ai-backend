@@ -573,6 +573,17 @@ $('addText').onclick=()=>{
   $('textContent').value=l.text;
   syncControls();
 };
+  function getCCFilter(l) {
+  const b = (l.brightness ?? 100) * (l.ccBrightness ?? 100) / 100;
+  const c = (l.contrast ?? 100) * (l.ccContrast ?? 100) / 100
+          + (l.ccClarity ?? 0) * 0.15
+          + (l.ccSharpness ?? 0) * 0.08;
+  const s = (l.saturation ?? 100) * (l.ccSaturation ?? 100) / 100;
+  const hue = (l.ccHue ?? 0) + (l.ccTemperature ?? 0) * 0.15;
+  const sepia = Math.max(0, l.ccTemperature ?? 0) / 500;
+
+  return `brightness(${Math.max(0,b)}%) contrast(${Math.max(0,c)}%) saturate(${Math.max(0,s)}%) hue-rotate(${hue}deg) sepia(${sepia})`;
+}
  function render(){
  stage.querySelectorAll('.layer-visual').forEach(n=>n.remove());
  $('emptyState').style.display=layers.some(l=>l.type!=='audio'&&l.visible)?'none':'grid';
@@ -582,8 +593,8 @@ $('addText').onclick=()=>{
   el.style.width=(l.type==='text'?'auto':'100%');el.style.height=(l.type==='text'?'auto':'100%');
   el.style.left=`calc(50% + ${l.x}px)`;el.style.top=`calc(50% + ${l.y}px)`;
   el.style.transform=`translate(-50%,-50%) rotate(${l.rotation}deg) scale(${l.scale/100})`;el.style.opacity=l.opacity/100;
-  el.style.filter=`brightness(${l.brightness}%) contrast(${l.contrast}%) saturate(${l.saturation}%)`;
-  if(l.type==='image'||l.type==='video'){
+  el.style.filter = getCCFilter(l);
+   if(l.type==='image'||l.type==='video'){
 
   let media;
 
@@ -1005,9 +1016,9 @@ $('stopBtn').onclick=()=>{
 };
 $('exportBtn').onclick=async()=>{
  const lyrs=layers.filter(l=>l.visible&&l.type!=='audio');if(!lyrs.length){alert('Add a visible photo or text layer first.');return}
- const ratio=stage.style.aspectRatio||'9/16',parts=ratio.split('/').map(Number),W=1080,H=Math.round(1080*parts[1]/parts[0]);
- const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d');ctx.fillStyle='#111';ctx.fillRect(0,0,W,H);
- for(const l of lyrs){ctx.save();ctx.globalAlpha=l.opacity/100;ctx.translate(W/2+l.x*W/stage.clientWidth,H/2+l.y*H/stage.clientHeight);ctx.rotate(l.rotation*Math.PI/180);ctx.scale(l.scale/100,l.scale/100);ctx.filter=`brightness(${l.brightness}%) contrast(${l.contrast}%) saturate(${l.saturation}%)`;
+const ratio=stage.style.aspectRatio||'9/16',parts=ratio.split('/').map(Number),W=3840,H=Math.round(3840*parts[1]/parts[0]);
+  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d');ctx.fillStyle='#111';ctx.fillRect(0,0,W,H);
+ for(const l of lyrs){ctx.save();ctx.globalAlpha=l.opacity/100;ctx.translate(W/2+l.x*W/stage.clientWidth,H/2+l.y*H/stage.clientHeight);ctx.rotate(l.rotation*Math.PI/180);ctx.scale(l.scale/100,l.scale/100);ctx.filter = getCCFilter(l);
   if(l.type==='image'){const img=new Image();img.src=l.url;await new Promise(r=>{img.onload=r;img.onerror=r});if(img.naturalWidth){const s=Math.min(W/img.naturalWidth,H/img.naturalHeight)*.8;ctx.drawImage(img,-img.width*s/2,-img.height*s/2,img.width*s,img.height*s)}}
   if(l.type==='text'){ctx.fillStyle=l.color;ctx.font=`${l.bold?'900':'400'} ${l.fontSize*W/stage.clientWidth}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#000';ctx.shadowBlur=8;ctx.fillText(l.text,0,0,W*.9)}
   ctx.restore();
