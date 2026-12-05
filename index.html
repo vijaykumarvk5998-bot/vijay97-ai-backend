@@ -116,6 +116,42 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
   .layer-visual {
   touch-action: none;
   }
+  
+/* VIDEO PLAYBACK BAR */
+.video-playback-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #191e29;
+  border: 1px solid #292f3d;
+  border-radius: 10px;
+}
+
+#playBtn {
+  min-width: 75px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#videoSeekBar {
+  flex: 1;
+  min-width: 0;
+  accent-color: #3b82f6;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+#videoCurrentTime,
+#videoDuration {
+  font-size: 12px;
+  white-space: nowrap;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+  }
+  
 </style>
 
 </head>
@@ -139,7 +175,22 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
     <h3>Layers & Timeline</h3>
     <span class="small" id="layerCount">0 layers</span>
   </div>
+<div class="timeline-head">
+  <h3>Layers & Timeline</h3>
+  <span class="small" id="layerCount">0 layers</span>
+</div>
 
+<!-- VIDEO PLAYBACK BAR -->
+<div class="video-playback-controls">
+  <button id="playBtn">▶ Play</button>
+  <span id="videoCurrentTime">0:00</span>
+  <input type="range" id="videoSeekBar"
+         min="0" max="10" step="0.01" value="0">
+  <span id="videoDuration">0:10</span>
+</div>
+
+<!-- Timeline Toolbar -->
+<div class="two" style="margin-bottom:12px">
   <!-- Timeline Toolbar -->
   <div class="two" style="margin-bottom:12px">
     <button id="timelineZoomOut">－ Zoom</button>
@@ -499,6 +550,7 @@ function goToKeyframe(direction){
   currentTime = frames[index].time;
   $('timelineTime').value = currentTime;
   $('timeLabel').textContent = currentTime.toFixed(1) + "s";
+  updateVideoSeekBar();
 
   Object.assign(l, frames[index]);
   render();
@@ -1107,52 +1159,94 @@ function pauseAllMedia(reset = false){
 }
 
 // PLAY
-$('playBtn').onclick=()=>{
-  if(playing) return;
+  
+// PLAY / PAUSE - SINGLE BUTTON
+$('playBtn').onclick = () => {
 
-  playing=true;
-  animationStart=0;
-  playbackStart=currentTime;
+  if (playing) {
+    playing = false;
 
-  playAllMedia();
+    if (animationFrame) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+    }
 
-  animationFrame=requestAnimationFrame(animateProject);
+    pauseAllMedia(false);
 
-  $('playBtn').textContent='Ⅱ Playing';
+    $('playBtn').textContent = '▶ Play';
+
+  } else {
+
+    playing = true;
+
+    animationStart = 0;
+    playbackStart = currentTime;
+
+    playAllMedia();
+
+    animationFrame = requestAnimationFrame(animateProject);
+
+    $('playBtn').textContent = 'Ⅱ Pause';
+  }
 };
 
-// STOP
-$('stopBtn').onclick=()=>{
-  playing=false;
+// VIDEO SEEK BAR
+const videoSeekBar = $('videoSeekBar');
 
-  if(animationFrame){
-    cancelAnimationFrame(animationFrame);
-    animationFrame=null;
-  }
+function updateVideoSeekBar() {
+  const duration = 10;
 
-  pauseAllMedia(true);
+  videoSeekBar.max = duration;
+  videoSeekBar.value = currentTime;
 
-  animationStart=0;
-  playbackStart=0;
-  currentTime=0;
+  $('videoCurrentTime').textContent =
+    currentTime.toFixed(1) + 's';
 
-  $('timelineTime').value=0;
-  $('timeLabel').textContent='0.0s';
+  $('videoDuration').textContent =
+    duration.toFixed(1) + 's';
+}
 
-  $('playBtn').textContent='▶ Preview';
+videoSeekBar.addEventListener('input', () => {
+  currentTime = Number(videoSeekBar.value);
 
-  const l=selected();
+  playbackStart = currentTime;
+  animationStart = 0;
 
-  if(l){
-    const frames=getLayerKeyframes(l.id);
+  const l = selected();
 
-    if(frames.length){
-      Object.assign(l,frames[0]);
+  if (l) {
+    const frames = getLayerKeyframes(l.id);
+
+    if (frames.length) {
+      let before = frames[0];
+      let after = frames[frames.length - 1];
+
+      for (let i = 0; i < frames.length - 1; i++) {
+        if (
+          currentTime >= frames[i].time &&
+          currentTime <= frames[i + 1].time
+        ) {
+          before = frames[i];
+          after = frames[i + 1];
+          break;
+        }
+      }
+
+      const t = Math.max(0, Math.min(1,
+        (currentTime - before.time) /
+        Math.max(0.001, after.time - before.time)
+      ));
+
+      ['x', 'y', 'scale', 'rotation', 'opacity'].forEach(key => {
+        l[key] = before[key] + (after[key] - before[key]) * t;
+      });
     }
   }
 
   render();
-};
+  updateVideoSeekBar();
+});
+  
 $('exportBtn').onclick=async()=>{
  const lyrs=layers.filter(l=>l.visible&&l.type!=='audio');if(!lyrs.length){alert('Add a visible photo or text layer first.');return}
 const ratio=stage.style.aspectRatio||'9/16',parts=ratio.split('/').map(Number),W=3840,H=Math.round(3840*parts[1]/parts[0]);
