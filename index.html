@@ -1086,8 +1086,20 @@ mediaElements.forEach(media => {
   }
 
 });
+  const videos = [...mediaElements.values()]
+  .filter(m => m.tagName === 'VIDEO');
 
-  if(currentTime > 10) currentTime = 0;
+const maxDuration = videos.reduce((max, v) =>
+  Number.isFinite(v.duration)
+    ? Math.max(max, v.duration)
+    : max, 0);
+
+if (maxDuration > 0 && currentTime > maxDuration) {
+  currentTime = maxDuration;
+  playing = false;
+  pauseAllMedia(false);
+  $('playBtn').textContent = '▶ Play';
+}
 
   $('timelineTime').value = currentTime;
   $('timeLabel').textContent = currentTime.toFixed(1)+"s";
