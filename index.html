@@ -92,7 +92,29 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
     margin-top:12px;
   }
 }
+/* IMAGE DRAG & ZOOM */
+#stage {
+  overflow: hidden;
+  touch-action: none;
+}
+
+#stage img,
+#stage video {
+  max-width: none;
+  max-height: none;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+#stage img:active,
+#stage video:active {
+  cursor: grabbing;
+}
 </style>
+
 </head>
 <body>
 <header>
@@ -494,7 +516,7 @@ $('addText').onclick=()=>{
   media.src=l.url;
   media.style.width='100%';
   media.style.height='100%';
-  media.style.objectFit='contain';
+  media.style.objectFit='cover';
 
   if(l.type==='video'){
     media.muted=true;
