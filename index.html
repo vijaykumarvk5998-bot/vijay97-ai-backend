@@ -340,7 +340,47 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
    <div class="field"><label>Contrast <span id="contrastVal">100%</span></label><input id="contrast" type="range" min="0" max="200" value="100"></div>
    <div class="field"><label>Saturation <span id="satVal">100%</span></label><input id="saturation" type="range" min="0" max="200" value="100"></div>
    <button id="resetFilters" style="width:100%">Reset adjustments</button>
+  </div> 
+   <div class="panel" id="professionalCC">
+  <h3>Professional 4K CC</h3>
+  <div class="small">Cinematic Color Grading Presets</div>
+
+  <div class="tools">
+    <button class="cc-preset active" data-cc="none">Original</button>
+    <button class="cc-preset" data-cc="teal">Teal Orange</button>
+    <button class="cc-preset" data-cc="blue">Ice Blue</button>
+    <button class="cc-preset" data-cc="gold">Golden Glow</button>
+    <button class="cc-preset" data-cc="cinematic">Cinematic</button>
+    <button class="cc-preset" data-cc="dark">Dark Moody</button>
+    <button class="cc-preset" data-cc="vibrant">Vibrant</button>
+    <button class="cc-preset" data-cc="sharp">Ultra Sharp</button>
   </div>
+
+  <div class="field">
+    <label>Clarity <span id="clarityVal">0</span></label>
+    <input id="ccClarity" type="range" min="0" max="100" value="0">
+  </div>
+  <div class="field">
+    <label>Sharpness <span id="sharpnessVal">0</span></label>
+    <input id="ccSharpness" type="range" min="0" max="100" value="0">
+  </div>
+  <div class="field">
+    <label>Temperature <span id="tempVal">0</span></label>
+    <input id="ccTemperature" type="range" min="-100" max="100" value="0">
+  </div>
+  <div class="field">
+    <label>Highlights <span id="highVal">0</span></label>
+    <input id="ccHighlights" type="range" min="-100" max="100" value="0">
+  </div>
+  <div class="field">
+    <label>Shadows <span id="shadowVal">0</span></label>
+    <input id="ccShadows" type="range" min="-100" max="100" value="0">
+  </div>
+
+  <button id="resetCC" style="width:100%;margin-top:8px">
+    Reset Professional CC
+  </button>
+   </div>
   <div class="panel"><h3>Project note</h3><div class="small">This is an original browser-based editor starter. It supports layer composition and PNG export. Full Alight Motion features such as keyframe curves, advanced effects, and MP4 rendering need additional modules / backend processing.</div></div>
  </aside>
 </main>
