@@ -240,10 +240,7 @@ function addKeyframe(){
 
   render();
 };
-  currentTime = Number(e.target.value);
-  $('timeLabel').textContent = currentTime.toFixed(1)+"s";
-};
-
+  
 $('addKeyframe').onclick = addKeyframe;
  $('addKeyframe').onclick = addKeyframe;
 
@@ -286,61 +283,69 @@ const curveCanvas = $('curveCanvas');
 const curveCtx = curveCanvas.getContext('2d');
 
 function drawCurve(){
-  const ctx = curveCtx;
-  const w = curveCanvas.width;
-  const h = curveCanvas.height;
-
-  ctx.clearRect(0,0,w,h);
-  ctx.strokeStyle = '#343b4b';
-  ctx.lineWidth = 1;
-
-  for(let i=1;i<4;i++){
-    ctx.beginPath();
-    ctx.moveTo(i*w/4,0);
-    ctx.lineTo(i*w/4,h);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(0,i*h/4);
-    ctx.lineTo(w,i*h/4);
-    ctx.stroke();
-  }
-
-  const type = $('curveType').value;
-  ctx.beginPath();
-  ctx.strokeStyle = '#a78bfa';
-  ctx.lineWidth = 4;
-
-  for(let i=0;i<=100;i++){
-    const t=i/100;
-    let y=t;
-
-    if(type==='easeIn') y=t*t;
-    if(type==='easeOut') y=1-Math.pow(1-t,2);
-    if(type==='easeInOut') y=t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-
-    const x=t*w;
-    const py=h-y*h;
-
-    if(i===0) ctx.moveTo(x,py);
-    else ctx.lineTo(x,py);
-  }
-
-  ctx.stroke();
-}
-
-$('curveType').onchange=drawCurve;
-drawCurve();
-
-const selected=()=>layers.find(x=>x.id===selectedId);
+ const selected=()=>layers.find(x=>x.id===selectedId);
 
 function makeLayer(type,name,url=''){
-const selected=()=>layers.find(x=>x.id===selectedId);
-function makeLayer(type,name,url=''){const l={id:nextId++,type,name,url,x:0,y:0,scale:100,rotation:0,opacity:100,brightness:100,contrast:100,saturation:100,text:type==='text'?'Your Text':'' ,fontSize:42,color:'#ffffff',bold:true,visible:true};layers.push(l);selectedId=l.id;render();return l}
-function addFile(file,type){if(!file)return;const url=URL.createObjectURL(file);objectURLs.push(url);makeLayer(type,file.name,url)}
-$('addImage').onclick=()=>$('imageInput').click();$('addVideo').onclick=()=>$('videoInput').click();$('addAudio').onclick=()=>$('audioInput').click();
-$('imageInput').onchange=e=>addFile(e.target.files[0],'image');$('videoInput').onchange=e=>addFile(e.target.files[0],'video');$('audioInput').onchange=e=>addFile(e.target.files[0],'audio');
-$('addText').onclick=()=>{const l=makeLayer('text','Text layer');$('textContent').value=l.text;syncControls()};
-function render(){
+  const l={
+    id:nextId++,
+    type,
+    name,
+    url,
+    x:0,
+    y:0,
+    scale:100,
+    rotation:0,
+    opacity:100,
+    brightness:100,
+    contrast:100,
+    saturation:100,
+    text:type==='text'?'Your Text':'',
+    fontSize:42,
+    color:'#ffffff',
+    bold:true,
+    visible:true
+  };
+
+  layers.push(l);
+  selectedId=l.id;
+  render();
+  return l;
+}
+
+function addFile(file,type){
+  if(!file)return;
+
+  const url=URL.createObjectURL(file);
+  objectURLs.push(url);
+
+  makeLayer(type,file.name,url);
+}
+
+$('addImage').onclick=()=>$('imageInput').click();
+$('addVideo').onclick=()=>$('videoInput').click();
+$('addAudio').onclick=()=>$('audioInput').click();
+
+$('imageInput').onchange=e=>{
+  addFile(e.target.files[0],'image');
+  e.target.value='';
+};
+
+$('videoInput').onchange=e=>{
+  addFile(e.target.files[0],'video');
+  e.target.value='';
+};
+
+$('audioInput').onchange=e=>{
+  addFile(e.target.files[0],'audio');
+  e.target.value='';
+};
+
+$('addText').onclick=()=>{
+  const l=makeLayer('text','Text layer');
+  $('textContent').value=l.text;
+  syncControls();
+}; 
+ function render(){
  stage.querySelectorAll('.layer-visual').forEach(n=>n.remove());
  $('emptyState').style.display=layers.some(l=>l.type!=='audio'&&l.visible)?'none':'grid';
  layers.forEach(l=>{
