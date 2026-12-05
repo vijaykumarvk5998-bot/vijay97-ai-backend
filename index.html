@@ -719,6 +719,24 @@ $('deleteLayer').onclick = () => {
  $('bringFront').onclick=()=>selected()&&moveLayer(selectedId,1);$('sendBack').onclick=()=>selected()&&moveLayer(selectedId,-1);
 $('undoBtn').onclick=()=>{const l=selected();if(!l)return;Object.assign(l,{x:0,y:0,scale:100,rotation:0,opacity:100});render()};
 $('applyText').onclick=()=>{
+  // LIVE TEXT UPDATE
+$('textContent').addEventListener('input', () => {
+  const l = selected();
+
+  if (!l || l.type !== 'text') return;
+
+  l.text = $('textContent').value;
+
+  const el = stage.querySelector(
+    `.layer-visual[data-id="${l.id}"]`
+  );
+
+  if (el) {
+    el.textContent = l.text;
+  }
+
+  renderList();
+});
   let l=selected();
   if(!l||l.type!=='text')l=makeLayer('text','Text layer');
 
