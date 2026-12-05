@@ -191,12 +191,65 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
   </div>
   <div class="panel">
    <h3>Text editor</h3>
-   <div class="field"><label>Text content</label><textarea id="textContent" placeholder="Type your lyrics or title..."></textarea></div>
-   <div class="two">
-    <div class="field"><label>Font size</label><input id="fontSize" type="number" min="8" max="180" value="42"></div>
-    <div class="field"><label>Text color</label><input id="fontColor" type="color" value="#ffffff"></div>
-   </div>
-   <div class="two"><button id="applyText">Apply text</button><button id="boldText">Bold / normal</button></div>
+
+<div class="field">
+  <label>Text content</label>
+  <textarea id="textContent" placeholder="Type your lyrics or title..."></textarea>
+</div>
+
+<div class="field">
+  <label>Font family</label>
+  <select id="fontFamily">
+    <option value="Arial">Arial</option>
+    <option value="Montserrat, Arial">Montserrat</option>
+    <option value="Poppins, Arial">Poppins</option>
+    <option value="Oswald, Arial">Oswald</option>
+    <option value="Impact, Arial">Impact</option>
+    <option value="Georgia">Georgia</option>
+    <option value="serif">Serif</option>
+    <option value="cursive">Handwriting</option>
+    <option value="sans-serif">Modern Sans</option>
+    <option value="Noto Sans Telugu, sans-serif">Noto Sans Telugu</option>
+    <option value="Noto Serif Telugu, serif">Noto Serif Telugu</option>
+  </select>
+</div>
+
+<div class="two">
+  <div class="field">
+    <label>Font size</label>
+    <input id="fontSize" type="number" min="8" max="180" value="42">
+  </div>
+  <div class="field">
+    <label>Text color</label>
+    <input id="fontColor" type="color" value="#ffffff">
+  </div>
+</div>
+
+<div class="field">
+  <label>Glow effect</label>
+  <select id="glowType">
+    <option value="none">No Glow</option>
+    <option value="soft">Soft Glow</option>
+    <option value="neon">Neon Glow</option>
+    <option value="strong">Strong Glow</option>
+  </select>
+</div>
+
+<div class="two">
+  <div class="field">
+    <label>Glow color</label>
+    <input id="glowColor" type="color" value="#a78bfa">
+  </div>
+  <div class="field">
+    <label>Glow intensity</label>
+    <input id="glowIntensity" type="range" min="0" max="40" value="15">
+  </div>
+</div>
+
+<div class="two">
+  <button id="applyText">Apply text</button>
+  <button id="boldText">Bold / normal</button>
+</div>
   </div>
   <div class="panel">
    <h3>Quick adjustments</h3>
@@ -437,11 +490,50 @@ $('addText').onclick=()=>{
   el.style.transform=`translate(-50%,-50%) rotate(${l.rotation}deg) scale(${l.scale/100})`;el.style.opacity=l.opacity/100;
   el.style.filter=`brightness(${l.brightness}%) contrast(${l.contrast}%) saturate(${l.saturation}%)`;
   if(l.type==='image'||l.type==='video'){
-   const media=document.createElement(l.type==='image'?'img':'video');media.src=l.url;media.style.width='100%';media.style.height='100%';media.style.objectFit='contain';if(l.type==='video'){media.muted=true;media.loop=true;media.playsInline=true;media.controls=false}el.appendChild(media);
-  }else{el.className+=' text-visual';el.textContent=l.text;el.style.fontSize=l.fontSize+'px';el.style.color=l.color;el.style.fontWeight=l.bold?'900':'400'}
-  el.style.cursor='pointer';el.onclick=()=>{selectedId=l.id;syncControls();renderList()};stage.appendChild(el);
- });
- renderList();syncControls();
+  if(l.type==='image'||l.type==='video'){
+  const media=document.createElement(l.type==='image'?'img':'video');
+  media.src=l.url;
+  media.style.width='100%';
+  media.style.height='100%';
+  media.style.objectFit='contain';
+
+  if(l.type==='video'){
+    media.muted=true;
+    media.loop=true;
+    media.playsInline=true;
+    media.controls=false;
+  }
+
+  el.appendChild(media);
+
+}else{
+  el.className+=' text-visual';
+  el.textContent=l.text;
+  el.style.fontSize=l.fontSize+'px';
+  el.style.color=l.color;
+  el.style.fontWeight=l.bold?'900':'400';
+  el.style.fontFamily=l.fontFamily||'Arial';
+
+  const glow=Number(l.glowIntensity||15);
+  const color=l.glowColor||'#a78bfa';
+
+  if(l.glowType==='soft'){
+    el.style.textShadow=`0 0 ${glow}px ${color}`;
+  }else if(l.glowType==='neon'){
+    el.style.textShadow=`0 0 ${glow/2}px ${color}, 0 0 ${glow}px ${color}, 0 0 ${glow*2}px ${color}`;
+  }else if(l.glowType==='strong'){
+    el.style.textShadow=`0 0 ${glow}px ${color}, 0 0 ${glow*2}px ${color}, 0 0 ${glow*3}px ${color}`;
+  }else{
+    el.style.textShadow='0 2px 8px #000';
+  }
+}
+
+el.style.cursor='pointer';
+el.onclick=()=>{selectedId=l.id;syncControls();renderList()};
+stage.appendChild(el);
+});
+renderList();
+syncControls();
 }
 function renderList(){
  const list=$('layerList');list.innerHTML='';
@@ -460,7 +552,13 @@ function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 function moveLayer(id,dir){const i=layers.findIndex(l=>l.id===id),j=i+dir;if(i<0||j<0||j>=layers.length)return;[layers[i],layers[j]]=[layers[j],layers[i]];render()}
 function syncControls(){const l=selected();$('selectedLabel').textContent=l?l.name+' · '+l.type:'Select a layer to edit';if(!l)return;
  [['posX','x','xVal',''],['posY','y','yVal',''],['scale','scale','scaleVal','%'],['rotation','rotation','rotVal','°'],['opacity','opacity','opacityVal','%']].forEach(([id,key,val,suffix])=>{$(id).value=l[key];$(val).textContent=l[key]+suffix});
- $('textContent').value=l.text||'';$('fontSize').value=l.fontSize;$('fontColor').value=l.color;
+ $('textContent').value=l.text||'';
+$('fontSize').value=l.fontSize||42;
+$('fontColor').value=l.color||'#ffffff';
+$('fontFamily').value=l.fontFamily||'Arial';
+$('glowType').value=l.glowType||'none';
+$('glowColor').value=l.glowColor||'#a78bfa';
+$('glowIntensity').value=l.glowIntensity??15;
 }
 [['posX','x','xVal',''],['posY','y','yVal',''],['scale','scale','scaleVal','%'],['rotation','rotation','rotVal','°'],['opacity','opacity','opacityVal','%']].forEach(([id,key,val,suffix])=>$(id).oninput=e=>{const l=selected();if(!l)return;l[key]=+e.target.value;$(val).textContent=l[key]+suffix;renderStageOnly()});
 function renderStageOnly(){const l=selected();if(!l)return;const el=stage.querySelector(`[data-id="${l.id}"]`);if(el){el.style.left=`calc(50% + ${l.x}px)`;el.style.top=`calc(50% + ${l.y}px)`;el.style.transform=`translate(-50%,-50%) rotate(${l.rotation}deg) scale(${l.scale/100})`;el.style.opacity=l.opacity/100}}
@@ -487,8 +585,34 @@ $('deleteLayer').onclick = () => {
 };
  $('bringFront').onclick=()=>selected()&&moveLayer(selectedId,1);$('sendBack').onclick=()=>selected()&&moveLayer(selectedId,-1);
 $('undoBtn').onclick=()=>{const l=selected();if(!l)return;Object.assign(l,{x:0,y:0,scale:100,rotation:0,opacity:100});render()};
-$('applyText').onclick=()=>{let l=selected();if(!l||l.type!=='text')l=makeLayer('text','Text layer');l.text=$('textContent').value;l.fontSize=Math.max(8,Math.min(180,+$('fontSize').value||42));l.color=$('fontColor').value;render()};
-$('boldText').onclick=()=>{const l=selected();if(l&&l.type==='text'){l.bold=!l.bold;render()}};
+$('applyText').onclick=()=>{
+  let l=selected();
+  if(!l||l.type!=='text')l=makeLayer('text','Text layer');
+
+  l.text=$('textContent').value;
+  l.fontSize=Math.max(8,Math.min(180,+$('fontSize').value||42));
+  l.color=$('fontColor').value;
+  l.fontFamily=$('fontFamily').value;
+  l.glowType=$('glowType').value;
+  l.glowColor=$('glowColor').value;
+  l.glowIntensity=+$('glowIntensity').value;
+
+  render();
+};
+  $('boldText').onclick=()=>{const l=selected();if(l&&l.type==='text'){l.bold=!l.bold;render()}};
+  function updateTextStyle(key,value){
+  const l=selected();
+  if(!l||l.type!=='text')return;
+  l[key]=value;
+  render();
+}
+
+$('fontFamily').onchange=e=>updateTextStyle('fontFamily',e.target.value);
+$('glowType').onchange=e=>updateTextStyle('glowType',e.target.value);
+$('glowColor').oninput=e=>updateTextStyle('glowColor',e.target.value);
+$('glowIntensity').oninput=e=>updateTextStyle('glowIntensity',+e.target.value);
+$('fontSize').oninput=e=>updateTextStyle('fontSize',Math.max(8,Math.min(180,+e.target.value||42)));
+$('fontColor').oninput=e=>updateTextStyle('color',e.target.value);
 [['brightness','brightness','brightVal'],['contrast','contrast','contrastVal'],['saturation','saturation','satVal']].forEach(([id,key,val])=>$(id).oninput=e=>{const l=selected();$(val).textContent=e.target.value+'%';if(l){l[key]=+e.target.value;render()}});
 $('resetFilters').onclick=()=>{const l=selected();if(l){l.brightness=l.contrast=l.saturation=100;$('brightness').value=$('contrast').value=$('saturation').value=100;render()}};
 document.querySelectorAll('.ratio').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ratio').forEach(x=>x.classList.remove('active'));b.classList.add('active');stage.style.aspectRatio=b.dataset.ratio;stage.style.height='100%';stage.style.width='auto';const wrap=document.querySelector('.stage-wrap');const [w,h]=b.dataset.ratio.split('/').map(Number);if(w>h){stage.style.width='100%';stage.style.height='auto';if(stage.offsetHeight>wrap.clientHeight){stage.style.height='100%';stage.style.width='auto'}}});
