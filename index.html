@@ -490,7 +490,6 @@ $('addText').onclick=()=>{
   el.style.transform=`translate(-50%,-50%) rotate(${l.rotation}deg) scale(${l.scale/100})`;el.style.opacity=l.opacity/100;
   el.style.filter=`brightness(${l.brightness}%) contrast(${l.contrast}%) saturate(${l.saturation}%)`;
   if(l.type==='image'||l.type==='video'){
-  if(l.type==='image'||l.type==='video'){
   const media=document.createElement(l.type==='image'?'img':'video');
   media.src=l.url;
   media.style.width='100%';
