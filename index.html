@@ -378,8 +378,28 @@ function syncControls(){const l=selected();$('selectedLabel').textContent=l?l.na
 }
 [['posX','x','xVal',''],['posY','y','yVal',''],['scale','scale','scaleVal','%'],['rotation','rotation','rotVal','°'],['opacity','opacity','opacityVal','%']].forEach(([id,key,val,suffix])=>$(id).oninput=e=>{const l=selected();if(!l)return;l[key]=+e.target.value;$(val).textContent=l[key]+suffix;renderStageOnly()});
 function renderStageOnly(){const l=selected();if(!l)return;const el=stage.querySelector(`[data-id="${l.id}"]`);if(el){el.style.left=`calc(50% + ${l.x}px)`;el.style.top=`calc(50% + ${l.y}px)`;el.style.transform=`translate(-50%,-50%) rotate(${l.rotation}deg) scale(${l.scale/100})`;el.style.opacity=l.opacity/100}}
-$('deleteLayer').onclick=()=>{if(!selected())return;layers=layers.filter(l=>l.id!==selectedId);selectedId=layers.at(-1)?.id??null;render()};
-$('bringFront').onclick=()=>selected()&&moveLayer(selectedId,1);$('sendBack').onclick=()=>selected()&&moveLayer(selectedId,-1);
+// FIX: DELETE SELECTED LAYER
+$('deleteLayer').onclick = () => {
+  const l = selected();
+
+  if (!l) {
+    alert("Please select a layer first");
+    return;
+  }
+
+  const deleteId = selectedId;
+
+  layers = layers.filter(layer => layer.id !== deleteId);
+
+  delete keyframes[deleteId];
+
+  selectedId = layers.length
+    ? layers[layers.length - 1].id
+    : null;
+
+  render();
+};
+ $('bringFront').onclick=()=>selected()&&moveLayer(selectedId,1);$('sendBack').onclick=()=>selected()&&moveLayer(selectedId,-1);
 $('undoBtn').onclick=()=>{const l=selected();if(!l)return;Object.assign(l,{x:0,y:0,scale:100,rotation:0,opacity:100});render()};
 $('applyText').onclick=()=>{let l=selected();if(!l||l.type!=='text')l=makeLayer('text','Text layer');l.text=$('textContent').value;l.fontSize=Math.max(8,Math.min(180,+$('fontSize').value||42));l.color=$('fontColor').value;render()};
 $('boldText').onclick=()=>{const l=selected();if(l&&l.type==='text'){l.bold=!l.bold;render()}};
