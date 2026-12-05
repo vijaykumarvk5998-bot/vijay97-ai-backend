@@ -443,7 +443,31 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
   <button id="resetCC" style="width:100%;margin-top:8px">
     Reset Professional CC
   </button>
-   </div>
+   </div> 
+     </div>
+
+  <!-- PROJECT SAVE MANAGER -->
+  <div class="panel" id="projectManager">
+    <h3>Project Manager</h3>
+
+    <div class="field">
+      <label>Project name</label>
+      <input id="projectName" type="text"
+        placeholder="Enter project name">
+    </div>
+
+    <button id="saveProject" style="width:100%">
+      Save Project
+    </button>
+
+    <h3 style="margin-top:15px">Previous Projects</h3>
+
+    <div id="projectList" class="layer-list">
+      <div class="small">No saved projects yet.</div>
+    </div>
+  </div>
+
+  <div class="panel"><h3>Project note</h3>
   <div class="panel"><h3>Project note</h3><div class="small">This is an original browser-based editor starter. It supports layer composition and PNG export. Full Alight Motion features such as keyframe curves, advanced effects, and MP4 rendering need additional modules / backend processing.</div></div>
  </aside>
 </main>
@@ -453,6 +477,7 @@ const $=id=>document.getElementById(id);
 const stage=$('stage');
 let layers=[],selectedId=null,nextId=1,objectURLs=[],playing=false;
   const mediaElements = new Map();
+  const projectMedia = new Map();
  // STEP 2: KEYFRAME SYSTEM
 let currentTime = 0;
 let keyframes = {};
@@ -735,6 +760,7 @@ function makeLayer(type,name,url=''){
   render();
   return l;
 }
+
 function addFile(file,type){
   if(!file) return;
 
@@ -743,11 +769,26 @@ function addFile(file,type){
 
   const l = makeLayer(type,file.name,url);
 
+  // KEEP ORIGINAL FILE FOR PROJECT SAVING
+  projectMedia.set(l.id,file);
+
   if(type === 'audio'){
     const audio = new Audio(url);
     audio.preload = 'auto';
     mediaElements.set(l.id,audio);
   }
+
+  if(type === 'video'){
+    const video = document.createElement('video');
+    video.src = url;
+    video.preload = 'auto';
+    video.playsInline = true;
+    mediaElements.set(l.id,video);
+  }
+
+  render();
+  }
+  
 
   if(type === 'video'){
     const video = document.createElement('video');
