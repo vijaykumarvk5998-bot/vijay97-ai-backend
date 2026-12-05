@@ -1137,14 +1137,14 @@ if (maxDuration > 0 && currentTime > maxDuration) {
         l[key]=before[key]+(after[key]-before[key])*t;
       });
 
-      render();
+  render();
     }
-  }
   }
 
   if(playing){
     animationFrame = requestAnimationFrame(animateProject);
   }
+}
 // VIDEO + AUDIO PLAYBACK
 function playAllMedia(){
   mediaElements.forEach(media => {
