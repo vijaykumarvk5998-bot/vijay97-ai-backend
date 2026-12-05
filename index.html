@@ -783,24 +783,14 @@ function addFile(file,type){
     video.src = url;
     video.preload = 'auto';
     video.playsInline = true;
+    video.loop = false;
+    video.muted = false;
+    video.controls = false;
     mediaElements.set(l.id,video);
   }
 
   render();
   }
-  
-
-  if(type === 'video'){
-    const video = document.createElement('video');
-    video.src = url;
-    video.preload = 'auto';
-    video.playsInline = true;
-    mediaElements.set(l.id,video);
-  }
-
-  render();
-  }
-
 $('addImage').onclick=()=>$('imageInput').click();
 $('addVideo').onclick=()=>$('videoInput').click();
 $('addAudio').onclick=()=>$('audioInput').click();
@@ -1178,10 +1168,9 @@ if (maxDuration > 0 && currentTime > maxDuration) {
         l[key]=before[key]+(after[key]-before[key])*t;
       });
 
-  render();
+  renderStageOnly();
     }
   }
-
   if(playing){
     animationFrame = requestAnimationFrame(animateProject);
   }
