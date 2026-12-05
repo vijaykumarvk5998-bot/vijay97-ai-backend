@@ -519,7 +519,7 @@ $('addText').onclick=()=>{
   media.src=l.url;
   media.style.width='100%';
   media.style.height='100%';
-  media.style.objectFit='cover';
+  media.style.objectFit='contain';
 
   if(l.type==='video'){
     media.muted=true;
@@ -720,23 +720,26 @@ $('deleteLayer').onclick = () => {
 $('undoBtn').onclick=()=>{const l=selected();if(!l)return;Object.assign(l,{x:0,y:0,scale:100,rotation:0,opacity:100});render()};
 $('applyText').onclick=()=>{
   // LIVE TEXT UPDATE
+  // LIVE TEXT UPDATE
 $('textContent').addEventListener('input', () => {
-  const l = selected();
+  let l = selected();
 
-  if (!l || l.type !== 'text') return;
-
-  l.text = $('textContent').value;
-
-  const el = stage.querySelector(
-    `.layer-visual[data-id="${l.id}"]`
-  );
-
-  if (el) {
-    el.textContent = l.text;
+  if (!l || l.type !== 'text') {
+    l = makeLayer('text', 'Text layer');
   }
 
-  renderList();
+  l.text = $('textContent').value;
+  l.fontSize = Math.max(8, Math.min(180, +$('fontSize').value || 42));
+  l.color = $('fontColor').value;
+  l.fontFamily = $('fontFamily').value;
+  l.glowType = $('glowType').value;
+  l.glowColor = $('glowColor').value;
+  l.glowIntensity = +$('glowIntensity').value;
+
+  render();
 });
+
+  
   let l=selected();
   if(!l||l.type!=='text')l=makeLayer('text','Text layer');
 
