@@ -1116,13 +1116,11 @@ function stopVideoExport(){
 
   
 // VIJAY97 AUDIO EXPORT CONNECTION
+  // VIJAY97 AUDIO EXPORT CONNECTION
 let exportAudioContext = null;
 let exportAudioDestination = null;
 let exportAudioSources = new Map();
 
-function connectExportAudio(){
-  
-// VIJAY97 AUDIO EXPORT CONNECTION
 function connectExportAudio(){
   if(!exportAudioContext){
     exportAudioContext = new (window.AudioContext || window.webkitAudioContext)();
@@ -1137,13 +1135,8 @@ function connectExportAudio(){
 
     try{
       const source = exportAudioContext.createMediaElementSource(media);
-
-      // Keep normal playback audible
       source.connect(exportAudioContext.destination);
-
-      // Send audio into exported video
       source.connect(exportAudioDestination);
-
       exportAudioSources.set(id,source);
     }catch(error){
       console.log('Audio connection:',error);
@@ -1152,7 +1145,6 @@ function connectExportAudio(){
 
   return exportAudioDestination.stream;
 }
-  
   
 function makeLayer(type,name,url=''){
   const l={
@@ -1203,9 +1195,7 @@ function addFile(file,type){
 $('addImage').onclick=()=>$('imageInput').click();
 $('addVideo').onclick=()=>$('videoInput').click();
 $('addAudio').onclick=()=>$('audioInput').click();
-  $('addImage').onclick=()=>$('imageInput').click();
-$('addVideo').onclick=()=>$('videoInput').click();
-$('addAudio').onclick=()=>$('audioInput').click();
+  
 // VIJAY97 PROJECT DATABASE
 const DB_NAME = 'VIJAY97StudioDB';
 const DB_VERSION = 1;
