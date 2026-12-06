@@ -813,60 +813,177 @@ $('addAudio').onclick=()=>$('audioInput').click();
   $('addImage').onclick=()=>$('imageInput').click();
 $('addVideo').onclick=()=>$('videoInput').click();
 $('addAudio').onclick=()=>$('audioInput').click();
+// VIJAY97 PROJECT DATABASE
+const DB_NAME = 'VIJAY97StudioDB';
+const DB_VERSION = 1;
 
+function openProjectDB(){
+  return new Promise((resolve,reject)=>{
+    const request = indexedDB.open(DB_NAME,DB_VERSION);
+
+    request.onupgradeneeded = event=>{
+      const db = event.target.result;
+
+      if(!db.objectStoreNames.contains('projects')){
+        db.createObjectStore('projects',{keyPath:'id'});
+      }
+    };
+
+    request.onsuccess = ()=>resolve(request.result);
+    request.onerror = ()=>reject(request.error);
+  });
+  }
+  // SAVE PROJECT DATA TO DATABASE
+function putProjectDB(project){
+  return openProjectDB().then(db=>{
+    return new Promise((resolve,reject)=>{
+      const tx = db.transaction('projects','readwrite');
+      tx.objectStore('projects').put(project);
+
+      tx.oncomplete = ()=>{
+        db.close();
+        resolve();
+      };
+
+      tx.onerror = ()=>{
+        db.close();
+        reject(tx.error);
+      };
+    });
+  });
+}
+
+// GET SAVED PROJECTS
+function getProjectsDB(){
+  return openProjectDB().then(db=>{
+    return new Promise((resolve,reject)=>{
+      const tx = db.transaction('projects','readonly');
+      const request = tx.objectStore('projects').getAll();
+
+      request.onsuccess = ()=>{
+        db.close();
+        resolve(request.result);
+      };
+
+      request.onerror = ()=>{
+        db.close();
+        reject(request.error);
+      };
+    });
+  });
+  }
 // SAVE PROJECT
-$('saveProject').onclick = () => {
+// SAVE PROJECT
+$('saveProject').onclick = async () => {
+  const name = prompt('Enter project name:');
+  if(!name) return;
+
+  const savedLayers = JSON.parse(JSON.stringify(layers));
+  const media = {};
+
+  savedLayers.forEach(layer=>{
+    if(projectMedia.has(layer.id)){
+      media[layer.id] = projectMedia.get(layer.id);
+    }
+  });
+
   const project = {
-    name: prompt('Enter project name:') || 'My Project',
-    layers: layers,
+    id: Date.now().toString(),
+    name: name,
+    layers: savedLayers,
+    media: media,
     currentTime: currentTime,
     savedAt: new Date().toISOString()
   };
 
   try {
-    const saved = JSON.parse(
-      localStorage.getItem('vijay97Projects') || '[]'
-    );
-
-    saved.push(project);
-
-    localStorage.setItem(
-      'vijay97Projects',
-      JSON.stringify(saved)
-    );
-
+    await putProjectDB(project);
     alert('Project saved successfully!');
-    const item = document.createElement('div');
-    item.className = 'small';
-    item.textContent = project.name;
-    $('projectList').prepend(item);
+    loadSavedProjects();
   } catch(error) {
     alert('Project save failed: ' + error.message);
   }
 };
 // LOAD PREVIOUS PROJECTS
-function loadSavedProjects(){
-  const saved = JSON.parse(
-    localStorage.getItem('vijay97Projects') || '[]'
-  );
+// LOAD PREVIOUS PROJECTS
+async function loadSavedProjects(){
+  try {
+    const saved = await getProjectsDB();
 
-  $('projectList').innerHTML = '';
+    $('projectList').innerHTML = '';
 
-  if(saved.length === 0){
-    $('projectList').innerHTML =
-      '<div class="small">No saved projects yet.</div>';
-    return;
+    if(saved.length === 0){
+      $('projectList').innerHTML =
+        '<div class="small">No saved projects yet.</div>';
+      return;
+    }
+
+    saved.forEach(project=>{
+      const item = document.createElement('div');
+      item.className = 'small';
+      item.style.margin = '8px 0';
+
+      const openBtn = document.createElement('button');
+      openBtn.textContent = 'Open: ' + project.name;
+
+      openBtn.onclick = ()=>{
+        openSavedProject(project);
+      };
+
+      item.appendChild(openBtn);
+      $('projectList').appendChild(item);
+    });
+
+  } catch(error) {
+    console.error('Project loading failed:',error);
+  }
+}
+loadSavedProjects();
+  // OPEN SAVED PROJECT
+async function openSavedProject(project){
+
+  layers = project.layers || [];
+
+  projectMedia.clear();
+  mediaElements.clear();
+
+  for(const layer of layers){
+
+    const file = project.media?.[layer.id];
+
+    if(file){
+      const url = URL.createObjectURL(file);
+
+      layer.url = url;
+      objectURLs.push(url);
+      projectMedia.set(layer.id,file);
+
+      if(layer.type === 'audio'){
+        const audio = new Audio(url);
+        audio.preload = 'auto';
+        mediaElements.set(layer.id,audio);
+      }
+
+      if(layer.type === 'video'){
+        const video = document.createElement('video');
+        video.src = url;
+        video.preload = 'auto';
+        video.playsInline = true;
+        mediaElements.set(layer.id,video);
+      }
+    }
   }
 
-  saved.forEach(project => {
-    const item = document.createElement('div');
-    item.className = 'small';
-    item.textContent = project.name;
-    $('projectList').appendChild(item);
-  });
-}
+  currentTime = project.currentTime || 0;
+  selectedId = null;
+  $('timelineTime').value = currentTime;
+$('timeLabel').textContent = currentTime.toFixed(2) + 's';
 
-loadSavedProjects();
+  render();
+  renderList();
+
+  alert('Project opened successfully!');
+}
 $('imageInput').onchange=e=>{
   addFile(e.target.files[0],'image');
   e.target.value='';
