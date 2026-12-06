@@ -1,0 +1,13 @@
+{
+  "background_color": "#071a33",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "VIJAY97 AI STUDIO",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "VIJAY97",
+  "start_url": "/",
+  "theme_color": "#2196f3",
+  "id": "vijay97-ai-studio",
+  "description": "VIJAY97 AI STUDIO is an all-in-one photo and video editing studio. Create stunning edits with creative effects, colour adjustments, text animations, layers and professional editing tools."
+}
