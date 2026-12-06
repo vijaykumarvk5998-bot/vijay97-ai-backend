@@ -217,47 +217,6 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
 
  <p id="estimatedSize">Estimated Size: -- MB</p>
 </div>
-  <div class="panel" id="videoExportPanel" style="display:none">
-  <h3>Video Export Settings</h3>
-
-  <label>Resolution</label>
-  <select id="videoResolution">
-    <option value="1080">1080P</option>
-    <option value="1440">2K</option>
-    <option value="2160">4K</option>
-  </select>
-
-  <label>Frame Rate</label>
-  <select id="videoFPS">
-    <option value="30">30 FPS</option>
-    <option value="60">60 FPS</option>
-  </select>
-
-  <label>Video Quality</label>
-  <select id="videoQuality">
-    <option value="low">Low</option>
-    <option value="medium">Medium</option>
-    <option value="high" selected>High</option>
-    <option value="ultra">Ultra</option>
-  </select>
-
-  <label>Video Bitrate (Mbps)</label>
-  <input type="number" id="videoBitrate" value="10" min="1" max="100">
-
-  <label>Audio Bitrate</label>
-  <select id="audioBitrate">
-    <option value="128">128 kbps</option>
-    <option value="192" selected>192 kbps</option>
-    <option value="256">256 kbps</option>
-    <option value="320">320 kbps</option>
-  </select>
-
-  <label>Export Format</label>
-  <select id="videoFormat">
-    <option value="mp4">MP4</option>
-    <option value="webm">WebM</option>
-  </select>
-  </div>
 <main class="app">
  <section class="workspace">
   <div class="preview-shell">
@@ -423,7 +382,7 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
    <input hidden id="videoInput" type="file" accept="video/*">
    <input hidden id="audioInput" type="file" accept="audio/*">
   </div>
-  <div class="panel">
+  <div class="panel" id="ratioPanel">
    <h3>Aspect ratio</h3>
    <div class="ratios">
     <button class="active ratio" data-ratio="9/16">9:16</button><button class="ratio" data-ratio="1/1">1:1</button>
@@ -580,28 +539,6 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
  </aside>
 </main>
 <footer>VIJAY97 AI STUDIO · Mobile-friendly editing workspace</footer> 
-  $('exportVideoBtn').onclick = () => {
-  const panel = $('videoExportPanel');
-
-  panel.style.display =
-    panel.style.display === 'none' ? 'block' : 'none';
-};
-  function updateEstimatedSize() {
-  const bitrate = Number($('videoBitrate').value) || 0;
-  const audio = Number($('audioBitrate').value) || 0;
-
-  const duration = projectDuration || 0;
-
-  const totalMbps = bitrate + audio / 1000;
-  const sizeMB = (totalMbps * duration) / 8;
-
-  $('estimatedSize').textContent =
-    `Estimated Size: ${sizeMB.toFixed(2)} MB`;
-}
-
-$('videoBitrate').oninput = updateEstimatedSize;
-$('audioBitrate').onchange = updateEstimatedSize;
-  $('exportBtn').onclick
 <script>
 const $=id=>document.getElementById(id);
 const stage=$('stage');
@@ -882,37 +819,40 @@ let exportCanvas = null;
 let exportContext = null;
 let exportStream = null;
 let exportAnimationFrame = null;
-let exportAudioContext = null;
 
 function getSupportedVideoMimeType(){
-  const types = [
-    'video/mp4;codecs=avc1.42E01E',
-    'video/webm;codecs=vp9',
-    'video/webm;codecs=vp8',
-    'video/webm'
-  ];
+  if(!window.MediaRecorder){
+    alert('Video recording is not supported in this browser.');
+    return '';
+  }
+
+  const format = $('videoFormat').value;
+
+  const types = format === 'mp4'
+    ? ['video/mp4;codecs=avc1.42E01E', 'video/mp4']
+    : ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
 
   return types.find(type =>
     MediaRecorder.isTypeSupported(type)
   ) || '';
-}
+  }
 
-function getExportSettings(){
+  function getExportSettings(){
   const resolution = Number($('videoResolution').value);
   const fps = Number($('videoFPS').value);
   const quality = $('videoQuality').value;
   const bitrate = Number($('videoBitrate').value);
+  const audioBitrate = Number($('audioBitrate').value);
 
   return {
     width: resolution,
     height: Math.round(resolution * 16 / 9),
     fps,
     quality,
-    bitrate: Math.max(1, bitrate) * 1000000
+    bitrate: Math.max(1, bitrate) * 1000000,
+    audioBitrate: Math.max(64, audioBitrate) * 1000
   };
-}
-  
-
+  }
 // VIJAY97 EXPORT FRAME RENDERER
 const exportImageCache = new Map();
 
