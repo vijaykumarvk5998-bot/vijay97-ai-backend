@@ -215,7 +215,11 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
   <option value="webm">WebM</option>
  </select>
 
- <p id="estimatedSize">Estimated Size: -- MB</p>
+<p id="estimatedSize">Estimated Size: -- MB</p>
+
+<button id="confirmVideoExport" class="export-confirm-btn">
+  ⬇ CONFIRM & EXPORT
+</button>
 </div>
 <main class="app">
  <section class="workspace">
@@ -1844,48 +1848,85 @@ $('exportVideoBtn').onclick = () => {
   });
 };
 
+
 $('exportBtn').onclick=async()=>{
- const lyrs=layers.filter(l=>l.visible&&l.type!=='audio');if(!lyrs.length){alert('Add a visible photo or text layer first.');return}
-const ratio=stage.style.aspectRatio||'9/16',parts=ratio.split('/').map(Number),W=3840,H=Math.round(3840*parts[1]/parts[0]);
-  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d');ctx.fillStyle='#111';ctx.fillRect(0,0,W,H);
- for(const l of lyrs){ctx.save();ctx.globalAlpha=l.opacity/100;ctx.translate(W/2+l.x*W/stage.clientWidth,H/2+l.y*H/stage.clientHeight);ctx.rotate(l.rotation*Math.PI/180);ctx.scale(l.scale/100,l.scale/100);ctx.filter = getCCFilter(l);
-  if(l.type==='image'){const img=new Image();img.src=l.url;await new Promise(r=>{img.onload=r;img.onerror=r});if(img.naturalWidth){const s=Math.min(W/img.naturalWidth,H/img.naturalHeight)*.8;ctx.drawImage(img,-img.width*s/2,-img.height*s/2,img.width*s,img.height*s)}}
-  if(l.type==='text'){ctx.fillStyle=l.color;ctx.font=`${l.bold?'900':'400'} ${l.fontSize*W/stage.clientWidth}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#000';ctx.shadowBlur=8;ctx.fillText(l.text,0,0,W*.9)}
+ const lyrs=layers.filter(l=>l.visible&&l.type!=='audio');
+
+ if(!lyrs.length){
+  alert('Add a visible photo or text layer first.');
+  return;
+ }
+
+ const ratio=stage.style.aspectRatio||'9/16';
+ const parts=ratio.split('/').map(Number);
+ const W=3840;
+ const H=Math.round(W*parts[1]/parts[0]);
+
+ const canvas=document.createElement('canvas');
+ canvas.width=W;
+ canvas.height=H;
+
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#111';
+ ctx.fillRect(0,0,W,H);
+
+ for(const l of lyrs){
+  ctx.save();
+
+  ctx.globalAlpha=l.opacity/100;
+
+  ctx.translate(
+   W/2+l.x*W/stage.clientWidth,
+   H/2+l.y*H/stage.clientHeight
+  );
+
+  ctx.rotate(l.rotation*Math.PI/180);
+  ctx.scale(l.scale/100,l.scale/100);
+  ctx.filter=getCCFilter(l);
+
+  if(l.type==='image'){
+   const img=new Image();
+   img.src=l.url;
+
+   await new Promise(resolve=>{
+    img.onload=resolve;
+    img.onerror=resolve;
+   });
+
+   if(img.naturalWidth){
+    const s=Math.min(
+     W/img.naturalWidth,
+     H/img.naturalHeight
+    )*.8;
+
+    ctx.drawImage(
+     img,
+     -img.width*s/2,
+     -img.height*s/2,
+     img.width*s,
+     img.height*s
+    );
+   }
+  }
+
+  if(l.type==='text'){
+   ctx.fillStyle=l.color;
+   ctx.font=`${l.bold?'900':'400'} ${l.fontSize*W/stage.clientWidth}px system-ui`;
+   ctx.textAlign='center';
+   ctx.textBaseline='middle';
+   ctx.shadowColor='#000';
+   ctx.shadowBlur=8;
+   ctx.fillText(l.text,0,0,W*.9);
+  }
+
   ctx.restore();
  }
- const a=document.createElement('a');a.download='VIJAY97-AI-STUDIO.png';a.href=canvas.toDataURL('image/png');a.click();
+
+ const a=document.createElement('a');
+ a.download='VIJAY97-AI-STUDIO.png';
+ a.href=canvas.toDataURL('image/png');
+ a.click();
 };
-window.addEventListener('beforeunload',()=>objectURLs.forEach(URL.revokeObjectURL));
-// VIJAY97 EDITING MENU
-  const editingPanels = {
-  media: 'mediaPanel',
-  ratio: 'ratioPanel',
-  layers: 'layersPanel',
-  text: 'textPanel',
-  adjust: 'adjustPanel',
-  cc: 'professionalCC',
-  project: 'projectManager',
-  timeline: 'mainTimeline'
-};
-  document.querySelectorAll('.editing-menu button').forEach(btn=>{
-  btn.onclick=()=>{
-    const target=editingPanels[btn.dataset.open];
-
-    Object.values(editingPanels).forEach(id=>{
-      const p=document.getElementById(id);
-      if(p) p.style.display='none';
-    });
-
-    document.querySelectorAll('.editing-menu button').forEach(b=>{
-      b.classList.remove('active');
-    });
-
-    btn.classList.add('active');
-
-    const panel=document.getElementById(target);
-    if(panel) panel.style.display='block';
-  };
-});
   
   render();
 
