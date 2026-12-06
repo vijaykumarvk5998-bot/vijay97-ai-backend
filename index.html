@@ -874,7 +874,286 @@ $('resetCC').onclick = () => {
 
   render();
 };
+  
+// VIJAY97 VIDEO EXPORT SUPPORT
+let exportRecorder = null;
+let exportChunks = [];
+let exportCanvas = null;
+let exportContext = null;
+let exportStream = null;
+let exportAnimationFrame = null;
+let exportAudioContext = null;
 
+function getSupportedVideoMimeType(){
+  const types = [
+    'video/mp4;codecs=avc1.42E01E',
+    'video/webm;codecs=vp9',
+    'video/webm;codecs=vp8',
+    'video/webm'
+  ];
+
+  return types.find(type =>
+    MediaRecorder.isTypeSupported(type)
+  ) || '';
+}
+
+function getExportSettings(){
+  const resolution = Number($('videoResolution').value);
+  const fps = Number($('videoFPS').value);
+  const quality = $('videoQuality').value;
+  const bitrate = Number($('videoBitrate').value);
+
+  return {
+    width: resolution,
+    height: Math.round(resolution * 16 / 9),
+    fps,
+    quality,
+    bitrate: Math.max(1, bitrate) * 1000000
+  };
+}
+  
+
+// VIJAY97 EXPORT FRAME RENDERER
+const exportImageCache = new Map();
+
+function getExportDimensions(){
+  const settings = getExportSettings();
+  const ratioText = stage.style.aspectRatio || '9/16';
+  const parts = ratioText.split('/').map(Number);
+  const ratio = parts[0] && parts[1] ? parts[0] / parts[1] : 9/16;
+
+  const width = settings.width;
+  const height = Math.round(width / ratio);
+
+  return {width, height};
+}
+
+function drawExportFrame(){
+  if(!exportCanvas || !exportContext) return;
+
+  const {width, height} = getExportDimensions();
+  const ctx = exportContext;
+
+  ctx.clearRect(0, 0, width, height);
+  ctx.fillStyle = '#111111';
+  ctx.fillRect(0, 0, width, height);
+
+  for(const l of layers){
+    if(!l.visible || l.type === 'audio') continue;
+
+    ctx.save();
+
+    ctx.globalAlpha = (l.opacity ?? 100) / 100;
+
+    ctx.translate(
+      width / 2 + l.x * width / stage.clientWidth,
+      height / 2 + l.y * height / stage.clientHeight
+    );
+
+    ctx.rotate((l.rotation || 0) * Math.PI / 180);
+    ctx.scale((l.scale || 100) / 100, (l.scale || 100) / 100);
+
+    ctx.filter = getCCFilter(l);
+
+    if(l.type === 'image'){
+      let img = exportImageCache.get(l.id);
+
+      if(!img){
+        img = new Image();
+        img.src = l.url;
+        exportImageCache.set(l.id, img);
+      }
+
+      if(img.complete && img.naturalWidth){
+        const s = Math.min(
+          width / img.naturalWidth,
+          height / img.naturalHeight
+        ) * 0.8;
+
+        ctx.drawImage(
+          img,
+          -img.naturalWidth * s / 2,
+          -img.naturalHeight * s / 2,
+          img.naturalWidth * s,
+          img.naturalHeight * s
+        );
+      }
+    }
+
+    if(l.type === 'video'){
+      const video = mediaElements.get(l.id);
+
+      if(video && video.readyState >= 2){
+        const s = Math.min(
+          width / video.videoWidth,
+          height / video.videoHeight
+        );
+
+        ctx.drawImage(
+          video,
+          -video.videoWidth * s / 2,
+          -video.videoHeight * s / 2,
+          video.videoWidth * s,
+          video.videoHeight * s
+        );
+      }
+    }
+
+    if(l.type === 'text'){
+      const fontSize = (l.fontSize || 42) * width / stage.clientWidth;
+
+      ctx.fillStyle = l.color || '#ffffff';
+      ctx.font = `${l.bold ? '900' : '400'} ${fontSize}px ${l.fontFamily || 'Arial'}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = l.glowColor || '#000000';
+      ctx.shadowBlur = Number(l.glowIntensity || 8);
+      ctx.fillText(l.text || '', 0, 0, width * 0.9);
+    }
+
+    ctx.restore();
+  }
+}
+
+// VIJAY97 START VIDEO RECORDING
+async function startVideoExport(){
+  if(!window.MediaRecorder){
+    alert('Video recording is not supported in this browser.');
+    return;
+  }
+
+  const mimeType = getSupportedVideoMimeType();
+
+  if(!mimeType){
+    alert('Supported video format not found. Try another browser.');
+    return;
+  }
+
+  const settings = getExportSettings();
+  const dimensions = getExportDimensions();
+
+  exportCanvas = document.createElement('canvas');
+  exportCanvas.width = dimensions.width;
+  exportCanvas.height = dimensions.height;
+
+  exportContext = exportCanvas.getContext('2d');
+
+  if(!exportContext){
+    alert('Canvas setup failed.');
+    return;
+  }
+
+  drawExportFrame();
+
+  exportStream = exportCanvas.captureStream(settings.fps);
+
+  exportChunks = [];
+
+  exportRecorder = new MediaRecorder(exportStream,{
+    mimeType,
+    videoBitsPerSecond: settings.bitrate
+  });
+
+  exportRecorder.ondataavailable = event => {
+    if(event.data && event.data.size > 0){
+      exportChunks.push(event.data);
+    }
+  };
+
+  exportRecorder.onstop = () => {
+    const blob = new Blob(exportChunks,{type:mimeType});
+    const url = URL.createObjectURL(blob);
+
+    const extension = mimeType.includes('mp4') ? 'mp4' : 'webm';
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `VIJAY97-VIDEO.${extension}`;
+    link.click();
+
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+    exportStream?.getTracks().forEach(track=>track.stop());
+
+    exportCanvas = null;
+    exportContext = null;
+    exportStream = null;
+    exportRecorder = null;
+    exportChunks = [];
+  };
+
+  exportRecorder.start(1000);
+
+  function exportFrameLoop(){
+    if(!exportRecorder || exportRecorder.state !== 'recording') return;
+
+    drawExportFrame();
+    exportAnimationFrame = requestAnimationFrame(exportFrameLoop);
+  }
+
+  exportAnimationFrame = requestAnimationFrame(exportFrameLoop);
+}
+
+// VIJAY97 STOP VIDEO EXPORT
+function stopVideoExport(){
+  if(exportAnimationFrame){
+    cancelAnimationFrame(exportAnimationFrame);
+    exportAnimationFrame = null;
+  }
+
+  if(exportRecorder && exportRecorder.state === 'recording'){
+    exportRecorder.stop();
+  }else{
+    exportStream?.getTracks().forEach(track=>track.stop());
+
+    exportCanvas = null;
+    exportContext = null;
+    exportStream = null;
+    exportRecorder = null;
+    exportChunks = [];
+  }
+  }
+
+  
+// VIJAY97 AUDIO EXPORT CONNECTION
+let exportAudioContext = null;
+let exportAudioDestination = null;
+let exportAudioSources = new Map();
+
+function connectExportAudio(){
+  
+// VIJAY97 AUDIO EXPORT CONNECTION
+function connectExportAudio(){
+  if(!exportAudioContext){
+    exportAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+    exportAudioDestination = exportAudioContext.createMediaStreamDestination();
+  }
+
+  mediaElements.forEach((media,id)=>{
+    const layer = layers.find(l=>l.id===id);
+
+    if(!layer || (layer.type!=='audio' && layer.type!=='video')) return;
+    if(exportAudioSources.has(id)) return;
+
+    try{
+      const source = exportAudioContext.createMediaElementSource(media);
+
+      // Keep normal playback audible
+      source.connect(exportAudioContext.destination);
+
+      // Send audio into exported video
+      source.connect(exportAudioDestination);
+
+      exportAudioSources.set(id,source);
+    }catch(error){
+      console.log('Audio connection:',error);
+    }
+  });
+
+  return exportAudioDestination.stream;
+}
+  
+  
 function makeLayer(type,name,url=''){
   const l={
     id:nextId++,type,name,url,
