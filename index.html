@@ -998,8 +998,7 @@ const curveCtx = curveCanvas ? curveCanvas.getContext('2d') : null;
 
 $('curveType').onchange=drawCurve;
 drawCurve();
-    if(!curveCanvas || !curveCtx) return;
-
+  
 const selected=()=>layers.find(x=>x.id===selectedId);
   // VIJAY97 PROFESSIONAL CC CONTROLS
 
