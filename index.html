@@ -216,25 +216,43 @@ body{
   order:4;
   margin-top:12px;
 }
-
-/* EDITING TOOLS SINGLE ROW */
+  
+/* ALL 8 EDITING TOOLS - SINGLE ROW */
 
 .editing-menu{
-  display:flex;
-  flex-direction:row;
-  flex-wrap:nowrap;
-  gap:8px;
+  display:grid;
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  gap:3px;
   width:100%;
-  overflow-x:auto;
-  overflow-y:hidden;
-  padding:6px 2px;
-  -webkit-overflow-scrolling:touch;
+  padding:6px 0;
+  overflow:visible;
 }
 
 .editing-menu button{
-  flex:0 0 72px;
-  min-width:72px;
+  width:100%;
+  min-width:0;
+  height:58px;
+  padding:4px 1px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  font-size:9px;
   white-space:nowrap;
+  border-radius:7px;
+}
+
+.editing-menu button span{
+  font-size:16px;
+}
+
+.editing-menu button.active{
+  opacity:1;
+}
+
+.editing-menu button:not(.active){
+  opacity:.65;
 }
 
 /* ACTIVE TOOL */
