@@ -2313,8 +2313,15 @@ $('exportBtn').onclick=async()=>{
 
 document.querySelector('[data-open="media"]')?.click();    
 $('newProjectBtn').onclick = () => {
-  $('homePage').style.display = 'none';
-  document.querySelector('.app').style.display = 'grid';
+  document.getElementById('homePage').style.display = 'none';
+
+  const app = document.querySelector('main.app');
+
+  if(app){
+    app.style.setProperty('display','grid','important');
+  } else {
+    alert('Editor section not found');
+  }
 };
     // SAVED PROJECTS
 $('savedProjectsBtn').onclick = () => {
