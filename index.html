@@ -431,9 +431,17 @@ footer{
 </section> 
   <script>
 document.getElementById('newProjectBtn').onclick = function(){
-  alert('BUTTON WORKING');
+
+  document.getElementById('homePage').style.display = 'none';
+
+  const app = document.querySelector('main.app');
+
+  if(app){
+    app.style.setProperty('display','grid','important');
+  }
+
 };
-</script>
+  </script>
 
 <main class="app">
 <main class="app"> 
