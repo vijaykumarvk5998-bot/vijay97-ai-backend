@@ -2359,7 +2359,17 @@ $('savedProjectsBtn').onclick = () => {
 };
 
 // BACK TO HOME
-$('backHomeBtn').onclick = () => {
+  document.addEventListener('click', function(e){
+  if(e.target.closest('#backHomeBtn')){
+    const app = document.querySelector('main.app');
+    const home = document.getElementById('homePage');
+
+    if(app) app.style.setProperty('display', 'none', 'important');
+    if(home) home.style.setProperty('display', 'flex', 'important');
+
+    window.scrollTo(0, 0);
+  }
+});
   const app = document.querySelector('main.app');
   const home = document.getElementById('homePage');
 
