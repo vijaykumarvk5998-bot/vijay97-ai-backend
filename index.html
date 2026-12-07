@@ -1670,6 +1670,7 @@ function renderList(){
 
   const name=document.createElement('div');
   name.className='layer-name';
+  name.style.touchAction='pan-y';
   name.textContent=
    (l.type==='image'?'▧ ':
     l.type==='video'?'▶ ':
