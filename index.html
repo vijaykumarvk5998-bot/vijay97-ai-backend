@@ -804,34 +804,6 @@ document.getElementById('newProjectBtn').onclick = function(){
 <footer>VIJAY97 AI STUDIO · Mobile-friendly editing workspace</footer> 
   <script>
 
-// HOME PAGE - SAVED PROJECTS
-
-$('savedProjectsBtn').onclick = () => {
-  $('homePage').style.display = 'none';
-  document.querySelector('.app').style.display = 'grid';
-
-  const manager = $('projectManager');
-
-  if(manager){
-    manager.style.display = 'block';
-    manager.scrollIntoView({behavior:'smooth'});
-  }
-};
-
-  // SAVED PROJECTS
-$('savedProjectsBtn').onclick = () => {
-  $('homePage').style.display = 'none';
-  document.querySelector('.app').style.display = 'grid';
-
-  const manager = $('projectManager');
-
-  if(manager){
-    manager.style.display = 'block';
-    manager.scrollIntoView({behavior:'smooth'});
-  }
-};
-
-<script>
 const $=id=>document.getElementById(id);
 const stage=$('stage');
 let layers=[],selectedId=null,nextId=1,objectURLs=[],playing=false;
