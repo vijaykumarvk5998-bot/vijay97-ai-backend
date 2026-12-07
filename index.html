@@ -951,7 +951,7 @@ $('prevKeyframe').onclick = () => goToKeyframe("prev");
 $('nextKeyframe').onclick = () => goToKeyframe("next");
  // STEP 4B: CURVE GRAPH
 const curveCanvas = $('curveCanvas');
-const curveCtx = curveCanvas.getContext('2d');
+const curveCtx = curveCanvas ? curveCanvas.getContext('2d') : null;
 
  function drawCurve(){
   const w=curveCanvas.width;
@@ -998,6 +998,7 @@ const curveCtx = curveCanvas.getContext('2d');
 
 $('curveType').onchange=drawCurve;
 drawCurve();
+    if(!curveCanvas || !curveCtx) return;
 
 const selected=()=>layers.find(x=>x.id===selectedId);
   // VIJAY97 PROFESSIONAL CC CONTROLS
