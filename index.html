@@ -953,7 +953,8 @@ $('nextKeyframe').onclick = () => goToKeyframe("next");
 const curveCanvas = $('curveCanvas');
 const curveCtx = curveCanvas ? curveCanvas.getContext('2d') : null;
 
- function drawCurve(){
+ function drawCurve(){ 
+   if(!curveCanvas || !curveCtx) return;
   const w=curveCanvas.width;
   const h=curveCanvas.height;
 
