@@ -2311,8 +2311,7 @@ $('exportBtn').onclick=async()=>{
   
   render();
 
-document.querySelector('[data-open="media"]').click(); 
-    
+document.querySelector('[data-open="media"]')?.click();    
 $('newProjectBtn').onclick = () => {
   $('homePage').style.display = 'none';
   document.querySelector('.app').style.display = 'grid';
