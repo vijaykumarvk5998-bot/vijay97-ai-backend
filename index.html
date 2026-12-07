@@ -1676,10 +1676,13 @@ function renderList(){
     l.type==='video'?'▶ ':
     l.type==='audio'?'♫ ':'T ')+l.name;
 
+
   let pressTimer=null;
   let longPressed=false;
 
-  name.addEventListener('pointerdown',()=>{
+  name.style.touchAction='none';
+
+  function startLongPress(){
    longPressed=false;
 
    pressTimer=setTimeout(()=>{
@@ -1688,16 +1691,16 @@ function renderList(){
     row.classList.add('selected');
     syncControls();
     deleteBtn.style.display='block';
-   },550);
-  });
+   },600);
+  }
 
-  function cancelLongPress(){
+  function stopLongPress(){
    clearTimeout(pressTimer);
   }
 
-  name.addEventListener('pointerup',cancelLongPress);
-  name.addEventListener('pointerleave',cancelLongPress);
-  name.addEventListener('pointercancel',cancelLongPress);
+  name.addEventListener('touchstart',startLongPress,{passive:true});
+  name.addEventListener('touchend',stopLongPress);
+  name.addEventListener('touchcancel',stopLongPress);
 
   name.addEventListener('contextmenu',e=>{
    e.preventDefault();
@@ -1708,9 +1711,11 @@ function renderList(){
     longPressed=false;
     return;
    }
+
    selectedId=l.id;
    render();
   };
+
 
   const vis=document.createElement('button');
   vis.textContent=l.visible?'◉':'○';
