@@ -782,6 +782,39 @@ footer{
  </aside>
 </main>
 <footer>VIJAY97 AI STUDIO · Mobile-friendly editing workspace</footer> 
+// HOME PAGE - NEW PROJECT
+
+$('newProjectBtn').onclick = () => {
+  $('homePage').style.display = 'none';
+  document.querySelector('.app').style.display = 'grid';
+};
+
+
+// HOME PAGE - SAVED PROJECTS
+
+$('savedProjectsBtn').onclick = () => {
+  $('homePage').style.display = 'none';
+  document.querySelector('.app').style.display = 'grid';
+
+  const manager = $('projectManager');
+
+  if(manager){
+    manager.style.display = 'block';
+    manager.scrollIntoView({behavior:'smooth'});
+  }
+};
+
+
+// BACK TO HOME PAGE
+
+$('backHomeBtn').onclick = () => {
+  document.querySelector('.app').style.display = 'none';
+  $('homePage').style.display = 'flex';
+};
+
+</script>
+</body>
+</html>
 <script>
 const $=id=>document.getElementById(id);
 const stage=$('stage');
@@ -2283,31 +2316,6 @@ $('exportBtn').onclick=async()=>{
   render();
 
 document.querySelector('[data-open="media"]').click(); 
-  // HOME PAGE - NEW PROJECT
-
-$('newProjectBtn').onclick = () => {
-  $('homePage').style.display = 'none';
-  document.querySelector('.app').style.display = 'grid';
-}; 
-  // HOME PAGE - SAVED PROJECTS
-
-$('savedProjectsBtn').onclick = () => {
-  $('homePage').style.display = 'none';
-  document.querySelector('.app').style.display = 'grid';
-
-  const manager = $('projectManager');
-
-  if(manager){
-    manager.style.display = 'block';
-    manager.scrollIntoView({behavior:'smooth'});
-  }
-}; 
-  // BACK TO HOME PAGE
-
-$('backHomeBtn').onclick = () => {
-  document.querySelector('.app').style.display = 'none';
-  $('homePage').style.display = 'flex';
-};
 </script>
 </body>
 </html>'''
