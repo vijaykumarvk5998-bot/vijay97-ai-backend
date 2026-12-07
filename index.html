@@ -783,13 +783,6 @@ footer{
 </main>
 <footer>VIJAY97 AI STUDIO · Mobile-friendly editing workspace</footer> 
   <script>
-// HOME PAGE - NEW PROJECT
-
-$('newProjectBtn').onclick = () => {
-  $('homePage').style.display = 'none';
-  document.querySelector('.app').style.display = 'grid';
-};
-
 
 // HOME PAGE - SAVED PROJECTS
 
@@ -2314,6 +2307,11 @@ $('exportBtn').onclick=async()=>{
   render();
 
 document.querySelector('[data-open="media"]').click(); 
+    
+$('newProjectBtn').onclick = () => {
+  $('homePage').style.display = 'none';
+  document.querySelector('.app').style.display = 'grid';
+};
 </script>
 </body>
 </html>'''
