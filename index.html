@@ -161,71 +161,92 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
   }
   
   
-/* VIJAY97 CRYSTAL GLASS BUBBLE THEME */
+/* VIJAY97 NORMAL EDITING TOOLS LAYOUT */
 
-.panel:has(> h3 + .editing-menu){
- background:linear-gradient(145deg,#171b20,#303840,#171b20);
- border:1px solid #71818b;
- border-radius:16px;
- padding:9px;
- box-shadow:0 8px 22px #0009;
+body{
+  overflow-x:hidden;
+  overflow-y:auto;
 }
 
-.panel:has(> h3 + .editing-menu) h3{
+.app{
+  display:flex;
+  flex-direction:column;
+  height:auto;
+  overflow:visible;
+  padding:8px;
+}
 
-  body{
-    overflow-x:hidden;
-    overflow-y:auto;
-  }
+.workspace{
+  display:contents;
+}
 
-  .app{
-    display:flex;
-    flex-direction:column;
-    height:auto;
-    overflow:visible;
-    padding:8px;
-  }
+.preview-shell{
+  order:1;
+  position:sticky;
+  top:58px;
+  z-index:10;
+  height:34vh;
+  min-height:220px;
+  background:#050609;
+}
 
-  .workspace{
-    display:contents;
-  }
+.stage-wrap{
+  height:100%;
+  min-height:0;
+}
 
-  .preview-shell{
-    order:1;
-    position:sticky;
-    top:58px;
-    z-index:10;
-    height:34vh;
-    min-height:220px;
-    background:#050609;
-  }
-
-  .stage-wrap{
-    height:100%;
-    min-height:0;
-  }
-
-  .preview-controls{
-    order:2;
-    
-  }
-  .video-playback-controls{
+.preview-controls{
   order:2;
-  }
+}
 
-  .sidebar{
-    order:3;
-    position:static;
-    max-height:none;
-    overflow:visible;
-    display:flex;
-    flex-direction:column;
-  }
+.video-playback-controls{
+  order:2;
+}
 
-  .timeline{
-    order:4;
-    margin-top:12px;
-  }
+.sidebar{
+  order:3;
+  position:static;
+  max-height:none;
+  overflow:visible;
+  display:flex;
+  flex-direction:column;
+}
+
+.timeline{
+  order:4;
+  margin-top:12px;
+}
+
+/* EDITING TOOLS SINGLE ROW */
+
+.editing-menu{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  gap:8px;
+  width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:6px 2px;
+  -webkit-overflow-scrolling:touch;
+}
+
+.editing-menu button{
+  flex:0 0 72px;
+  min-width:72px;
+  white-space:nowrap;
+}
+
+/* ACTIVE TOOL */
+
+.editing-menu button.active{
+  opacity:1;
+}
+
+/* TOOL PANEL */
+
+.editing-menu button:not(.active){
+  opacity:.65;
 }
 /* IMAGE DRAG & ZOOM */
 #stage {
