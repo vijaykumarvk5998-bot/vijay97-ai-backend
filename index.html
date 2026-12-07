@@ -124,6 +124,8 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
   }
   /* VIJAY97 VIDEO PLAYBACK DESIGN */
 
+/* VIJAY97 PLAYBACK CONTROLS */
+
 .video-playback-controls{
   display:flex;
   flex-direction:column;
@@ -136,32 +138,48 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:6px;
+  gap:5px;
+  width:100%;
 }
 
-#videoStartBtn,
-#videoEndBtn{
+.history-controls,
+.playback-main-controls{
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.playback-top-row button{
   background:transparent;
-  border:none;
-  font-size:12px;
-  font-weight:600;
-  padding:5px;
-  white-space:nowrap;
+  color:inherit;
+  border:1px solid #555;
+  border-radius:7px;
+  box-shadow:none;
+  cursor:pointer;
 }
 
-#videoStartBtn{color:#22c55e;}
-#videoEndBtn{color:#3b82f6;}
+.history-controls button{
+  width:28px;
+  height:30px;
+  padding:2px;
+  font-size:19px;
+}
 
-#playBtn{
-  min-width:38px;
-  height:34px;
-  padding:5px;
+.playback-main-controls button{
+  min-width:30px;
+  height:32px;
+  padding:4px;
   font-size:17px;
 }
 
-.reset-btn{
+#playBtn{
+  min-width:36px;
+  font-size:19px;
+}
+
+#undoBtn.reset-btn{
   font-size:11px;
-  padding:6px;
+  padding:6px 8px;
   white-space:nowrap;
 }
 
@@ -176,7 +194,7 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
   flex:1;
   min-width:0;
   height:12px;
-  accent-color:#3b82f6;
+  accent-color:#c9a45c;
   cursor:pointer;
   touch-action:pan-y;
 }
@@ -188,6 +206,7 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
   color:#cbd5e1;
   font-variant-numeric:tabular-nums;
 }
+
 
 .history-controls{
   display:flex;
@@ -436,32 +455,34 @@ body{
   <div class="preview-shell">
    <div class="stage-wrap"><div id="stage"><div class="empty" id="emptyState">Add a photo, video, or text layer<br><span class="small">Your project preview appears here</span></div></div></div>
   </div>
+
 <!-- VIDEO PLAYBACK CONTROLS -->
 
 <div class="video-playback-controls">
 
   <div class="playback-top-row">
 
-    <button type="button" id="videoStartBtn" class="start-btn">
-      ◀ start
-    </button>
+    <!-- LEFT: UNDO / REDO -->
+    <div class="history-controls">
+      <button type="button" id="historyUndoBtn">↶</button>
+      <button type="button" id="historyRedoBtn">↷</button>
+    </div>
 
-    <button type="button" id="playBtn">
-      ▶
-    </button>
+    <!-- MIDDLE: START / PLAY / END -->
+    <div class="playback-main-controls">
+      <button type="button" id="videoStartBtn" aria-label="Start">|◀</button>
+      <button type="button" id="playBtn" aria-label="Play/Pause">▶</button>
+      <button type="button" id="videoEndBtn" aria-label="End">▶|</button>
+    </div>
 
-    <button type="button" id="videoEndBtn" class="end-btn">
-      end ▶
-    </button>
-
+    <!-- RIGHT: RESET -->
     <button type="button" id="undoBtn" class="reset-btn">
-      ↺ reset
+      ↺ Reset
     </button>
 
   </div>
 
   <div class="seek-row">
-
     <span id="videoCurrentTime">0:00</span>
 
     <input type="range"
@@ -472,17 +493,12 @@ body{
            value="0">
 
     <span id="videoDuration">0:10</span>
-
-  </div>
-
-  <div class="history-controls">
-
-    <button type="button" id="historyUndoBtn">↶</button>
-    <button type="button" id="historyRedoBtn">↷</button>
-
   </div>
 
 </div>
+
+<div class="panel timeline" id="mainTimeline">
+
    
 <div class="panel timeline" id="mainTimeline">
 
