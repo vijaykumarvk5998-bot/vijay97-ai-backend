@@ -124,7 +124,8 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
   }
   /* VIJAY97 VIDEO PLAYBACK DESIGN */
 
-/* VIJAY97 PLAYBACK CONTROLS */
+
+/* VIJAY97 FINAL PLAYBACK DESIGN */
 
 .video-playback-controls{
   display:flex;
@@ -134,47 +135,65 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
   padding:8px;
 }
 
-.playback-top-row button{
-  background:transparent;
-  color:inherit;
-  border:none;
-  box-shadow:none;
-  outline:none;
-  cursor:pointer;
+.playback-top-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  gap:4px;
 }
 
 .history-controls,
 .playback-main-controls{
   display:flex;
   align-items:center;
+  justify-content:center;
   gap:3px;
+  flex-shrink:0;
+}
+
+.playback-top-row button{
+  background:transparent !important;
+  color:inherit;
+  border:none !important;
+  outline:none;
+  box-shadow:none !important;
+  cursor:pointer;
+  border-radius:0;
 }
 
 .history-controls button{
-  width:27px;
+  width:25px;
+  min-width:25px;
   height:30px;
-  padding:2px;
+  padding:0;
   font-size:19px;
 }
 
 .playback-main-controls button{
-  min-width:25px;
+  width:27px;
+  min-width:27px;
   height:32px;
-  padding:2px;
+  padding:0;
   font-size:18px;
 }
 
 #playBtn{
-  min-width:28px;
+  width:30px;
+  min-width:30px;
+  height:32px;
+  padding:0;
   font-size:20px;
 }
 
 #undoBtn.reset-btn{
+  min-width:0;
+  width:auto;
+  height:30px;
+  padding:3px 5px;
   font-size:11px;
-  padding:5px;
   white-space:nowrap;
 }
-
 
 .seek-row{
   display:flex;
@@ -184,7 +203,9 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
 }
 
 #videoSeekBar{
+  display:block;
   flex:1;
+  width:100%;
   min-width:0;
   height:12px;
   accent-color:#c9a45c;
@@ -200,187 +221,6 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
   font-variant-numeric:tabular-nums;
 }
 
-
-.history-controls{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:18px;
-}
-
-.history-controls button{
-  min-width:36px;
-  height:30px;
-  font-size:19px;
-  padding:3px;
-  }
-  
-/* VIJAY97 NORMAL EDITING TOOLS LAYOUT */
-
-body{
-  overflow-x:hidden;
-  overflow-y:auto;
-}
-
-.app{
-  display:flex;
-  flex-direction:column;
-  height:auto;
-  overflow:visible;
-  padding:8px;
-}
-
-.workspace{
-  display:contents;
-}
-
-.preview-shell{
-  order:1;
-  position:sticky;
-  top:58px;
-  z-index:10;
-  height:34vh;
-  min-height:220px;
-  background:#050609;
-}
-
-.stage-wrap{
-  height:100%;
-  min-height:0;
-}
-
-.preview-controls{
-  order:2;
-}
-
-.video-playback-controls{
-  order:2;
-}
-
-.sidebar{
-  order:3;
-  position:static;
-  max-height:none;
-  overflow:visible;
-  display:flex;
-  flex-direction:column;
-}
-
-.timeline{
-  order:4;
-  margin-top:12px;
-}
-  
-/* ALL 8 EDITING TOOLS - SINGLE ROW */
-
-.editing-menu{
-  display:grid;
-  grid-template-columns:repeat(8,minmax(0,1fr));
-  gap:3px;
-  width:100%;
-  padding:6px 0;
-  overflow:visible;
-}
-.editing-menu button{
-  width:100%;
-  min-width:0;
-  height:42px;
-  padding:3px 1px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:2px;
-  font-size:8px;
-  white-space:nowrap;
-  border-radius:7px;
-}
-
-.editing-menu button span{
-  font-size:14px;
-  line-height:16px;
-}
-
-.editing-menu button.active{
-  opacity:1;
-}
-
-.editing-menu button:not(.active){
-  opacity:.65;
-}
-
-/* ACTIVE TOOL */
-
-.editing-menu button.active{
-  opacity:1;
-}
-
-/* TOOL PANEL */
-
-.editing-menu button:not(.active){
-  opacity:.65;
-}
-/* IMAGE DRAG & ZOOM */
-#stage {
-  overflow: hidden;
-  touch-action: none;
-}
-
-#stage img,
-#stage video {
-  max-width: none;
-  max-height: none;
-  object-fit: fill;
-  user-select: none;
-  -webkit-user-drag: none;
-  touch-action: none;
-  cursor: grab;
-}
-
-#stage img:active,
-#stage video:active {
-  cursor: grabbing;
-}
-  .layer-visual {
-  touch-action: none;
-  }
-  
-/* VIDEO PLAYBACK BAR */
-
-#videoSeekBar {
-  display: block;
-  width: 100%;
-  flex: 1 1 500px;
-  min-width: 220px;
-  height: 12px;
-  accent-color: #3b82f6;
-  cursor: pointer;
-  touch-action: none;
-}
-  
-
-#playBtn {
-  min-width: 75px;
-  padding: 9px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-#videoSeekBar {
-  flex: 1;
-  min-width: 0;
-  accent-color: #3b82f6;
-  cursor: pointer;
-  touch-action: pan-y;
-}
-
-#videoCurrentTime,
-#videoDuration {
-  font-size: 12px;
-  white-space: nowrap;
-  color: #cbd5e1;
-  font-variant-numeric: tabular-nums;
-  }
   
 </style>
 
