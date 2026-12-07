@@ -1653,19 +1653,126 @@ stage.appendChild(el);
 renderList();
 syncControls();
 }
+
 function renderList(){
- const list=$('layerList');list.innerHTML='';
- if(!layers.length)list.innerHTML='<div class="small">No layers added yet.</div>';
- [...layers].reverse().forEach(l=>{const row=document.createElement('div');row.className='layer-row'+(l.id===selectedId?' selected':'');
- const name=document.createElement('div');name.className='layer-name';name.textContent=(l.type==='image'?'▧ ':l.type==='video'?'▶ ':l.type==='audio'?'♫ ':'T ')+l.name;name.onclick=()=>{selectedId=l.id;render()};
- const vis=document.createElement('button');vis.textContent=l.visible?'◉':'○';vis.onclick=()=>{l.visible=!l.visible;render()};
- const up=document.createElement('button');up.textContent='↑';up.onclick=()=>moveLayer(l.id,1);
- const down=document.createElement('button');down.textContent='↓';down.onclick=()=>moveLayer(l.id,-1);
- row.append(name,vis,up,down);list.appendChild(row);
+ const list=$('layerList');
+ list.innerHTML='';
+
+ if(!layers.length){
+  list.innerHTML='<div class="small">No layers added yet.</div>';
+ }
+
+ [...layers].reverse().forEach(l=>{
+
+  const row=document.createElement('div');
+  row.className='layer-row'+
+   (l.id===selectedId?' selected':'');
+
+  const name=document.createElement('div');
+  name.className='layer-name';
+  name.textContent=
+   (l.type==='image'?'▧ ':
+    l.type==='video'?'▶ ':
+    l.type==='audio'?'♫ ':'T ')+l.name;
+
+  let pressTimer=null;
+  let longPressed=false;
+
+  name.addEventListener('pointerdown',()=>{
+   longPressed=false;
+
+   pressTimer=setTimeout(()=>{
+    longPressed=true;
+    selectedId=l.id;
+    row.classList.add('selected');
+    syncControls();
+    deleteBtn.style.display='block';
+   },550);
+  });
+
+  function cancelLongPress(){
+   clearTimeout(pressTimer);
+  }
+
+  name.addEventListener('pointerup',cancelLongPress);
+  name.addEventListener('pointerleave',cancelLongPress);
+  name.addEventListener('pointercancel',cancelLongPress);
+
+  name.addEventListener('contextmenu',e=>{
+   e.preventDefault();
+  });
+
+  name.onclick=()=>{
+   if(longPressed){
+    longPressed=false;
+    return;
+   }
+   selectedId=l.id;
+   render();
+  };
+
+  const vis=document.createElement('button');
+  vis.textContent=l.visible?'◉':'○';
+  vis.onclick=()=>{
+   l.visible=!l.visible;
+   render();
+  };
+
+  const up=document.createElement('button');
+  up.textContent='↑';
+  up.onclick=()=>moveLayer(l.id,1);
+
+  const down=document.createElement('button');
+  down.textContent='↓';
+  down.onclick=()=>moveLayer(l.id,-1);
+
+  const deleteBtn=document.createElement('button');
+  deleteBtn.textContent='Delete';
+  deleteBtn.style.display='none';
+  deleteBtn.style.color='#ff7777';
+  deleteBtn.style.borderColor='#a33';
+
+  deleteBtn.onclick=e=>{
+   e.stopPropagation();
+
+   const confirmed=confirm(
+    'Delete "'+l.name+'" layer?'
+   );
+
+   if(!confirmed)return;
+
+   const media=mediaElements.get(l.id);
+
+   if(media){
+    media.pause();
+    mediaElements.delete(l.id);
+   }
+
+   projectMedia.delete(l.id);
+   delete keyframes[l.id];
+
+   layers=layers.filter(layer=>layer.id!==l.id);
+
+   if(selectedId===l.id){
+    selectedId=layers.length
+     ?layers[layers.length-1].id
+     :null;
+   }
+
+   render();
+  };
+
+  row.append(name,vis,up,down,deleteBtn);
+  list.appendChild(row);
  });
+
  $('layerCount').textContent=layers.length+' layers';
- $('tracks').innerHTML=layers.map(l=>`<div class="track"><div class="clip" style="width:${Math.max(18,Math.min(95,Math.max(20,l.name.length*5)))}%">${escapeHTML(l.name)}</div></div>`).join('');
+
+ $('tracks').innerHTML=layers.map(l=>
+  `<div class="track"><div class="clip" style="width:${Math.max(18,Math.min(95,Math.max(20,l.name.length*5)))}%">${escapeHTML(l.name)}</div></div>`
+ ).join('');
 }
+
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function moveLayer(id,dir){const i=layers.findIndex(l=>l.id===id),j=i+dir;if(i<0||j<0||j>=layers.length)return;[layers[i],layers[j]]=[layers[j],layers[i]];render()}
 function syncControls(){const l=selected();$('selectedLabel').textContent=l?l.name+' · '+l.type:'Select a layer to edit';if(!l)return;
