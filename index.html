@@ -798,6 +798,24 @@ $('savedProjectsBtn').onclick = () => {
   }
 };
 
+  // SAVED PROJECTS
+$('savedProjectsBtn').onclick = () => {
+  $('homePage').style.display = 'none';
+  document.querySelector('.app').style.display = 'grid';
+
+  const manager = $('projectManager');
+
+  if(manager){
+    manager.style.display = 'block';
+    manager.scrollIntoView({behavior:'smooth'});
+  }
+};
+
+// BACK TO HOME
+$('backHomeBtn').onclick = () => {
+  document.querySelector('.app').style.display = 'none';
+  $('homePage').style.display = 'flex';
+};
 
 // BACK TO HOME PAGE
 
