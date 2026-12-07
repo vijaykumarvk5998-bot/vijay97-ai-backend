@@ -1822,7 +1822,7 @@ $('playBtn').onclick = () => {
 
     pauseAllMedia(false);
 
-    $('playBtn').textContent = '▶ Play';
+    $('playBtn').textContent = '▶';
 
   } else {
 
@@ -1834,8 +1834,8 @@ $('playBtn').onclick = () => {
     playAllMedia();
 
     animationFrame = requestAnimationFrame(animateProject);
-
-    $('playBtn').textContent = 'Ⅱ Pause';
+    
+    $('playBtn').textContent = 'Ⅱ';
   }
 };
 
