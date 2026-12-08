@@ -2153,6 +2153,45 @@ $('playBtn').onclick = () => {
   }
 };
 
+    // START / END BUTTONS
+
+$('videoStartBtn').onclick = () => {
+  currentTime = 0;
+  $('timelineTime').value = 0;
+  playbackStart = 0;
+
+  const videos = [...mediaElements.values()]
+    .filter(m => m.tagName === 'VIDEO');
+
+  videos.forEach(video => {
+    try {
+      video.currentTime = 0;
+    } catch(e) {}
+  });
+
+  render();
+  updateVideoSeekBar();
+};
+
+$('videoEndBtn').onclick = () => {
+  const duration = Number($('videoSeekBar').max) || 10;
+
+  currentTime = duration;
+  $('timelineTime').value = duration;
+  playbackStart = duration;
+
+  const videos = [...mediaElements.values()]
+    .filter(m => m.tagName === 'VIDEO');
+
+  videos.forEach(video => {
+    try {
+      video.currentTime = Math.min(duration, video.duration);
+    } catch(e) {}
+  });
+
+  render();
+  updateVideoSeekBar();
+};
 
 // VIDEO SEEK BAR
 const videoSeekBar = $('videoSeekBar');
