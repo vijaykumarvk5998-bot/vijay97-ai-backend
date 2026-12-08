@@ -634,51 +634,49 @@ document.getElementById('newProjectBtn').onclick = function(){
   </div>
 
   <!-- Professional Timeline -->
-  <div class="timeline-editor"
-       style="margin-top:15px;background:#090c13;
-       border:1px solid #292f3d;border-radius:10px;
-       padding:10px;overflow:hidden">
+  <div class="timeline-editor" id="timelineEditor">
 
-    <h3>Multi-track Editor</h3>
+  <!-- TIMELINE HEADER -->
+  <div class="timeline-head">
+    <strong>Timeline</strong>
+    <span id="timeLabel">0.0s</span>
+  </div>
 
-    <div class="small" style="margin-bottom:10px">
-      Video · Audio · Text · Images
-    </div>
+  <!-- TIMELINE CONTROLS -->
+  <div class="timeline-toolbar">
+    <button id="timelineZoomOut">−</button>
+    <button id="playBtn">▶</button>
+    <button id="timelineZoomIn">+</button>
+    <button id="addMarkerBtn">◆</button>
+  </div>
 
-    <div style="overflow-x:auto;overscroll-behavior-x:contain">
+  <!-- SCROLLABLE RULER -->
+  <div id="timelineScroll">
 
-      <!-- Timeline Ruler -->
-      <div id="timelineRuler"
-           style="min-width:600px;height:28px;
-           display:flex;justify-content:space-between;
-           border-bottom:1px solid #292f3d;
-           color:#9aa4b5;font-size:10px">
-        <span>00:00</span>
-        <span>00:05</span>
-        <span>00:10</span>
-        <span>00:15</span>
-        <span>00:20</span>
-        <span>00:25</span>
-      </div> 
-      
-<!-- TIMELINE MARKERS -->
-<div id="markerDisplay"
-     style="min-width:600px;height:20px;
-     position:relative;overflow:hidden">
-</div>
-      <!-- Generated Tracks -->
-      <div id="tracks"
-           style="min-width:600px;position:relative;
-           padding-top:8px;min-height:70px">
+    <div id="timelineContent">
+
+      <div id="markerDisplay"></div>
+
+      <div id="timelineRuler">
+        <span>0</span>
+        <span>5</span>
+        <span>10</span>
+        <span>15</span>
+        <span>20</span>
+        <span>25</span>
       </div>
 
-    </div>
+      <!-- PLAYHEAD -->
+      <div id="timelinePlayhead"></div>
 
-    <div class="small" style="margin-top:10px">
-      Select a layer to edit its timeline properties.
-    </div>
+      <!-- TRACKS -->
+      <div id="tracks"></div>
 
+    </div>
   </div>
+
+  <!-- LAYER LIST -->
+  <div id="layerList" class="layer-list"></div>
 
 </div>
 </section>
