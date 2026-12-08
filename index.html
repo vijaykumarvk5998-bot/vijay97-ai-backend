@@ -2176,44 +2176,52 @@ $('playBtn').onclick = () => {
   }
 };
 
-    // START / END BUTTONS
+  
+// MARKER NAVIGATION
 
-$('videoStartBtn').onclick = () => {
-  currentTime = 0;
-  $('timelineTime').value = 0;
-  playbackStart = 0;
+function goToMarker(time) {
+  currentTime = time;
+
+  $('timelineTime').value = currentTime;
+  $('timeLabel').textContent = currentTime.toFixed(1) + 's';
+
+  playbackStart = currentTime;
+  animationStart = 0;
 
   const videos = [...mediaElements.values()]
     .filter(m => m.tagName === 'VIDEO');
 
   videos.forEach(video => {
     try {
-      video.currentTime = 0;
+      video.currentTime = Math.min(
+        currentTime,
+        Number.isFinite(video.duration) ? video.duration : currentTime
+      );
     } catch(e) {}
   });
 
   render();
   updateVideoSeekBar();
+}
+
+// END BUTTON = NEXT MARKER
+$('videoEndBtn').onclick = () => {
+  const next = timelineMarkers.find(
+    time => time > currentTime + 0.05
+  );
+
+  if (next !== undefined) {
+    goToMarker(next);
+  }
 };
 
-$('videoEndBtn').onclick = () => {
-  const duration = Number($('videoSeekBar').max) || 10;
+// START BUTTON = PREVIOUS MARKER
+$('videoStartBtn').onclick = () => {
+  const previous = [...timelineMarkers].reverse().find(
+    time => time < currentTime - 0.05
+  );
 
-  currentTime = duration;
-  $('timelineTime').value = duration;
-  playbackStart = duration;
-
-  const videos = [...mediaElements.values()]
-    .filter(m => m.tagName === 'VIDEO');
-
-  videos.forEach(video => {
-    try {
-      video.currentTime = Math.min(duration, video.duration);
-    } catch(e) {}
-  });
-
-  render();
-  updateVideoSeekBar();
+  goToMarker(previous !== undefined ? previous : 0);
 };
 
 // VIDEO SEEK BAR
