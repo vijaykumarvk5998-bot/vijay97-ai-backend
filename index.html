@@ -120,26 +120,33 @@ footer{text-align:center;color:#687386;font-size:10px;padding:15px}
     margin-top:12px;
   }
 }
-/* IMAGE DRAG & ZOOM */
+/* FULL WIDTH PREVIEW + IMAGE DRAG & ZOOM */
+
 #stage {
-  overflow: hidden;
-  touch-action: none;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  position:relative;
+  overflow:hidden;
+  touch-action:none;
+  margin:0 auto;
+  box-sizing:border-box;
 }
 
 #stage img,
 #stage video {
-  max-width: none;
-  max-height: none;
-  object-fit: fill;
-  user-select: none;
-  -webkit-user-drag: none;
-  touch-action: none;
-  cursor: grab;
+  max-width:none;
+  max-height:none;
+  object-fit:fill;
+  user-select:none;
+  -webkit-user-drag:none;
+  touch-action:none;
+  cursor:grab;
 }
 
 #stage img:active,
 #stage video:active {
-  cursor: grabbing;
+  cursor:grabbing;
 }
   .layer-visual {
   touch-action: none;
