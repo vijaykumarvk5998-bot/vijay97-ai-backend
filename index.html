@@ -846,6 +846,24 @@ let layers=[],selectedId=null,nextId=1,objectURLs=[],playing=false;
 let currentTime = 0;
 let keyframes = {};
 let timelineMarkers = [];
+    // ADD TIMELINE MARKER
+
+$('addMarkerBtn').onclick = () => {
+  const exists = timelineMarkers.some(
+    time => Math.abs(time - currentTime) < 0.05
+  );
+
+  if (exists) {
+    alert('Marker already exists at this time');
+    return;
+  }
+
+  timelineMarkers.push(currentTime);
+  timelineMarkers.sort((a, b) => a - b);
+
+  $('addMarkerBtn').textContent =
+    '◆ Marker Added (' + timelineMarkers.length + ')';
+};
 
 function getLayerKeyframes(id){
   if(!keyframes[id]) keyframes[id] = [];
