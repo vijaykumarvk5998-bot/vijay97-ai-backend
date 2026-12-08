@@ -841,6 +841,7 @@ let layers=[],selectedId=null,nextId=1,objectURLs=[],playing=false;
  // STEP 2: KEYFRAME SYSTEM
 let currentTime = 0;
 let keyframes = {};
+let timelineMarkers = [];
 
 function getLayerKeyframes(id){
   if(!keyframes[id]) keyframes[id] = [];
