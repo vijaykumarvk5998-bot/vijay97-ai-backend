@@ -852,6 +852,7 @@ let currentTime = 0;
 let keyframes = {};
 let timelineMarkers = [];
     // ADD TIMELINE MARKER
+// ADD TIMELINE MARKER
 
 $('addMarkerBtn').onclick = () => {
   const exists = timelineMarkers.some(
@@ -868,7 +869,38 @@ $('addMarkerBtn').onclick = () => {
 
   $('addMarkerBtn').textContent =
     '◆ Marker Added (' + timelineMarkers.length + ')';
+
+  renderTimelineMarkers();
 };
+
+
+// DISPLAY MARKERS ON TIMELINE
+
+function renderTimelineMarkers() {
+  const display = $('markerDisplay');
+  if (!display) return;
+
+  display.innerHTML = '';
+
+  const duration = Number($('timelineTime').max) || 10;
+
+  timelineMarkers.forEach(time => {
+    const marker = document.createElement('span');
+
+    marker.textContent = '◆';
+    marker.style.cssText = `
+      position:absolute;
+      left:${(time / duration) * 600}px;
+      top:0;
+      transform:translateX(-50%);
+      color:#f6c453;
+      font-size:15px;
+      text-shadow:0 0 6px #f6c453;
+    `;
+
+    display.appendChild(marker);
+  });
+}
 
 function getLayerKeyframes(id){
   if(!keyframes[id]) keyframes[id] = [];
