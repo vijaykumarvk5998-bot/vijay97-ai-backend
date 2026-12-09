@@ -1651,6 +1651,7 @@ function connectExportAudio(){
   return exportAudioDestination.stream;
 }
   
+
 function makeLayer(type,name,url=''){
   const l={
     id:nextId++,type,name,url,
@@ -1661,11 +1662,14 @@ function makeLayer(type,name,url=''){
     fontSize:42,color:'#ffffff',
     bold:true,visible:true
   };
+
   layers.push(l);
   selectedId=l.id;
   render();
+
   return l;
 }
+    
 
 function addFile(file,type){
   if(!file) return;
