@@ -1010,7 +1010,9 @@ function addKeyframe(){
  $('timelineTime').oninput = e => {
   currentTime = Number(e.target.value);
   $('timeLabel').textContent = currentTime.toFixed(1)+"s";
-
+const duration = Number($('timelineTime').max) || 10;
+$('timelinePlayhead').style.left =
+  (currentTime / duration) * $('timelineContent').scrollWidth + 'px';
   const l = selected();
   if(!l) return;
 
