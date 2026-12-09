@@ -447,7 +447,30 @@ footer{
   margin-top:10px;
   box-sizing:border-box;
   overflow:hidden;
-  }
+  } 
+  .timeline-tools-bar{
+  width:100%;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  padding:6px 10px;
+  box-sizing:border-box;
+}
+
+#openToolsBtn{
+  width:44px;
+  height:44px;
+  border:1px solid #06d6c5;
+  border-radius:50%;
+  background:#101820;
+  color:#06d6c5;
+  font-size:30px;
+  font-weight:400;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
 </style>
 
 </head>
@@ -593,7 +616,9 @@ document.getElementById('newProjectBtn').onclick = function(){
   </div>
 
 </div>
-
+<div class="timeline-tools-bar">
+  <button type="button" id="openToolsBtn">＋</button>
+</div>
 <div class="panel timeline-editor" id="timelineEditor">
 
   <!-- TIMELINE HEADER -->
