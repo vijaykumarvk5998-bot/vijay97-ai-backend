@@ -2188,6 +2188,9 @@ if (maxDuration > 0 && currentTime > maxDuration) {
 
   $('timelineTime').value = currentTime;
   $('timeLabel').textContent = currentTime.toFixed(1)+"s";
+  const duration = Number($('timelineTime').max) || 10;
+$('timelinePlayhead').style.left =
+  (currentTime / duration) * $('timelineContent').scrollWidth + 'px';
   updateVideoSeekBar();
 
   const l = selected();
