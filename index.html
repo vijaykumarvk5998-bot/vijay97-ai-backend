@@ -1711,11 +1711,15 @@ function makeLayer(type,name,url=''){
     bold:true,visible:true
   };
 
+  
   layers.push(l);
   selectedId=l.id;
-  render();
 
+  saveHistory();
+
+  render();
   return l;
+    
 }
     
 
