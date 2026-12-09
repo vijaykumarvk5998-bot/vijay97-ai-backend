@@ -412,6 +412,34 @@ header button.primary{
 
 footer{
   display:none;
+} 
+  /* TIMELINE EDITOR */
+
+.timeline-editor{
+  width:100%;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+
+.timeline-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:32px;
+  margin-bottom:8px;
+}
+
+#timelineScroll{
+  width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+}
+
+#timelineContent{
+  position:relative;
+  min-width:600px;
 }
 </style>
 
