@@ -1052,6 +1052,54 @@ const stage=$('stage');
 let layers=[],selectedId=null,nextId=1,objectURLs=[],playing=false;
   const mediaElements = new Map();
   const projectMedia = new Map();
+    
+// VIJAY97 UNDO / REDO HISTORY
+let historyStack = [];
+let historyIndex = -1;
+
+function saveHistory(){
+  const snapshot = JSON.stringify(layers);
+
+  if(historyStack[historyIndex] === snapshot) return;
+
+  historyStack = historyStack.slice(0, historyIndex + 1);
+  historyStack.push(snapshot);
+
+  if(historyStack.length > 50){
+    historyStack.shift();
+  }
+
+  historyIndex = historyStack.length - 1;
+}
+
+function restoreHistory(index){
+  if(index < 0 || index >= historyStack.length) return;
+
+  historyIndex = index;
+  layers = JSON.parse(historyStack[historyIndex]);
+
+  selectedId = null;
+
+  render();
+  syncControls();
+  renderList();
+}
+
+$('historyUndoBtn').onclick = () => {
+  if(historyIndex > 0){
+    restoreHistory(historyIndex - 1);
+  }
+};
+
+$('historyRedoBtn').onclick = () => {
+  if(historyIndex < historyStack.length - 1){
+    restoreHistory(historyIndex + 1);
+  }
+};
+
+// SAVE INITIAL STATE
+saveHistory();
+
  // STEP 2: KEYFRAME SYSTEM
 let currentTime = 0;
 let keyframes = {};
