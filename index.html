@@ -496,6 +496,40 @@ footer{
   color:#fff;
   font-size:13px;
   text-align:center;
+} 
+  /* FIXED PREVIEW */
+.workspace{
+  padding-top:calc(max(52vh, 280px) + 10px) !important;
+}
+
+.preview-shell{
+  position:fixed !important;
+  top:58px;
+  left:0;
+  right:0;
+  width:100%;
+  height:52vh;
+  min-height:280px;
+  max-height:52vh;
+  z-index:100;
+  margin:0 !important;
+  background:#050609;
+  box-sizing:border-box;
+} 
+    /* TIMELINE TOOL ORDER */
+.timeline-tools-bar{
+  order:3 !important;
+  flex:0 0 auto;
+}
+
+#quickToolsPanel{
+  order:4 !important;
+  flex:0 0 auto;
+}
+
+.timeline-editor{
+  order:5 !important;
+  flex:0 0 auto;
 }
 </style>
 
