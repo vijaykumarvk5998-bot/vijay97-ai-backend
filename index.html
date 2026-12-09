@@ -959,8 +959,8 @@ function renderTimelineMarkers() {
     marker.textContent = '◆';
     marker.style.cssText = `
       position:absolute;
-      left:${(time / duration) * 600}px;
-      top:0;
+      left:${(time / duration) * $('timelineContent').scrollWidth}px;
+            top:0;
       transform:translateX(-50%);
       color:#f6c453;
       font-size:15px;
