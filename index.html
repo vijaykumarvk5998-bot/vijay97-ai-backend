@@ -826,36 +826,7 @@ document.getElementById('newProjectBtn').onclick = function(){
   </div>
 
 </div> 
-     // QUICK TOOLS PANEL
-const openToolsBtn = document.getElementById('openToolsBtn');
-const quickToolsPanel = document.getElementById('quickToolsPanel');
-
-if(openToolsBtn && quickToolsPanel){
-
-  openToolsBtn.onclick = () => {
-    quickToolsPanel.style.display =
-      quickToolsPanel.style.display === 'none'
-      ? 'block'
-      : 'none';
-  };
-
-  quickToolsPanel.querySelectorAll('[data-open]').forEach(btn => {
-    btn.onclick = () => {
-      const toolName = btn.getAttribute('data-open');
-
-      const originalBtn = document.querySelector(
-        '.editing-menu [data-open="' + toolName + '"]'
-      );
-
-      if(originalBtn){
-        originalBtn.click();
-      }
-
-      quickToolsPanel.style.display = 'none';
-    };
-  });
-
-}
+     
  </section>
 
  <aside class="sidebar">
@@ -1044,6 +1015,36 @@ if(openToolsBtn && quickToolsPanel){
  </aside>
 </main>
 <footer>VIJAY97 AI STUDIO · Mobile-friendly editing workspace</footer> 
+// QUICK TOOLS PANEL
+const openToolsBtn = document.getElementById('openToolsBtn');
+const quickToolsPanel = document.getElementById('quickToolsPanel');
+
+if(openToolsBtn && quickToolsPanel){
+
+  openToolsBtn.onclick = () => {
+    quickToolsPanel.style.display =
+      quickToolsPanel.style.display === 'none'
+      ? 'block'
+      : 'none';
+  };
+
+  quickToolsPanel.querySelectorAll('[data-open]').forEach(btn => {
+    btn.onclick = () => {
+      const toolName = btn.getAttribute('data-open');
+
+      const originalBtn = document.querySelector(
+        '.editing-menu [data-open="' + toolName + '"]'
+      );
+
+      if(originalBtn){
+        originalBtn.click();
+      }
+
+      quickToolsPanel.style.display = 'none';
+    };
+  });
+
+}
   <script>
 
 const $=id=>document.getElementById(id);
