@@ -966,7 +966,11 @@ function renderTimelineMarkers() {
       font-size:15px;
       text-shadow:0 0 6px #f6c453;
     `;
+marker.style.cursor = 'pointer';
 
+marker.onclick = () => {
+  goToMarker(time);
+};
     display.appendChild(marker);
   });
 }
