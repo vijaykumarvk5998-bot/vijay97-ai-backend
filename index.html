@@ -587,7 +587,63 @@ document.getElementById('newProjectBtn').onclick = function(){
 
 </div>
 
+<div class="panel timeline-editor" id="timelineEditor">
 
+  <!-- TIMELINE HEADER -->
+  <div class="timeline-head">
+    <strong>Multi-track Timeline</strong>
+  </div>
+
+  <!-- SCROLLABLE TIMELINE -->
+  <div id="timelineScroll"
+       style="width:100%;overflow-x:auto;
+       overflow-y:hidden;position:relative;">
+
+    <div id="timelineContent"
+         style="width:600px;min-width:600px;
+         position:relative;">
+
+      <!-- MARKERS -->
+      <div id="markerDisplay"
+           style="height:22px;position:relative;">
+      </div>
+
+      <!-- RULER -->
+      <div id="timelineRuler"
+           style="height:28px;display:flex;
+           justify-content:space-between;
+           border-bottom:1px solid #292f3d;
+           color:#9aa4b5;font-size:10px;">
+        <span>00:00</span>
+        <span>00:05</span>
+        <span>00:10</span>
+        <span>00:15</span>
+        <span>00:20</span>
+        <span>00:25</span>
+      </div>
+
+      <!-- PLAYHEAD -->
+      <div id="timelinePlayhead"
+           style="position:absolute;top:0;
+           left:0;width:2px;height:100%;
+           background:white;z-index:5;
+           pointer-events:none;">
+      </div>
+
+      <!-- TRACKS -->
+      <div id="tracks"
+           style="position:relative;
+           min-height:70px;padding-top:8px;">
+      </div>
+
+    </div>
+  </div>
+
+  <div class="small" style="margin-top:10px">
+    Select a layer to edit its timeline properties.
+  </div>
+
+</div>
    
 <div class="panel timeline" id="mainTimeline">
 
