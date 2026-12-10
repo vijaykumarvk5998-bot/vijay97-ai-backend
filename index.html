@@ -1019,8 +1019,6 @@ document.getElementById('newProjectBtn').onclick = function(){
 </main>
 <footer>VIJAY97 AI STUDIO · Mobile-friendly editing workspace</footer> 
 <script>
-
-
 // QUICK TOOLS PANEL
 const openToolsBtn = document.getElementById('openToolsBtn');
 const quickToolsPanel = document.getElementById('quickToolsPanel');
@@ -1028,49 +1026,38 @@ const quickToolsPanel = document.getElementById('quickToolsPanel');
 if(openToolsBtn && quickToolsPanel){
 
   openToolsBtn.onclick = () => {
-    const isOpen = quickToolsPanel.style.display === 'block';
-
-    quickToolsPanel.style.display = isOpen ? 'none' : 'block';
+    quickToolsPanel.style.display =
+      quickToolsPanel.style.display === 'block' ? 'none' : 'block';
   };
 
-  const toolPanels = [
-    'mediaPanel',
-    'ratioPanel',
-    'layersPanel',
-    'textPanel',
-    'adjustPanel',
-    'professionalCC',
-    'projectManager',
-    'mainTimeline'
-  ];
+  const panelMap = {
+    media: 'mediaPanel',
+    ratio: 'ratioPanel',
+    layers: 'layersPanel',
+    text: 'textPanel',
+    adjust: 'adjustPanel',
+    cc: 'professionalCC',
+    project: 'projectManager',
+    timeline: 'mainTimeline'
+  };
 
   quickToolsPanel.querySelectorAll('[data-open]').forEach(btn => {
-
     btn.onclick = () => {
-      const toolName = btn.getAttribute('data-open');
+      const selected = btn.getAttribute('data-open');
 
-      // CLOSE ALL TOOLS FIRST
-      toolPanels.forEach(id => {
+      Object.values(panelMap).forEach(id => {
         const panel = document.getElementById(id);
         if(panel) panel.style.display = 'none';
       });
 
-      // OPEN ONLY SELECTED TOOL
-      const originalBtn = document.querySelector(
-        '.editing-menu [data-open="' + toolName + '"]'
-      );
+      const target = document.getElementById(panelMap[selected]);
 
-      if(originalBtn){
-        originalBtn.click();
-      }
+      if(target) target.style.display = 'block';
 
-      // CLOSE QUICK TOOLS MENU
       quickToolsPanel.style.display = 'none';
     };
-
   });
-
-}
+      }
 
 const $=id=>document.getElementById(id);
 const stage=$('stage');
