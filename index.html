@@ -1020,23 +1020,43 @@ document.getElementById('newProjectBtn').onclick = function(){
 </main>
 <footer>VIJAY97 AI STUDIO · Mobile-friendly editing workspace</footer> 
 <script>
-  // QUICK TOOLS PANEL
+
+
+// QUICK TOOLS PANEL
 const openToolsBtn = document.getElementById('openToolsBtn');
 const quickToolsPanel = document.getElementById('quickToolsPanel');
 
 if(openToolsBtn && quickToolsPanel){
 
   openToolsBtn.onclick = () => {
-    quickToolsPanel.style.display =
-      quickToolsPanel.style.display === 'none'
-      ? 'block'
-      : 'none';
+    const isOpen = quickToolsPanel.style.display === 'block';
+
+    quickToolsPanel.style.display = isOpen ? 'none' : 'block';
   };
 
+  const toolPanels = [
+    'mediaPanel',
+    'ratioPanel',
+    'layersPanel',
+    'textPanel',
+    'adjustPanel',
+    'professionalCC',
+    'projectManager',
+    'mainTimeline'
+  ];
+
   quickToolsPanel.querySelectorAll('[data-open]').forEach(btn => {
+
     btn.onclick = () => {
       const toolName = btn.getAttribute('data-open');
 
+      // CLOSE ALL TOOLS FIRST
+      toolPanels.forEach(id => {
+        const panel = document.getElementById(id);
+        if(panel) panel.style.display = 'none';
+      });
+
+      // OPEN ONLY SELECTED TOOL
       const originalBtn = document.querySelector(
         '.editing-menu [data-open="' + toolName + '"]'
       );
@@ -1045,8 +1065,10 @@ if(openToolsBtn && quickToolsPanel){
         originalBtn.click();
       }
 
+      // CLOSE QUICK TOOLS MENU
       quickToolsPanel.style.display = 'none';
     };
+
   });
 
 }
