@@ -1765,6 +1765,10 @@ function addFile(file,type){
 $('addImage').onclick=()=>$('imageInput').click();
 $('addVideo').onclick=()=>$('videoInput').click();
 $('addAudio').onclick=()=>$('audioInput').click();
+  $('addText').onclick=()=>{
+  const panel = $('textPanel');
+  if(panel) panel.style.display = 'block';
+};
   
 // VIJAY97 PROJECT DATABASE
 const DB_NAME = 'VIJAY97StudioDB';
