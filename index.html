@@ -458,19 +458,23 @@ footer{
 }
 
 #openToolsBtn{
-  width:44px;
-  height:44px;
-  border:1px solid #06d6c5;
+  position:absolute;
+  top:10px;
+  right:10px;
+  z-index:100;
+  width:42px;
+  height:42px;
   border-radius:50%;
-  background:#101820;
-  color:#06d6c5;
-  font-size:30px;
-  font-weight:400;
   display:flex;
   align-items:center;
   justify-content:center;
-  cursor:pointer;
-} 
+  font-size:26px;
+  background:rgba(20,24,35,0.75);
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.3);
+  backdrop-filter:blur(12px);
+  box-shadow:0 4px 15px rgba(0,0,0,0.35);
+}
   #quickToolsPanel{
   width:100%;
   padding:10px;
