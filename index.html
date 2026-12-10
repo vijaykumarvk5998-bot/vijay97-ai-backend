@@ -635,55 +635,26 @@ document.getElementById('newProjectBtn').onclick = function(){
 <main class="app"> 
  <section class="workspace">
   <div class="preview-shell"> 
-    <button id="backHomeBtn" type="button"
-        aria-label="Back to Home">←</button>
-   <div class="stage-wrap"><div id="stage"><div class="empty" id="emptyState">Add a photo, video, or text layer<br><span class="small">Your project preview appears here</span></div></div></div>
+<div class="preview-shell">
+
+  <button id="backHomeBtn" type="button"
+      aria-label="Back to Home">←</button>
+
+  <div class="timeline-tools-bar">
+    <button type="button" id="openToolsBtn">＋</button>
   </div>
 
-<!-- VIDEO PLAYBACK CONTROLS -->
-
-<div class="video-playback-controls">
-
-  <div class="playback-top-row">
-
-    <!-- LEFT: UNDO / REDO -->
-    <div class="history-controls">
-      <button type="button" id="historyUndoBtn">↶</button>
-      <button type="button" id="historyRedoBtn">↷</button>
+  <div class="stage-wrap">
+    <div id="stage">
+      <div class="empty" id="emptyState">
+        Add a photo, video, or text layer
+        <br>
+        <span class="small">Your project preview appears here</span>
+      </div>
     </div>
-
-    <!-- MIDDLE: START / PLAY / END -->
-    <div class="playback-main-controls">
-      <button type="button" id="videoStartBtn" aria-label="Start">|◀</button>
-      <button type="button" id="playBtn" aria-label="Play/Pause">▶</button>
-      <button type="button" id="videoEndBtn" aria-label="End">▶|</button>
-    </div>
-
-    <!-- RIGHT: RESET -->
-    <button type="button" id="undoBtn" class="reset-btn">
-      ↺ Reset
-    </button>
-
-  </div>
-
-  <div class="seek-row">
-    <span id="videoCurrentTime">0:00</span>
-
-    <input type="range"
-           id="videoSeekBar"
-           min="0"
-           max="10"
-           step="0.01"
-           value="0">
-
-    <span id="videoDuration">0:10</span>
   </div>
 
 </div>
-<div class="timeline-tools-bar">
-  <button type="button" id="openToolsBtn">＋</button>
-</div>
-
 <div id="quickToolsPanel" style="display:none;">
   <div class="quick-tools-grid">
     <button type="button" data-open="media">📁 Photo / Video / Audio</button>
