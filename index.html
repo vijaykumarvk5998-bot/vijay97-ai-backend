@@ -534,7 +534,36 @@ right:10px;
 .timeline-editor{
   order:5 !important;
   flex:0 0 auto;
+} 
+  
+/* PLUS BUTTON - PREVIEW OVERLAY */
+.timeline-tools-bar{
+  position:absolute !important;
+  top:58px !important;
+  right:10px !important;
+  z-index:1000 !important;
+  order:unset !important;
+  width:auto !important;
+  flex:none !important;
 }
+
+#openToolsBtn{
+  position:relative !important;
+  top:auto !important;
+  right:auto !important;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  color:white;
+  background:rgba(20,24,35,0.85);
+  border:1px solid rgba(255,255,255,0.3);
+  backdrop-filter:blur(12px);
+}
+
 </style>
 
 </head>
