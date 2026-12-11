@@ -852,7 +852,54 @@ document.getElementById('newProjectBtn').onclick = function(){
      
  </section>
 
- <aside class="sidebar">
+ <aside class="sidebar"> 
+   
+<div class="panel" id="beautyPanel">
+  <h3>💎 AI Beauty Studio</h3>
+  <div class="small">Beauty Effects & Retouch</div>
+
+  <h4>Beauty Presets</h4>
+  <div class="tools">
+    <button type="button" data-beauty="natural">Natural</button>
+    <button type="button" data-beauty="glow">Glow</button>
+    <button type="button" data-beauty="soft">Soft Skin</button>
+    <button type="button" data-beauty="glamour">Glamour</button>
+    <button type="button" data-beauty="warm">Warm</button>
+    <button type="button" data-beauty="cool">Cool</button>
+  </div>
+
+  <h4>Beauty Adjustments</h4>
+
+  <div class="field">
+    <label>Skin Smooth</label>
+    <input type="range" id="beautySmooth"
+      min="0" max="100" value="0">
+  </div>
+
+  <div class="field">
+    <label>Skin Glow</label>
+    <input type="range" id="beautyGlow"
+      min="0" max="100" value="0">
+  </div>
+
+  <div class="field">
+    <label>Brightness</label>
+    <input type="range" id="beautyBrightness"
+      min="0" max="200" value="100">
+  </div>
+
+  <div class="field">
+    <label>Beauty Intensity</label>
+    <input type="range" id="beautyIntensity"
+      min="0" max="100" value="50">
+  </div>
+
+  <button type="button" id="resetBeauty"
+    style="width:100%;margin-top:10px">
+    Reset Beauty Effects
+  </button>
+</div>
+
 
 <div class="panel" id="mediaPanel">
    <h3>Add media / layers</h3>
