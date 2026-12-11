@@ -2019,16 +2019,23 @@ $('addText').onclick=()=>{
   syncControls();
 };
   function getCCFilter(l) {
-  const b = (l.brightness ?? 100) * (l.ccBrightness ?? 100) / 100;
+  const b = (l.brightness ?? 100) * (l.ccBrightness ?? 100) / 100
+          * (l.beautyBrightness ?? 100) / 100;
+
   const c = (l.contrast ?? 100) * (l.ccContrast ?? 100) / 100
           + (l.ccClarity ?? 0) * 0.15
           + (l.ccSharpness ?? 0) * 0.08;
+
   const s = (l.saturation ?? 100) * (l.ccSaturation ?? 100) / 100;
+
   const hue = (l.ccHue ?? 0) + (l.ccTemperature ?? 0) * 0.15;
   const sepia = Math.max(0, l.ccTemperature ?? 0) / 500;
 
-  return `brightness(${Math.max(0,b)}%) contrast(${Math.max(0,c)}%) saturate(${Math.max(0,s)}%) hue-rotate(${hue}deg) sepia(${sepia})`;
-}
+  const smooth = Math.max(0, l.beautySmooth ?? 0);
+  const glow = Math.max(0, l.beautyGlow ?? 0);
+
+  return `brightness(${Math.max(0,b)}%) contrast(${Math.max(0,c)}%) saturate(${Math.max(0,s)}%) hue-rotate(${hue}deg) sepia(${sepia}) blur(${smooth / 100}px)`;
+  }
  function render(){
  stage.querySelectorAll('.layer-visual').forEach(n=>n.remove());
  $('emptyState').style.display=layers.some(l=>l.type!=='audio'&&l.visible)?'none':'grid';
