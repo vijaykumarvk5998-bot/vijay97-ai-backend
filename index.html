@@ -2030,10 +2030,9 @@ $('addText').onclick=()=>{
 
   const hue = (l.ccHue ?? 0) + (l.ccTemperature ?? 0) * 0.15;
   const sepia = Math.max(0, l.ccTemperature ?? 0) / 500;
-
-  const smooth = Math.max(0, l.beautySmooth ?? 0);
-  const glow = Math.max(0, l.beautyGlow ?? 0);
-
+const intensity = (l.beautyIntensity ?? 50) / 50;
+const smooth = Math.max(0, (l.beautySmooth ?? 0) * intensity);
+const glow = Math.max(0, (l.beautyGlow ?? 0) * intensity);
   return `brightness(${Math.max(0,b)}%) contrast(${Math.max(0,c)}%) saturate(${Math.max(0,s)}%) hue-rotate(${hue}deg) sepia(${sepia}) blur(${smooth / 100}px) drop-shadow(0 0 ${glow / 5}px rgba(255,255,255,0.7))`;  }
  function render(){
  stage.querySelectorAll('.layer-visual').forEach(n=>n.remove());
