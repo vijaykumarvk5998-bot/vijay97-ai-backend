@@ -574,6 +574,47 @@ right:10px;
 #projectManager,
 #mainTimeline {
   display: none;
+} 
+  /* VIJAY97 MOBILE PREVIEW FIX */
+@media(max-width:760px){
+
+  .preview-shell{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:52vh !important;
+    box-sizing:border-box !important;
+    overflow:hidden !important;
+  }
+
+  .stage-wrap{
+    width:100% !important;
+    height:52vh !important;
+    min-height:280px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    overflow:hidden !important;
+  }
+
+  #stage{
+    height:100% !important;
+    width:auto !important;
+    max-width:100% !important;
+    max-height:100% !important;
+    aspect-ratio:9 / 16 !important;
+    margin:auto !important;
+  }
+
+  .preview-controls{
+    width:100% !important;
+    box-sizing:border-box !important;
+    justify-content:center !important;
+    flex-wrap:wrap !important;
+  }
 }
 </style>
 
