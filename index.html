@@ -2014,8 +2014,13 @@ $('audioInput').onchange=e=>{
 };
 
 $('addText').onclick=()=>{
-  const l=makeLayer('text','Text layer');
-  $('textContent').value=l.text;
+  const l = makeLayer('text','Text layer');
+
+  $('textContent').value = l.text;
+
+  const panel = $('textPanel');
+  if(panel) panel.style.display = 'block';
+
   syncControls();
 };
   function getCCFilter(l) {
