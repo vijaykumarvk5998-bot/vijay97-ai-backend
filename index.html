@@ -2861,7 +2861,24 @@ $('exportBtn').onclick=async()=>{
     );
    }
   }
+  if(l.type === 'video'){
+    const video = mediaElements.get(l.id);
 
+    if(video && video.readyState >= 2){
+      const s = Math.min(
+        W / video.videoWidth,
+        H / video.videoHeight
+      ) * 0.8;
+
+      ctx.drawImage(
+        video,
+        -video.videoWidth * s / 2,
+        -video.videoHeight * s / 2,
+        video.videoWidth * s,
+        video.videoHeight * s
+      );
+    }
+  }
   if(l.type==='text'){
    ctx.fillStyle=l.color;
    ctx.font=`${l.bold?'900':'400'} ${l.fontSize*W/stage.clientWidth}px system-ui`;
