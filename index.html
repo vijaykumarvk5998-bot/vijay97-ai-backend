@@ -2408,7 +2408,69 @@ $('glowIntensity').oninput=e=>updateTextStyle('glowIntensity',+e.target.value);
 $('fontSize').oninput=e=>updateTextStyle('fontSize',Math.max(8,Math.min(180,+e.target.value||42)));
 $('fontColor').oninput=e=>updateTextStyle('color',e.target.value);
 [['brightness','brightness','brightVal'],['contrast','contrast','contrastVal'],['saturation','saturation','satVal']].forEach(([id,key,val])=>$(id).oninput=e=>{const l=selected();$(val).textContent=e.target.value+'%';if(l){l[key]=+e.target.value;render()}});
-$('resetFilters').onclick=()=>{const l=selected();if(l){l.brightness=l.contrast=l.saturation=100;$('brightness').value=$('contrast').value=$('saturation').value=100;render()}};
+$('resetFilters').onclick=()=>{const l=selected();if(l){l.brightness=l.contrast=l.saturation=100;$('brightness').value=$('contrast').value=$('saturation').value=100;render()}}; 
+  // BEAUTY STUDIO - PRESETS
+document.querySelectorAll('[data-beauty]').forEach(btn => {
+  btn.onclick = () => {
+    const l = selected();
+
+    if (!l || (l.type !== 'image' && l.type !== 'video')) {
+      alert('Please select an image or video layer first');
+      return;
+    }
+
+    const presets = {
+      natural: { beautySmooth: 0, beautyGlow: 0, beautyBrightness: 100 },
+      glow: { beautySmooth: 15, beautyGlow: 40, beautyBrightness: 110 },
+      soft: { beautySmooth: 35, beautyGlow: 15, beautyBrightness: 105 },
+      glamour: { beautySmooth: 25, beautyGlow: 55, beautyBrightness: 115 },
+      warm: { beautySmooth: 10, beautyGlow: 25, beautyBrightness: 110 },
+      cool: { beautySmooth: 10, beautyGlow: 10, beautyBrightness: 100 }
+    };
+
+    Object.assign(l, presets[btn.dataset.beauty]);
+    $('beautySmooth').value = l.beautySmooth;
+    $('beautyGlow').value = l.beautyGlow;
+    $('beautyBrightness').value = l.beautyBrightness;
+
+    render();
+  };
+}); 
+  // BEAUTY STUDIO - ADJUSTMENT SLIDERS
+[
+  ['beautySmooth', 'beautySmooth'],
+  ['beautyGlow', 'beautyGlow'],
+  ['beautyBrightness', 'beautyBrightness']
+].forEach(([id, key]) => {
+  $(id).oninput = e => {
+    const l = selected();
+
+    if (!l || (l.type !== 'image' && l.type !== 'video')) return;
+
+    l[key] = Number(e.target.value);
+    render();
+  };
+});
+
+// BEAUTY RESET
+$('resetBeauty').onclick = () => {
+  const l = selected();
+
+  if (!l) {
+    alert('Please select an image or video layer first');
+    return;
+  }
+
+  l.beautySmooth = 0;
+  l.beautyGlow = 0;
+  l.beautyBrightness = 100;
+
+  $('beautySmooth').value = 0;
+  $('beautyGlow').value = 0;
+  $('beautyBrightness').value = 100;
+
+  render();
+};
 document.querySelectorAll('.ratio').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ratio').forEach(x=>x.classList.remove('active'));b.classList.add('active');stage.style.aspectRatio=b.dataset.ratio;stage.style.height='100%';stage.style.width='auto';const wrap=document.querySelector('.stage-wrap');const [w,h]=b.dataset.ratio.split('/').map(Number);if(w>h){stage.style.width='100%';stage.style.height='auto';if(stage.offsetHeight>wrap.clientHeight){stage.style.height='100%';stage.style.width='auto'}}});
 // STEP 5: KEYFRAME PLAYBACK
 let animationFrame = null;
