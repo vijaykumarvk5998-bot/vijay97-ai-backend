@@ -1641,7 +1641,11 @@ function drawExportFrame(){
 }
 
 // VIJAY97 START VIDEO RECORDING
-async function startVideoExport(){
+async function startVideoExport(){ 
+    if(exportRecorder && exportRecorder.state === 'recording'){
+    alert('Video export is already running.');
+    return;
+    }
   if(!window.MediaRecorder){
     alert('Video recording is not supported in this browser.');
     return;
