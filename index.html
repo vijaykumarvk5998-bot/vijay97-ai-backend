@@ -1923,13 +1923,15 @@ $('saveProject').onclick = async () => {
   });
 
   const project = {
-    id: Date.now().toString(),
-    name: name,
-    layers: savedLayers,
-    media: media,
-    currentTime: currentTime,
-    savedAt: new Date().toISOString()
-  };
+  id: Date.now().toString(),
+  name: name,
+  layers: savedLayers,
+  media: media,
+  currentTime: currentTime,
+  keyframes: JSON.parse(JSON.stringify(keyframes)),
+  timelineMarkers: JSON.parse(JSON.stringify(timelineMarkers)),
+  savedAt: new Date().toISOString()
+};
 
   try {
     await putProjectDB(project);
