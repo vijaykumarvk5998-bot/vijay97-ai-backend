@@ -1149,7 +1149,10 @@ function restoreHistory(index){
 
   historyIndex = index;
   layers = JSON.parse(historyStack[historyIndex]);
-
+nextId = Math.max(
+  0,
+  ...layers.map(l => Number(l.id) || 0)
+) + 1;
   selectedId = null;
 
   render();
