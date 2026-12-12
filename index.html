@@ -615,7 +615,72 @@ right:10px;
     justify-content:center !important;
     flex-wrap:wrap !important;
   }
+} 
+  
+/* VIJAY97 - ALIGHT MOTION STYLE TOOLBAR */
+
+.preview-controls{
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px !important;
+  width:100% !important;
+  padding:12px 8px !important;
+  margin:8px auto 16px !important;
+  box-sizing:border-box !important;
+  overflow-x:auto !important;
+  scrollbar-width:none !important;
 }
+
+.preview-controls::-webkit-scrollbar{
+  display:none !important;
+}
+
+.preview-controls button{
+  width:42px !important;
+  min-width:42px !important;
+  height:42px !important;
+  min-height:42px !important;
+  padding:0 !important;
+  margin:0 !important;
+  border-radius:12px !important;
+  border:1px solid #343846 !important;
+  background:linear-gradient(145deg,#202431,#141720) !important;
+  color:#ffffff !important;
+  font-size:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  box-shadow:0 3px 8px #0008 !important;
+  flex:0 0 42px !important;
+}
+
+.preview-controls button::before{
+  font-size:21px !important;
+  line-height:1 !important;
+  color:#e8eaf2 !important;
+}
+
+#v97StartBtn::before{content:"⏮";}
+#v97PlayBtn::before{content:"▶";}
+#v97PauseBtn::before{content:"Ⅱ";}
+#v97EndBtn::before{content:"⏭";}
+#v97ResetBtn::before{content:"↺";}
+#v97UndoBtn::before{content:"↶";}
+#v97RedoBtn::before{content:"↷";}
+
+#v97PlayBtn{
+  background:linear-gradient(145deg,#7448ed,#4934bd) !important;
+  border-color:#9273ff !important;
+}
+
+.preview-controls button:active{
+  transform:scale(.92);
+  background:#34394b !important;
+}
+
 </style>
 
 </head>
