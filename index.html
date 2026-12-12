@@ -2016,6 +2016,8 @@ async function openSavedProject(project){
   }
 
   currentTime = project.currentTime || 0;
+  keyframes = project.keyframes || {};
+timelineMarkers = project.timelineMarkers || [];
   selectedId = null;
   $('timelineTime').value = currentTime;
 $('timeLabel').textContent = currentTime.toFixed(2) + 's';
