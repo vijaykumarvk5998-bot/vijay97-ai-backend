@@ -681,6 +681,69 @@ right:10px;
   background:#34394b !important;
 }
 
+/* VIJAY97 - FULL SCREEN TRANSPARENT EDITOR BASE */
+
+:root{
+  --v97-accent:#a855f7;
+  --v97-cyan:#06d6c5;
+  --v97-orange:#ff9418;
+}
+
+.preview-shell{
+  position:relative !important;
+  width:100% !important;
+  min-height:100dvh !important;
+  height:100dvh !important;
+  overflow:hidden !important;
+  background:transparent !important;
+  box-sizing:border-box !important;
+}
+
+.stage-wrap{
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+  background:transparent !important;
+  z-index:0 !important;
+}
+
+#stage{
+  max-width:100% !important;
+  max-height:100% !important;
+  margin:auto !important;
+  background:transparent !important;
+}
+
+.preview-controls,
+.panel.timeline,
+.timeline-tools-bar{
+  background:transparent !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  box-shadow:none !important;
+}
+
+/* Transparent timeline tracks */
+.panel.timeline,
+.panel.timeline *{
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+
+.preview-controls button{
+  background:rgba(20,20,30,.16) !important;
+  border:1px solid rgba(255,255,255,.55) !important;
+  box-shadow:0 2px 8px rgba(0,0,0,.18) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+
 </style>
 
 </head>
