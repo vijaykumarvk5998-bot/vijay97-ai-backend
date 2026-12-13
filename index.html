@@ -1123,6 +1123,149 @@ footer{
 }
 
 
+/* ===== VIJAY97 TRANSPARENT GLASS LAYOUT ===== */
+
+:root {
+  --glass-bg: rgba(12, 17, 27, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glass-blue: #36a8ff;
+  --glass-text: #f4f7ff;
+}
+
+/* Main workspace */
+main.app {
+  background: transparent !important;
+  gap: 12px;
+}
+
+/* Glass preview */
+.preview-shell {
+  background: rgba(8, 13, 23, 0.42) !important;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px rgba(0,0,0,.25);
+  overflow: hidden;
+}
+
+/* Preview area */
+.stage-wrap {
+  background: transparent !important;
+}
+
+#stage {
+  background: rgba(0, 0, 0, 0.16) !important;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+}
+
+/* Glass panels */
+.panel,
+#quickToolsPanel,
+#timelineEditor,
+#mainTimeline {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 15px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 6px 22px rgba(0,0,0,.18);
+}
+
+/* Sidebar */
+.sidebar {
+  background: transparent !important;
+}
+
+/* Glass buttons */
+main.app button {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.14);
+  color: var(--glass-text);
+  border-radius: 10px;
+  transition: .2s ease;
+}
+
+main.app button:active {
+  background: rgba(54,168,255,.22);
+  border-color: var(--glass-blue);
+  transform: scale(.97);
+}
+
+/* Blue accent */
+main.app button.primary,
+#v97PlayBtn {
+  background: rgba(25,130,230,.25) !important;
+  border: 1px solid rgba(54,168,255,.55) !important;
+}
+
+/* Playback controls */
+.video-playback-controls,
+.preview-controls {
+  background: rgba(8,14,25,.48);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 9px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Timeline */
+#timelineScroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(54,168,255,.55) transparent;
+}
+
+#timelineRuler {
+  background: rgba(255,255,255,.035);
+}
+
+/* Hide separate pause button:
+   Play button already works as Play/Pause toggle */
+#v97PauseBtn {
+  display: none !important;
+}
+
+/* Compact mobile layout */
+@media (max-width: 768px) {
+  main.app {
+    display: flex !important;
+    flex-direction: column;
+    gap: 9px;
+    padding: 8px;
+  }
+
+  .workspace,
+  .sidebar {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .preview-shell {
+    padding: 8px;
+    border-radius: 15px;
+  }
+
+  .preview-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .preview-controls button {
+    flex: 1 1 auto;
+    min-width: 65px;
+    padding: 8px 5px;
+    font-size: 11px;
+  }
+
+  .panel {
+    padding: 11px;
+    margin-bottom: 9px;
+  }
+}
+
     
 </style>
 
