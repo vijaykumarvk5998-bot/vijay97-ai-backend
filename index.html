@@ -3184,12 +3184,12 @@ function pauseAllMedia(reset = false){
   });
 }
 
-// PLAY
   
 // PLAY / PAUSE - SINGLE BUTTON
-$('playBtn').onclick = () => {
+$('v97PlayBtn').onclick = () => {
 
   if (playing) {
+
     playing = false;
 
     if (animationFrame) {
@@ -3199,7 +3199,7 @@ $('playBtn').onclick = () => {
 
     pauseAllMedia(false);
 
-    $('playBtn').textContent = '▶';
+    $('v97PlayBtn').textContent = '▶';
 
   } else {
 
@@ -3211,11 +3211,10 @@ $('playBtn').onclick = () => {
     playAllMedia();
 
     animationFrame = requestAnimationFrame(animateProject);
-    
-    $('playBtn').textContent = 'Ⅱ';
+
+    $('v97PlayBtn').textContent = 'Ⅱ';
   }
 };
-
   
 // MARKER NAVIGATION
 
