@@ -2965,8 +2965,22 @@ $('deleteLayer').onclick = () => {
   render();
 };
  $('bringFront').onclick=()=>selected()&&moveLayer(selectedId,1);$('sendBack').onclick=()=>selected()&&moveLayer(selectedId,-1);
-$('undoBtn').onclick=()=>{const l=selected();if(!l)return;Object.assign(l,{x:0,y:0,scale:100,rotation:0,opacity:100});render()};
-$('applyText').onclick=()=>{
+$('v97ResetBtn').onclick = () => {
+  const l = selected();
+  if (!l) return;
+
+  l.x = 0;
+  l.y = 0;
+  l.scale = 100;
+  l.rotation = 0;
+  l.opacity = 100;
+
+  saveHistory();
+  render();
+  syncControls();
+  renderList();
+};
+  $('applyText').onclick=()=>{
   // LIVE TEXT UPDATE
   
   let l=selected();
