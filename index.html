@@ -1127,14 +1127,23 @@ footer{
 
 </head>
 <body>
-<header>
- <div>
-  <div class="brand">VIJAY97 <span>AI STUDIO</span></div>
-  <div class="creator">MANDALA VIJAY KUMAR</div>
- </div>
+<header class="editor-topbar">
 
- <button class="primary" id="exportBtn">Export PNG</button>
- <button class="primary" id="exportVideoBtn">Export Video</button>
+  <button id="backHomeBtn" type="button"
+    class="top-icon-btn" aria-label="Back to Home">
+    ←
+  </button>
+
+  <div class="top-brand">
+    <div class="brand">VIJAY97 <span>AI STUDIO</span></div>
+    <div class="creator">MANDALA VIJAY KUMAR</div>
+  </div>
+
+  <div class="top-actions">
+    <button class="primary" id="exportBtn">PNG</button>
+    <button class="primary" id="exportVideoBtn">VIDEO</button>
+  </div>
+
 </header>
 
 <div class="panel" id="videoExportPanel" style="display:none">
