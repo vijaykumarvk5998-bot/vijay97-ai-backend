@@ -3247,7 +3247,7 @@ $('timelinePlayhead').style.left =
 }
 
 // END BUTTON = NEXT MARKER
-$('videoEndBtn').onclick = () => {
+$('v97EndBtn').onclick = () => {
   const next = timelineMarkers.find(
     time => time > currentTime + 0.05
   );
@@ -3258,7 +3258,7 @@ $('videoEndBtn').onclick = () => {
 };
 
 // START BUTTON = PREVIOUS MARKER
-$('videoStartBtn').onclick = () => {
+$('v97StartBtn').onclick = () => {
   const previous = [...timelineMarkers].reverse().find(
     time => time < currentTime - 0.05
   );
