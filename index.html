@@ -3368,6 +3368,11 @@ videoSeekBar.addEventListener('input', () => {
 $('exportVideoBtn').onclick = () => {
   const panel = $('videoExportPanel');
 
+  if (!panel) {
+    alert('Video Export Panel not found');
+    return;
+  }
+
   panel.style.display =
     panel.style.display === 'none' ? 'block' : 'none';
 
