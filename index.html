@@ -368,12 +368,17 @@ header{
 /* PANELS */
 
 .panel{
-  background:var(--panel);
-  border:1px solid var(--line);
+  background:rgba(10,14,22,0.20);
+  border:1px solid rgba(255,255,255,0.14);
   border-radius:13px;
   padding:12px;
   min-width:0;
-}
+
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+
+  box-shadow:0 4px 15px rgba(0,0,0,0.12);
+  }
 
 .panel h3{
   font-size:13px;
@@ -386,10 +391,17 @@ header{
   grid-template-columns:repeat(2,1fr);
   gap:7px;
 }
-
 .tools button{
   font-size:12px;
   padding:10px 5px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.16);
+  color:#fff;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  box-shadow:0 3px 10px rgba(0,0,0,0.12);
+}
+
 }
 
 .sidebar{
