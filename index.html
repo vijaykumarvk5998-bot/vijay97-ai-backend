@@ -1239,7 +1239,8 @@ footer{
     font-size:9px;
   }
 } 
-  /* MOBILE QUICK TOOLS OVER PREVIEW */
+  
+/* MOBILE QUICK TOOLS GLASS OVERLAY */
 
 @media (max-width:760px){
 
@@ -1249,7 +1250,8 @@ footer{
 
   #quickToolsPanel{
     position:absolute !important;
-    top:65px !important;
+    top:auto !important;
+    bottom:calc(35dvh + 65px) !important;
     left:10px !important;
     right:10px !important;
     width:auto !important;
@@ -1257,14 +1259,14 @@ footer{
     padding:12px !important;
     box-sizing:border-box !important;
 
-    background:rgba(10,14,25,0.78) !important;
-    border:1px solid rgba(255,255,255,0.28) !important;
+    background:rgba(8,12,20,0.48) !important;
+    border:1px solid rgba(255,255,255,0.20) !important;
     border-radius:16px !important;
 
     backdrop-filter:blur(18px);
     -webkit-backdrop-filter:blur(18px);
 
-    z-index:600 !important;
+    z-index:240 !important;
   }
 
   .quick-tools-grid{
@@ -1277,7 +1279,8 @@ footer{
     min-height:45px;
     font-size:13px;
   }
-  }
+}
+
     
 </style>
 
