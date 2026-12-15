@@ -270,7 +270,42 @@ header{
   backdrop-filter:none !important;
   -webkit-backdrop-filter:none !important;
 }
+/* PLAYBACK BUTTON GROUPS */
 
+.playback-group{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-width:0;
+  height:100%;
+  background:transparent;
+}
+
+.left-group{
+  justify-content:flex-start;
+}
+
+.center-group{
+  justify-content:center;
+}
+
+.right-group{
+  justify-content:flex-end;
+}
+
+.playback-group button{
+  flex:1;
+  min-width:0;
+  width:auto;
+  height:100%;
+  padding:2px;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  color:#fff !important;
+  font-size:11px;
+}
 .playback-top-row{
   display:flex;
   align-items:center;
