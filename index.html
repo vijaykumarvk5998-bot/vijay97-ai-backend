@@ -829,12 +829,18 @@ footer{
   }
 
   .preview-controls{
-    width:100%;
-    flex-wrap:nowrap;
-    justify-content:space-evenly;
-    gap:4px;
-    padding:8px 2px;
-    margin:5px auto;
+  width:100%;
+  height:9%;
+  min-height:0;
+  display:grid;
+  grid-template-columns:1fr 2fr 1fr;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  padding:2px 5px;
+  margin:0;
+  box-sizing:border-box;
+  overflow:hidden;
   }
 
   .preview-controls button{
