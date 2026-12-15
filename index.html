@@ -274,14 +274,17 @@ header{
   border-color:#9273ff;
 }
 
-/* ORIGINAL PLAYBACK AREA */
-
 .video-playback-controls{
   display:flex;
   flex-direction:column;
-  gap:8px;
+  gap:3px;
   width:100%;
-  padding:8px;
+  height:9%;
+  min-height:0;
+  padding:3px;
+  box-sizing:border-box;
+  overflow:hidden;
+  flex-shrink:0;
 }
 
 .playback-top-row{
@@ -289,8 +292,9 @@ header{
   align-items:center;
   justify-content:space-between;
   width:100%;
-  gap:4px;
-}
+  gap:3px;
+  min-height:0;
+  }
 
 .history-controls,
 .playback-main-controls{
