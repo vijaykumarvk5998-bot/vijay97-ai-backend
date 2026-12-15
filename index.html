@@ -1136,31 +1136,32 @@ flex:1 !important;
 
   /* TRANSPARENT TIMELINE */
 
-  .timeline-editor,
-  .panel.timeline{
-    position:fixed !important;
-    left:8px !important;
-    right:8px !important;
-    bottom:65px !important;
-    width:auto !important;
-    max-width:none !important;
-    max-height:34dvh !important;
-    margin:0 !important;
-    padding:8px !important;
-    overflow:auto !important;
-    background:rgba(10,15,25,.16) !important;
-    border:1px solid rgba(255,255,255,.35) !important;
-    border-radius:15px !important;
-    box-shadow:none !important;
-    backdrop-filter:none !important;
-    z-index:150 !important;
-  }
+.timeline-editor,
+.panel.timeline{
+  position:relative !important;
+  left:auto !important;
+  right:auto !important;
+  bottom:auto !important;
+  width:100% !important;
+  max-width:none !important;
+  max-height:34dvh !important;
+  margin:8px 0 0 0 !important;
+  padding:8px !important;
+  flex-shrink:0 !important;
+  overflow:auto !important;
+  background:rgba(10,15,25,.16) !important;
+  border:1px solid rgba(255,255,255,.35) !important;
+  border-radius:15px !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  z-index:150 !important;
+}
 
-  .timeline-editor *,
-  .panel.timeline *{
-    backdrop-filter:none !important;
-    -webkit-backdrop-filter:none !important;
-  }
+.timeline-editor *,
+.panel.timeline *{
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
 
   /* PLUS TOOL BUTTON */
 
