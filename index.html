@@ -1238,7 +1238,46 @@ footer{
     padding:8px;
     font-size:9px;
   }
-}
+} 
+  /* MOBILE QUICK TOOLS OVER PREVIEW */
+
+@media (max-width:760px){
+
+  .preview-shell{
+    position:relative !important;
+  }
+
+  #quickToolsPanel{
+    position:absolute !important;
+    top:65px !important;
+    left:10px !important;
+    right:10px !important;
+    width:auto !important;
+    margin:0 !important;
+    padding:12px !important;
+    box-sizing:border-box !important;
+
+    background:rgba(10,14,25,0.78) !important;
+    border:1px solid rgba(255,255,255,0.28) !important;
+    border-radius:16px !important;
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    z-index:600 !important;
+  }
+
+  .quick-tools-grid{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px !important;
+  }
+
+  #quickToolsPanel button{
+    min-height:45px;
+    font-size:13px;
+  }
+  }
     
 </style>
 
