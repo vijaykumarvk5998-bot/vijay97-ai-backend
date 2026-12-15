@@ -1824,10 +1824,19 @@ const quickToolsPanel = document.getElementById('quickToolsPanel');
 
 if(openToolsBtn && quickToolsPanel){
 
-  openToolsBtn.onclick = () => {
-    quickToolsPanel.style.display =
-      quickToolsPanel.style.display === 'block' ? 'none' : 'block';
-  };
+openToolsBtn.onclick = () => {
+  const isOpen = quickToolsPanel.style.display === 'block';
+
+  Object.values(panelMap).forEach(id => {
+    const panel = document.getElementById(id);
+    if(panel){
+      panel.style.display = 'none';
+      panel.classList.remove('mobile-editing-overlay');
+    }
+  });
+
+  quickToolsPanel.style.display = isOpen ? 'none' : 'block';
+};
 
   const panelMap = {
     media: 'mediaPanel',
