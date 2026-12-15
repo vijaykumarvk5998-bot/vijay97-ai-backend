@@ -853,11 +853,17 @@ footer{
   }
 
   .video-playback-controls{
-  width:100%;
-  height:9%;
-  min-height:0;
-  padding:3px;
-  box-sizing:border-box;
+  position:absolute !important;
+  left:10px !important;
+  right:10px !important;
+  bottom:calc(35dvh + 55px) !important;
+  width:auto !important;
+  height:auto !important;
+  min-height:32px !important;
+  padding:3px !important;
+  box-sizing:border-box !important;
+  z-index:500 !important;
+  background:transparent !important;
   }
 
   .playback-top-row{
