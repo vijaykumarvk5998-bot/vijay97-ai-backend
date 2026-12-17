@@ -1953,64 +1953,60 @@ document.getElementById('newProjectBtn').onclick = function(){
 const openToolsBtn = document.getElementById('openToolsBtn');
 const quickToolsPanel = document.getElementById('quickToolsPanel');
 
-if(openToolsBtn && quickToolsPanel){
-
-openToolsBtn.onclick = () => {
-  const isOpen = quickToolsPanel.style.display === 'block';
-
-  Object.values(panelMap).forEach(id => {
-    const panel = document.getElementById(id);
-    if(panel){
-      panel.style.display = 'none';
-      panel.classList.remove('mobile-editing-overlay');
-    }
-  });
-
-  quickToolsPanel.style.display = isOpen ? 'none' : 'block';
-};
+if (openToolsBtn && quickToolsPanel) {
 
   const panelMap = {
     media: 'mediaPanel',
-    ratio: 'ratioPanel',
-    layers: 'layersPanel',
     text: 'textPanel',
     adjust: 'adjustPanel',
-    cc: 'professionalCC',
-        project: 'projectManager',
-    timeline: 'mainTimeline',
-    beauty: 'beautyPanel'
+    effects: 'effectsPanel',
+    beauty: 'beautyPanel',
+    audio: 'audioPanel',
+    animation: 'animationPanel',
+    layers: 'layersPanel'
   };
 
- quickToolsPanel.querySelectorAll('[data-open]').forEach(btn => {
-  btn.onclick = () => {
-    const selected = btn.getAttribute('data-open');
+  openToolsBtn.onclick = () => {
+
+    const isOpen = quickToolsPanel.style.display === 'block';
 
     Object.values(panelMap).forEach(id => {
       const panel = document.getElementById(id);
-      if(panel){
-        panel.style.display = 'none';
-        panel.classList.remove('mobile-editing-overlay');
-      }
+      if (panel) panel.style.display = 'none';
     });
 
-    const target = document.getElementById(panelMap[selected]);
-    const previewShell = document.querySelector('.preview-shell');
-
-    if(target && previewShell){
-      if(window.matchMedia('(max-width:760px)').matches){
-        previewShell.appendChild(target);
-        target.classList.add('mobile-editing-overlay');
-      }
-
-      target.style.display = 'block';
-      if(selected === 'text') $('addText').click();
-    }
-
-    quickToolsPanel.style.display = 'none';
+    quickToolsPanel.style.display = isOpen ? 'none' : 'block';
   };
-});
+
+  quickToolsPanel.querySelectorAll('[data-open]').forEach(btn => {
+
+    btn.onclick = () => {
+
+      const selected = btn.getAttribute('data-open');
+      const target = document.getElementById(panelMap[selected]);
+      const previewShell = document.querySelector('.preview-shell');
+
+      Object.values(panelMap).forEach(id => {
+        const panel = document.getElementById(id);
+        if (panel) panel.style.display = 'none';
+      });
+
+      if (target && previewShell) {
+        target.style.display = 'block';
+
+        if (window.innerWidth <= 760) {
+          target.classList.add('mobile-editing-overlay');
+        }
+
+        previewShell.appendChild(target);
       }
 
+      quickToolsPanel.style.display = 'none';
+    };
+
+  });
+
+}
 const $=id=>document.getElementById(id);
 const stage=$('stage');
 let layers=[],selectedId=null,nextId=1,objectURLs=[],playing=false;
