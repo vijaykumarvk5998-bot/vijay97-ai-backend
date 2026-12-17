@@ -102,4 +102,11 @@ app.post("/api/restore", async (req, res) => {
       error: "AI enhancement failed. Please try again."
     });
   }
+}); 
+
+const port = Number(process.env.PORT || 3000);
+
+app.listen(port, "0.0.0.0", () => {
+  console.log(`Vijay97 Enhance AI backend listening on ${port}`);
 });
+
