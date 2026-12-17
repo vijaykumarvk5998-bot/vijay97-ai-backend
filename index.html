@@ -3943,7 +3943,72 @@ $('savedProjectsBtn').onclick = () => {
   if(home) home.style.setProperty('display', 'flex', 'important');
 
   window.scrollTo(0, 0);
-    
+   // AI ENHANCE STUDIO - PHOTO / VIDEO TABS
+
+const aiPhotoTab = document.getElementById('aiPhotoTab');
+const aiVideoTab = document.getElementById('aiVideoTab');
+
+const aiPhotoSection = document.getElementById('aiPhotoSection');
+const aiVideoSection = document.getElementById('aiVideoSection');
+
+if (aiPhotoTab && aiVideoTab) {
+
+  aiPhotoTab.onclick = function () {
+    aiPhotoSection.style.display = 'block';
+    aiVideoSection.style.display = 'none';
+  };
+
+  aiVideoTab.onclick = function () {
+    aiPhotoSection.style.display = 'none';
+    aiVideoSection.style.display = 'block';
+  };
+
+}
+
+// PHOTO PREVIEW
+
+const aiPhotoInput = document.getElementById('aiPhotoInput');
+const aiPhotoPreview = document.getElementById('aiPhotoPreview');
+
+if (aiPhotoInput && aiPhotoPreview) {
+  aiPhotoInput.onchange = function () {
+    const file = this.files[0];
+    if (!file) return;
+
+    if (file.type.startsWith('image/')) {
+      const url = URL.createObjectURL(file);
+
+      aiPhotoPreview.innerHTML = `
+        <img src="${url}"
+          style="width:100%;max-height:300px;object-fit:contain;border-radius:12px;">
+      `;
+    }
+  };
+}
+
+// VIDEO PREVIEW
+
+const aiVideoInput = document.getElementById('aiVideoInput');
+const aiVideoPreview = document.getElementById('aiVideoPreview');
+
+if (aiVideoInput && aiVideoPreview) {
+  aiVideoInput.onchange = function () {
+    const file = this.files[0];
+    if (!file) return;
+
+    if (file.type.startsWith('video/')) {
+      const url = URL.createObjectURL(file);
+
+      aiVideoPreview.innerHTML = `
+        <video src="${url}"
+          controls
+          playsinline
+          style="width:100%;max-height:300px;border-radius:12px;">
+        </video>
+      `;
+    }
+  };
+} 
 </script>
 </body>
 </html>
