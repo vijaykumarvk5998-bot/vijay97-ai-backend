@@ -1595,7 +1595,39 @@ document.getElementById('newProjectBtn').onclick = function(){
         <span class="small">Your project preview appears here</span>
       </div>
     </div>
+  </div> 
+    </div>  <!-- QUICK TOOLS PANEL closing -->
+
+  <!-- AI ENHANCE STUDIO -->
+  <div id="aiEnhancePanel" style="display:none;">
+
+    <h2>✨ AI ENHANCE STUDIO</h2>
+    <p>Professional AI Photo & Video Enhancement</p>
+
+    <div class="ai-enhance-tabs">
+      <button type="button" id="aiPhotoTab">📸 Photo Enhance</button>
+      <button type="button" id="aiVideoTab">🎬 Video Enhance</button>
+    </div>
+
+    <div id="aiPhotoSection">
+      <h3>AI Photo Enhancer</h3>
+      <input type="file" id="aiPhotoInput" accept="image/*">
+      <div id="aiPhotoPreview">Photo Preview</div>
+      <button type="button" id="aiPhotoEnhanceBtn">✨ Enhance Photo</button>
+      <div id="aiPhotoStatus"></div>
+    </div>
+
+    <div id="aiVideoSection" style="display:none;">
+      <h3>AI Video Enhancer</h3>
+      <input type="file" id="aiVideoInput" accept="video/*">
+      <div id="aiVideoPreview">Video Preview</div>
+      <button type="button" id="aiVideoEnhanceBtn">🎬 Enhance Video</button>
+      <div id="aiVideoStatus"></div>
+    </div>
+
   </div>
+
+  <div class="stage-wrap">
 <!-- VIDEO PLAYBACK CONTROLS -->
 <div class="video-playback-controls">
   <span id="videoCurrentTime">0.0s</span>
